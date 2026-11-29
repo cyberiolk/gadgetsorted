@@ -1,0 +1,100 @@
+---
+title: "Windows 11 Wi-Fi Connected but No Internet? 9 Fixes That Work"
+description: "Wi-Fi says connected but nothing loads? Work through these 9 fixes in order, from a 30-second restart to a full network reset, with Command Prompt steps."
+pubDate: 2026-11-30
+type: fix-guide
+category: internet
+region: both
+tags: [windows-11, wifi, networking, troubleshooting]
+difficulty: Easy
+timeRequired: "10–30 minutes"
+appliesTo: ["Windows 11", "Windows 10"]
+toolsNeeded: ["Admin access to the PC"]
+targetKeyword: "wifi connected but no internet windows 11"
+featured: true
+faq:
+  - q: "Why does my laptop say connected but no internet when my phone works fine?"
+    a: "If other devices work on the same Wi-Fi, the problem is on the laptop, usually a stuck IP address, a bad DNS cache or a VPN/network driver issue. Fixes 4 to 8 below target exactly that."
+  - q: "Will a network reset delete my files?"
+    a: "No. A network reset only removes saved Wi-Fi networks, VPN adapters and network settings. Your files and apps are untouched, but you'll need to re-enter your Wi-Fi password."
+  - q: "Should I just buy a new Wi-Fi adapter?"
+    a: "Only after trying every step here. A USB Wi-Fi adapter is a cheap way to test whether the built-in card has failed. If the USB adapter works, the internal card or its driver is the problem."
+sources:
+  - title: "Microsoft Support: Fix Wi-Fi connection issues in Windows"
+    url: "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c"
+  - title: "Microsoft Learn: netsh winsock reset"
+    url: "https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-winsock"
+---
+
+"Connected, no internet" means your PC has joined the Wi-Fi network but can't reach the wider internet. The fault is either the **connection itself** (modem, router, NBN or ISP) or **this one PC**. The first step tells you which, and saves you from trying fixes that can't work.
+
+<Callout type="tip" title="Quick test first">
+Try another device (your phone with mobile data off) on the same Wi-Fi. **If it also can't load anything**, start at fix 1. **If it works**, the problem is your PC, so skip to fix 4.
+</Callout>
+
+## 1. Restart the modem and router properly
+
+Turn the modem/router off at the wall, wait **60 seconds**, then turn it back on and give it 2–3 minutes to fully reconnect. A quick off-and-on often isn't long enough for the connection to reset.
+
+<Callout type="au">
+On the NBN with a separate NBN box (FTTP or HFC), restart the NBN connection box as well as the router. If the lights on the NBN box show an error, the fault is likely with the line or your provider.
+</Callout>
+
+## 2. Check for an outage
+
+Check your provider's outage page or app before changing settings on your PC. Many "no internet" problems are local outages that fix themselves.
+
+## 3. Restart the PC (a real restart)
+
+Use **Start → Power → Restart**, not Shut down. Windows Fast Startup means "Shut down" doesn't fully reset the network stack, but Restart does.
+
+## 4. Forget the network and reconnect
+
+1. Open **Settings → Network & internet → Wi-Fi → Manage known networks**.
+2. Select your network and choose **Forget**.
+3. Reconnect and re-enter the password.
+
+## 5. Turn off VPNs and proxies
+
+VPN apps, some antivirus web filters and leftover proxy settings are common causes.
+
+- Disconnect or quit any VPN app.
+- Go to **Settings → Network & internet → Proxy** and make sure **Use a proxy server** is off (unless your work requires it).
+
+## 6. Reset the IP address and DNS cache
+
+Search for **Command Prompt**, right-click it and choose **Run as administrator**, then run these one at a time:
+
+```
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns
+netsh winsock reset
+netsh int ip reset
+```
+
+Restart the PC afterwards. This fixes most "connected, no internet" cases where other devices work fine.
+
+## 7. Switch to a public DNS server
+
+If websites won't load but apps such as WhatsApp still work, DNS is a likely culprit.
+
+1. Go to **Settings → Network & internet → Wi-Fi → [your network] → Hardware properties**.
+2. Next to **DNS server assignment**, click **Edit** and choose **Manual**.
+3. Turn on **IPv4** and enter `1.1.1.1` (preferred) and `8.8.8.8` (alternate).
+
+## 8. Update or reinstall the Wi-Fi driver
+
+1. Right-click **Start → Device Manager → Network adapters**.
+2. Right-click your Wi-Fi adapter (it usually says "Wireless" or "Wi-Fi") and choose **Uninstall device**. **Do not** tick "delete the driver" the first time.
+3. Restart. Windows reinstalls the driver automatically.
+
+If that doesn't help, download the latest Wi-Fi driver from your laptop maker's support page (Dell, HP, Lenovo and so on) using another device or a phone hotspot.
+
+## 9. Do a full network reset
+
+This is the last resort before looking at hardware. Go to **Settings → Network & internet → Advanced network settings → Network reset → Reset now**. The PC restarts, and you'll need to reconnect to Wi-Fi and reinstall any VPN software.
+
+<Callout type="warning" title="Still not working?">
+If none of these work and other devices are fine, the Wi-Fi card may be failing. A cheap USB Wi-Fi adapter is an easy way to confirm it. If the PC connects normally with the USB adapter, have the internal card checked by a repair shop.
+</Callout>

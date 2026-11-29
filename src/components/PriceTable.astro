@@ -1,0 +1,50 @@
+---
+// One combined price table. Shows an Australia and/or US column only when prices exist for it.
+import { formatPrice, formatDate } from '../lib/posts';
+interface Props { products: any[]; checkedAt?: Date; }
+const { products, checkedAt } = Astro.props;
+const all = products.flatMap((p) => p.prices.filter((x: any) => x.price > 0));
+const regions = (['au', 'us'] as const).filter((r) => all.some((x: any) => x.region === r));
+const names = { au: '🇦🇺 Australia', us: '🇺🇸 United States' };
+const offers = (p: any, r: string) => p.prices.filter((x: any) => x.region === r && x.price > 0).sort((a: any, b: any) => a.price - b.price);
+const stale = checkedAt ? (Date.now() - checkedAt.valueOf()) / 86400000 > 14 : true;
+---
+{products.length > 0 && (
+  <section class="price-table" aria-label="Best prices">
+    <div class="price-head">
+      <h2>Best prices right now</h2>
+      <p class={`small ${stale ? 'warn' : 'muted'}`}>{checkedAt ? `Checked ${formatDate(checkedAt)}` : 'Not yet verified'}</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Product</th>{regions.map((r) => <th>{names[r]}</th>)}</tr></thead>
+        <tbody>
+          {products.map((p) => (
+            <tr>
+              <td class="pt-name"><strong>{p.name}</strong>{p.verdict && <span class="small muted">{p.verdict}</span>}</td>
+              {regions.map((r) => {
+                const o = offers(p, r);
+                const best = o[0];
+                return (
+                  <td>
+                    {best ? (
+                      <>
+                        <a class="pt-best" href={best.url} rel="sponsored nofollow noopener" target="_blank">
+                          <span class="pt-price">{formatPrice(best.price, r)}</span>
+                          <span class="pt-store">{best.retailer} ↗</span>
+                        </a>
+                        {best.wasPrice && <s class="small muted">{formatPrice(best.wasPrice, r)}</s>}
+                        {o.length > 1 && <span class="pt-more small">{o.slice(1, 4).map((x: any) => <a href={x.url} rel="sponsored nofollow noopener" target="_blank">{x.retailer} {formatPrice(x.price, r)}</a>)}</span>}
+                      </>
+                    ) : <span class="muted">N/A</span>}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted pt-note">Prices and stock change often. Confirm on the retailer's site before you buy.</p>
+  </section>
+)}

@@ -1,0 +1,8 @@
+---
+interface Props { score: number; size?: 'sm' | 'lg'; }
+const { score, size = 'sm' } = Astro.props;
+---
+<span class={`score score-${size}`} aria-label={`Score: ${score} out of 10`}>
+  <span class="score-num">{Number.isInteger(score) ? score : score.toFixed(1)}</span>
+  {size === 'lg' && <span class="score-of">/10</span>}
+</span>

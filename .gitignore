@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+*.log
+.vercel
+# Search data stays private even if the repo is public (regenerated each run)
+newsroom/data/*
+!newsroom/data/.gitkeep
+
+# Original photos stay on your Mac only (web versions go in public/images/own)
+photos/done/
+photos/inbox/*
+!photos/inbox/.gitkeep

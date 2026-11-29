@@ -1,0 +1,21 @@
+---
+import Score from './Score.astro';
+interface Props { score?: number; verdict?: string; good: string[]; bad: string[]; }
+const { score, verdict, good, bad } = Astro.props;
+---
+{(typeof score === 'number' || good.length > 0) && (
+  <section class="review-box" aria-label="Our verdict">
+    <div class="review-score">
+      {typeof score === 'number' && <Score score={score} size="lg" />}
+      <div>
+        <p class="review-label">GadgetSorted score</p>
+        {verdict && <p class="review-verdict">{verdict}</p>}
+        <a class="small" href="/editorial-policy/#how-we-score">How we score</a>
+      </div>
+    </div>
+    <div class="review-gb">
+      {good.length > 0 && <div><h3>The Good</h3><ul class="good">{good.map((g) => <li>{g}</li>)}</ul></div>}
+      {bad.length > 0 && <div><h3>The Bad</h3><ul class="bad">{bad.map((b) => <li>{b}</li>)}</ul></div>}
+    </div>
+  </section>
+)}

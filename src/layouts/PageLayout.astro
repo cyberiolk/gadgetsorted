@@ -1,0 +1,11 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props { title: string; description: string; frontmatter?: { title: string; description: string } }
+const { title, description } = Astro.props.frontmatter ?? Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <article class="wrap page">
+    <h1>{title}</h1>
+    <div class="prose"><slot /></div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,9 @@
+---
+import { formatDate, lastUpdated, type Post } from '../lib/posts';
+import { AUTHORS } from '../site.config';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const author = AUTHORS[post.data.author as keyof typeof AUTHORS] ?? AUTHORS.ragu;
+const d = lastUpdated(post);
+---
+<p class="byline-mini"><span class="byline-name">{author.name}</span><span class="byline-sep">|</span><time datetime={d.toISOString()}>{formatDate(d)}</time></p>

@@ -1,0 +1,12 @@
+---
+import Cover from './Cover.astro';
+import { slugOf, type Post } from '../lib/posts';
+interface Props { post: Post; size?: 'lg' | 'md' | 'sm'; eager?: boolean; }
+const { post, size = 'md', eager = false } = Astro.props;
+const d = post.data;
+---
+<div class={`thumb thumb-${size}`}>
+  {d.heroImage
+    ? <img src={d.heroImage} alt={d.heroAlt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1200" height="675" referrerpolicy="no-referrer-when-downgrade" />
+    : <Cover slug={slugOf(post)} type={d.type} category={d.category} size={size} />}
+</div>

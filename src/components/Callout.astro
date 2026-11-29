@@ -1,0 +1,10 @@
+---
+// Use inside MDX: <Callout type="warning" title="Back up first">…</Callout>
+interface Props { type?: 'tip' | 'warning' | 'info' | 'au' | 'us'; title?: string; }
+const { type = 'info', title } = Astro.props;
+const icons = { tip: '💡', warning: '⚠️', info: 'ℹ️', au: '🇦🇺', us: '🇺🇸' };
+---
+<div class={`callout callout-${type}`}>
+  <p class="callout-title">{icons[type]} {title ?? (type === 'au' ? 'In Australia' : type === 'us' ? 'In the US' : '')}</p>
+  <slot />
+</div>

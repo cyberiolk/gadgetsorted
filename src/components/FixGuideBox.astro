@@ -1,0 +1,12 @@
+---
+interface Props { difficulty?: string; timeRequired?: string; toolsNeeded: string[]; appliesTo: string[]; }
+const { difficulty, timeRequired, toolsNeeded, appliesTo } = Astro.props;
+---
+{(difficulty || timeRequired || toolsNeeded.length > 0 || appliesTo.length > 0) && (
+  <aside class="fix-box" aria-label="Guide summary">
+    {difficulty && <div><span class="small muted">Difficulty</span><strong class={`diff diff-${difficulty.toLowerCase()}`}>{difficulty}</strong></div>}
+    {timeRequired && <div><span class="small muted">Time needed</span><strong>{timeRequired}</strong></div>}
+    {appliesTo.length > 0 && <div><span class="small muted">Works for</span><strong>{appliesTo.join(', ')}</strong></div>}
+    {toolsNeeded.length > 0 && <div><span class="small muted">You'll need</span><strong>{toolsNeeded.join(', ')}</strong></div>}
+  </aside>
+)}

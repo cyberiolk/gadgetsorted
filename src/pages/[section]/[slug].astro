@@ -1,0 +1,159 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import ProductCards from '../../components/ProductCards.astro';
+import FixGuideBox from '../../components/FixGuideBox.astro';
+import Faq from '../../components/Faq.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Story from '../../components/Story.astro';
+import Callout from '../../components/Callout.astro';
+import Thumb from '../../components/Thumb.astro';
+import Kicker from '../../components/Kicker.astro';
+import ReviewBox from '../../components/ReviewBox.astro';
+import { getPublished, postUrl, slugOf, formatDate, readingTime, isDealLive, lastUpdated, type Post } from '../../lib/posts';
+import { SITE, AUTHORS, CATEGORIES } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPublished();
+  return posts.map((post) => ({
+    params: { section: post.data.category, slug: slugOf(post) },
+    props: { post, all: posts },
+  }));
+}
+
+interface Props { post: Post; all: Post[]; }
+const { post, all } = Astro.props;
+const d = post.data;
+const { Content, headings } = await render(post);
+const author = AUTHORS[d.author as keyof typeof AUTHORS] ?? AUTHORS.ragu;
+const cat = CATEGORIES[d.category];
+const url = new URL(postUrl(post), SITE.url).toString();
+const dealLive = isDealLive(post);
+const toc = headings.filter((h) => h.depth === 2);
+const hasPrices = ['comparison', 'deal', 'buying-guide', 'review'].includes(d.type) && d.products.length > 0;
+
+const related = all
+  .filter((p) => p.id !== post.id && (p.data.category === d.category || p.data.tags.some((t) => d.tags.includes(t))))
+  .slice(0, 4);
+const more = related.length < 4 ? [...related, ...all.filter((p) => p.id !== post.id && !related.includes(p))].slice(0, 4) : related;
+
+const jsonLd: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.pubDate.toISOString(),
+    dateModified: lastUpdated(post).toISOString(),
+    mainEntityOfPage: url,
+    image: new URL(d.heroImage ?? '/og-default.png', SITE.url).toString(),
+    author: { '@type': 'Person', name: author.name, url: new URL('/about/', SITE.url).toString() },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: new URL('/brand/icon-512.png', SITE.url).toString() } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: cat.label, item: new URL(`/${d.category}/`, SITE.url).toString() },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+if (d.faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+if (d.type === 'review' && typeof d.score === 'number' && d.products[0]) jsonLd.push({ '@context': 'https://schema.org', '@type': 'Review', itemReviewed: { '@type': 'Product', name: d.products[0].name }, reviewRating: { '@type': 'Rating', ratingValue: d.score, bestRating: 10, worstRating: 0 }, author: { '@type': 'Person', name: author.name }, publisher: { '@type': 'Organization', name: SITE.name } });
+if (d.products.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: d.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name })) });
+---
+<BaseLayout title={d.title} description={d.description} image={d.heroImage} type="article" jsonLd={jsonLd}
+  publishedTime={d.pubDate} modifiedTime={lastUpdated(post)} noindex={d.type === 'deal' && !dealLive}>
+  <article class={`article article-${d.type}`}>
+    <header class="article-head wrap">
+      <Kicker post={post} />
+      <h1 class="article-title">{d.title}</h1>
+      <p class="article-dek">{d.description}</p>
+      <div class="article-byline">
+        <img src={author.avatar} alt="" width="40" height="40" class="avatar" />
+        <div>
+          <p class="small"><a href="/about/"><strong>{author.name}</strong></a> · {author.role}</p>
+          <p class="small muted">
+            {d.updatedDate ? <>Updated <time datetime={d.updatedDate.toISOString()}>{formatDate(d.updatedDate)}</time></> : <time datetime={d.pubDate.toISOString()}>{formatDate(d.pubDate)}</time>}
+            {' · '}{readingTime(post.body)} min read
+          </p>
+        </div>
+      </div>
+    </header>
+
+    {d.type !== 'news' && (
+      <figure class={`article-hero ${d.type === 'feature' ? 'hero-bleed' : 'wrap'}`}>
+        <Thumb post={post} size="lg" eager />
+        {d.heroImage && d.heroCredit && (
+          <figcaption class="credit">
+            {d.heroSource === 'unsplash'
+              ? <>Photo: <a href={d.heroCreditUrl} rel="noopener" target="_blank">{d.heroCredit.replace(/ \/ Unsplash$/, '')}</a> / <a href="https://unsplash.com/?utm_source=gadgetsorted&utm_medium=referral" rel="noopener" target="_blank">Unsplash</a></>
+              : <>Image: {d.heroCreditUrl ? <a href={d.heroCreditUrl} rel="noopener" target="_blank">{d.heroCredit}</a> : d.heroCredit}</>}
+          </figcaption>
+        )}
+        {d.heroImage && d.heroSource === 'own' && <figcaption class="credit">Photo: GadgetSorted</figcaption>}
+      </figure>
+    )}
+
+    <div class="wrap article-layout">
+      <div class="article-main">
+        {hasPrices && (
+          <p class="disclosure small">We may earn a commission when you buy through links on this page, at no extra cost to you. It never changes our picks. <a href="/disclosure/">How we make money</a>.</p>
+        )}
+        {d.type === 'deal' && !dealLive && <Callout type="warning" title="This deal has ended">Check our <a href="/deals/">current deals</a> instead.</Callout>}
+        {d.type === 'deal' && dealLive && d.dealExpires && <Callout type="info" title="Deal ends">{formatDate(d.dealExpires)}, or earlier if stock sells out.</Callout>}
+
+        {d.type === 'review' && <ReviewBox score={d.score} verdict={d.verdict} good={d.goodStuff} bad={d.badStuff} />}
+        {d.type === 'fix-guide' && <FixGuideBox difficulty={d.difficulty} timeRequired={d.timeRequired} toolsNeeded={d.toolsNeeded} appliesTo={d.appliesTo} />}
+        {(d.type === 'comparison' || d.type === 'deal') && <PriceTable products={d.products} checkedAt={d.pricesCheckedAt} />}
+
+        <div class="prose">
+          <Content components={{ Callout }} />
+        </div>
+
+        <ProductCards products={d.products} />
+        {(d.type === 'buying-guide' || d.type === 'review') && <PriceTable products={d.products} checkedAt={d.pricesCheckedAt} />}
+        <AdSlot slot="inArticle" />
+        <Faq items={d.faq} />
+
+        {d.sources.length > 0 && (
+          <section class="sources">
+            <h2>Sources</h2>
+            <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ul>
+          </section>
+        )}
+
+        <aside class="author-box">
+          <img src={author.avatar} alt="" width="64" height="64" loading="lazy" />
+          <div>
+            <p><strong>{author.name}</strong> · <span class="muted">{author.role}</span></p>
+            <p class="small">{author.bio}</p>
+            {d.reviewedBy && <p class="small reviewed">✓ Reviewed by a human editor before publishing</p>}
+          </div>
+        </aside>
+      </div>
+
+      <aside class="article-side">
+        <div class="sidebar-sticky">
+          {toc.length >= 3 && (
+            <nav class="toc" aria-label="On this page">
+              <h2 class="mod-h">On this page</h2>
+              <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <AdSlot slot="sidebar" />
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="wrap rail more-rail">
+      <div class="band-head"><h2 class="band-h">Keep reading</h2></div>
+      <div class="card-grid">{more.map((p) => <Story post={p} variant="card" />)}</div>
+    </section>
+  )}
+</BaseLayout>

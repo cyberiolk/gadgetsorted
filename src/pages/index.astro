@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Story from '../components/Story.astro';
+import Score from '../components/Score.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { getPublished, isDealLive, postUrl, formatPrice, type Post } from '../lib/posts';
+import { SITE } from '../site.config';
+
+const posts = await getPublished();
+const used = new Set<Post>();
+const take = (list: Post[], n: number) => { const out = list.filter((p) => !used.has(p)).slice(0, n); out.forEach((p) => used.add(p)); return out; };
+
+const lead = take(posts.filter((p) => p.data.featured), 1)[0] ?? take(posts, 1)[0];
+const top = take(posts.filter((p) => p.data.type !== 'news'), 4);
+const picks = posts.filter((p) => p.data.featured && p !== lead).concat(posts.filter((p) => !p.data.featured)).filter((p) => p !== lead).slice(0, 5);
+const reviews = posts.filter((p) => p.data.type === 'review').slice(0, 4);
+const features = posts.filter((p) => p.data.type === 'feature' || p.data.type === 'explainer').slice(0, 2);
+const deals = posts.filter((p) => p.data.type === 'deal' && isDealLive(p)).slice(0, 4);
+const howto = posts.filter((p) => p.data.type === 'fix-guide').slice(0, 4);
+const latest = posts.filter((p) => p !== lead).slice(0, 14);
+
+const bestPrice = (p: Post) => p.data.products.flatMap((x) => x.prices).filter((x) => x.price > 0)[0];
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.tagline };
+---
+<BaseLayout title={`${SITE.name}: Tech news, reviews, how-tos and deals`} description="Tech news, honest reviews, step-by-step fix guides and deals worth your money. Get your gadget sorted." jsonLd={jsonLd}>
+  <h1 class="sr-only">{SITE.name}</h1>
+
+  {lead && (
+    <section class="wrap home-top" aria-label="Top stories">
+      <div class="home-lead"><Story post={lead} variant="lead" /></div>
+      <div class="home-secondary">
+        <h2 class="mod-h">Top Stories</h2>
+        {top.map((p) => <Story post={p} variant="top" />)}
+      </div>
+      <aside class="home-popular">
+        <h2 class="mod-h">Editor's Picks</h2>
+        <ol class="numbered">{picks.map((p) => <li><a href={postUrl(p)}>{p.data.title}</a></li>)}</ol>
+        <AdSlot slot="sidebar" />
+      </aside>
+    </section>
+  )}
+
+  <section class="wrap home-latest">
+    <div class="latest-stream">
+      <h2 class="mod-h mod-h-lg">The Latest</h2>
+      {latest.map((p) => p.data.type === 'news' ? <Story post={p} variant="quick" /> : <Story post={p} variant="row" />)}
+      {latest.length === 0 && <p class="muted">New stories are on the way.</p>}
+    </div>
+    <aside class="latest-rail">
+      <div class="rail-sticky">
+        {reviews.length > 0 && (
+          <section>
+            <h2 class="mod-h">Latest Reviews</h2>
+            <ul class="mini-reviews">
+              {reviews.map((p) => (
+                <li>
+                  {typeof p.data.score === 'number' && <Score score={p.data.score} />}
+                  <a href={postUrl(p)}>{p.data.title}</a>
+                </li>
+              ))}
+            </ul>
+            <a class="more" href="/reviews/">All reviews</a>
+          </section>
+        )}
+        {deals.length > 0 && (
+          <section>
+            <h2 class="mod-h">Deals</h2>
+            <ul class="mini-deals">
+              {deals.map((p) => { const b = bestPrice(p); return (
+                <li>
+                  <a href={postUrl(p)}>{p.data.products[0]?.name ?? p.data.title}</a>
+                  {b && <span class="mini-price">{formatPrice(b.price, b.region)} {b.wasPrice && <s>{formatPrice(b.wasPrice, b.region)}</s>} <span class="muted">at {b.retailer}</span></span>}
+                </li>
+              ); })}
+            </ul>
+            <a class="more" href="/deals/">All deals</a>
+          </section>
+        )}
+      </div>
+    </aside>
+  </section>
+
+  {features.length > 0 && (
+    <section class="band band-invert" aria-label="Features">
+      <div class="wrap">
+        <div class="band-head"><h2 class="band-h">Features</h2><a class="more" href="/features/">More features</a></div>
+        <div class="feature-grid">{features.map((p) => <Story post={p} variant="feature" />)}</div>
+      </div>
+    </section>
+  )}
+
+  {reviews.length > 0 && (
+    <section class="wrap band" aria-label="Reviews">
+      <div class="band-head"><h2 class="band-h">Reviews</h2><a class="more" href="/reviews/">All reviews</a></div>
+      <div class="card-grid">{reviews.map((p) => <Story post={p} variant="card" />)}</div>
+    </section>
+  )}
+
+  {howto.length > 0 && (
+    <section class="wrap band" aria-label="How to">
+      <div class="band-head"><h2 class="band-h">How To</h2><a class="more" href="/how-to/">All guides</a></div>
+      <div class="card-grid">{howto.map((p) => <Story post={p} variant="card" />)}</div>
+    </section>
+  )}
+</BaseLayout>

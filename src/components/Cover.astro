@@ -1,0 +1,56 @@
+---
+// Neutral, monochrome editorial cover art for posts without a photo.
+// Colours come from CSS variables (--cv-*), so it follows light/dark mode and the site theme.
+import { CATEGORIES, POST_TYPES } from '../site.config';
+interface Props { slug: string; type: keyof typeof POST_TYPES; category: keyof typeof CATEGORIES; size?: 'lg' | 'md' | 'sm'; }
+const { slug, type, category, size = 'md' } = Astro.props;
+
+let h = 0;
+for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+const rnd = (n: number) => { h = (h * 1103515245 + 12345) >>> 0; return h % n; };
+
+const glyphs: Record<string, string> = {
+  laptops: 'M10 14h44v28H10zM4 46h56l-4 6H8z',
+  phones: 'M21 4h22a4 4 0 0 1 4 4v48a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm7 50h8',
+  internet: 'M32 50a3 3 0 1 0 .1 0M19 38a19 19 0 0 1 26 0M9 28a33 33 0 0 1 46 0',
+  'smart-home': 'M8 30 32 8l24 22v26H8zM26 56V40h12v16',
+  software: 'M6 10h52v44H6zM6 20h52M22 32l-6 6 6 6M42 32l6 6-6 6',
+  gaming: 'M14 22h36a10 10 0 0 1 10 10v6a8 8 0 0 1-14 6l-4-4H22l-4 4a8 8 0 0 1-14-6v-6a10 10 0 0 1 10-10zM18 28v10M13 33h10',
+  audio: 'M10 36a22 22 0 0 1 44 0v12a6 6 0 0 1-6 6h-4V36h10M10 36h10v18h-4a6 6 0 0 1-6-6z',
+  'small-business': 'M6 22h52v34H6zM22 22v-8h20v8M6 36h52',
+  ai: 'M32 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6zM50 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',
+  wearables: 'M22 14h20v36H22zM24 14l2-10h12l2 10M24 50l2 10h12l2-10M32 26v8l5 3',
+  tv: 'M6 12h52v34H6zM22 54h20M32 46v8',
+};
+const glyph = glyphs[category] ?? glyphs.laptops;
+const v = rnd(4);
+const id = `c${(h % 100000).toString(36)}${slug.length}`;
+const label = POST_TYPES[type].label.toUpperCase();
+---
+<div class={`cover cover-${size}`} aria-hidden="true">
+  {size === 'sm' ? (
+    <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect width="200" height="200" class="cv-bg" />
+      {v % 2 === 0
+        ? <circle cx="168" cy="34" r="78" fill="none" class="cv-line" stroke-width="14" />
+        : <rect x="110" y="-40" width="140" height="140" rx="28" fill="none" class="cv-line" stroke-width="14" transform="rotate(14 180 30)" />}
+      <g transform="translate(52 52) scale(1.5)" fill="none" class="cv-ink" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d={glyph} /></g>
+      <rect x="20" y="174" width="30" height="6" rx="3" class="cv-accent" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id={`p${id}`} width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" class="cv-dot" /></pattern>
+      </defs>
+      <rect width="640" height="360" class="cv-bg" />
+      <rect width="640" height="360" fill={`url(#p${id})`} />
+      {v === 0 && <circle cx={440 + rnd(100)} cy={140 + rnd(60)} r="200" fill="none" class="cv-line" stroke-width="34" />}
+      {v === 1 && <rect x={330 + rnd(60)} y="-50" width="340" height="340" rx="64" fill="none" class="cv-line" stroke-width="30" transform="rotate(-10 480 160)" />}
+      {v === 2 && <path d={`M${300 + rnd(60)} 400 L660 ${30 + rnd(70)} L660 400Z`} class="cv-fill" />}
+      {v === 3 && <g class="cv-line" stroke-width="18" fill="none"><path d="M300 380 L620 -20" /><path d="M380 380 L700 -20" /><path d="M460 380 L780 -20" /></g>}
+      <g transform={`translate(${440 + rnd(30)} ${88 + rnd(30)}) scale(2.5)`} fill="none" class="cv-ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d={glyph} /></g>
+      <rect x="40" y="236" width="48" height="7" rx="3.5" class="cv-accent" />
+      <text x="38" y="292" class="cv-text" font-family="Archivo Variable, Archivo, system-ui, sans-serif" font-weight="800" font-size="44" letter-spacing="1" style="font-stretch: 75%">{label}</text>
+    </svg>
+  )}
+</div>

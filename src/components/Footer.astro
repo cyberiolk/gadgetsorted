@@ -1,0 +1,43 @@
+---
+import { SITE, CATEGORIES, POST_TYPES } from '../site.config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="/" class="logo" aria-label="GadgetSorted home">
+        <img class="logo-icon" src="/brand/icon.svg" alt="" width="36" height="36" />
+        <img class="logo-word" src="/brand/wordmark-dark@web.png" alt="GadgetSorted" width="168" height="24" />
+      </a>
+      <p class="footer-tag">{SITE.tagline}.</p>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <h2 class="footer-h">Sections</h2>
+        <ul>{Object.entries(CATEGORIES).map(([key, c]) => <li><a href={`/${key}/`}>{c.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Formats</h2>
+        <ul>{Object.values(POST_TYPES).map((t) => <li><a href={`/${t.path}/`}>{t.plural}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="footer-h">About</h2>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/editorial-policy/">How we work</a></li>
+          <li><a href="/disclosure/">Affiliate disclosure</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Legal</h2>
+        <ul>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-base">© {year} {SITE.name}. Prices change often, so always check the retailer before you buy.</p>
+  </div>
+</footer>

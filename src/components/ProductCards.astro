@@ -1,0 +1,22 @@
+---
+interface Props { products: any[]; }
+const { products } = Astro.props;
+const withDetail = products.filter((p) => p.pros.length || p.cons.length || Object.keys(p.specs).length);
+---
+{withDetail.length > 0 && (
+  <section class="products">
+    {withDetail.map((p) => (
+      <div class="product">
+        <h3>{p.name}</h3>
+        {p.verdict && <p class="verdict">{p.verdict}</p>}
+        <div class="pc">
+          {p.pros.length > 0 && <ul class="pros">{p.pros.map((x: string) => <li>{x}</li>)}</ul>}
+          {p.cons.length > 0 && <ul class="cons">{p.cons.map((x: string) => <li>{x}</li>)}</ul>}
+        </div>
+        {Object.keys(p.specs).length > 0 && (
+          <dl class="specs">{Object.entries(p.specs).map(([k, v]) => <><dt>{k}</dt><dd>{v as string}</dd></>)}</dl>
+        )}
+      </div>
+    ))}
+  </section>
+)}

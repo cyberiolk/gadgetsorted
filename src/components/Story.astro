@@ -1,0 +1,87 @@
+---
+// One story component, many layouts (Verge-style modules):
+// lead | top | row | quick | card | feature
+import Thumb from './Thumb.astro';
+import Kicker from './Kicker.astro';
+import Byline from './Byline.astro';
+import Score from './Score.astro';
+import { postUrl, formatDate, lastUpdated, type Post } from '../lib/posts';
+interface Props { post: Post; variant?: 'lead' | 'top' | 'row' | 'quick' | 'card' | 'feature'; }
+const { post, variant = 'card' } = Astro.props;
+const d = post.data;
+const url = postUrl(post);
+const score = d.type === 'review' && typeof d.score === 'number' ? d.score : undefined;
+const when = lastUpdated(post);
+---
+{variant === 'lead' && (
+  <article class="story story-lead">
+    <a href={url} class="story-media" tabindex="-1" aria-hidden="true"><Thumb post={post} size="lg" eager /></a>
+    <div class="story-body">
+      <Kicker post={post} />
+      <h2 class="story-title"><a href={url}>{d.title}</a></h2>
+      <p class="story-dek">{d.description}</p>
+      <Byline post={post} />
+    </div>
+  </article>
+)}
+{variant === 'top' && (
+  <article class="story story-top">
+    <div class="story-body">
+      <Kicker post={post} />
+      <h3 class="story-title"><a href={url}>{d.title}</a></h3>
+      <Byline post={post} />
+    </div>
+    <a href={url} class="story-media" tabindex="-1" aria-hidden="true">
+      <Thumb post={post} size="sm" />
+      {score !== undefined && <Score score={score} />}
+    </a>
+  </article>
+)}
+{variant === 'row' && (
+  <article class="story story-row">
+    <div class="story-body">
+      <Kicker post={post} />
+      <h3 class="story-title"><a href={url}>{d.title}</a></h3>
+      <p class="story-dek">{d.description}</p>
+      <Byline post={post} />
+    </div>
+    <a href={url} class="story-media" tabindex="-1" aria-hidden="true">
+      <Thumb post={post} size="sm" />
+      {score !== undefined && <Score score={score} />}
+    </a>
+  </article>
+)}
+{variant === 'quick' && (
+  <article class="story story-quick">
+    <time class="quick-time" datetime={when.toISOString()}>{formatDate(when)}</time>
+    <div class="story-body">
+      <Kicker post={post} mode="category" />
+      <h3 class="story-title"><a href={url}>{d.title}</a></h3>
+      <p class="story-dek">{d.description}</p>
+    </div>
+  </article>
+)}
+{variant === 'card' && (
+  <article class="story story-card">
+    <a href={url} class="story-media" tabindex="-1" aria-hidden="true">
+      <Thumb post={post} size="md" />
+      {score !== undefined && <Score score={score} />}
+    </a>
+    <div class="story-body">
+      <Kicker post={post} />
+      <h3 class="story-title"><a href={url}>{d.title}</a></h3>
+      <Byline post={post} />
+    </div>
+  </article>
+)}
+{variant === 'feature' && (
+  <article class="story story-feature">
+    <a href={url} class="story-media" tabindex="-1" aria-hidden="true"><Thumb post={post} size="lg" /></a>
+    <div class="story-body">
+      <Kicker post={post} mode="type" />
+      <h3 class="story-title"><a href={url}>{d.title}</a></h3>
+      <p class="story-dek">{d.description}</p>
+      <Byline post={post} />
+    </div>
+  </article>
+)}

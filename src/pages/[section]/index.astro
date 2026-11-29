@@ -1,0 +1,73 @@
+---
+// Section pages (/phones/) and format pages (/reviews/, /how-to/, /deals/ …)
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Story from '../../components/Story.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getPublished, isDealLive, postUrl } from '../../lib/posts';
+import { CATEGORIES, POST_TYPES } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPublished();
+  const blurbs: Record<string, string> = {
+    news: 'The tech news that matters to your wallet and your gadgets, without the noise.',
+    review: 'Honest reviews of gear we have actually used, with a score out of 10.',
+    'fix-guide': 'Step-by-step guides to fix common tech problems yourself, checked against real repair experience.',
+    'buying-guide': 'The best gear in every category, and how much you should really pay.',
+    comparison: 'Side-by-side comparisons with real prices from major retailers, rechecked regularly.',
+    deal: 'Tech deals that are actually worth your money. Expired deals disappear automatically.',
+    explainer: 'Plain-English explanations of the tech everyone is talking about.',
+    feature: 'Longer reads on the tech that shapes everyday life.',
+  };
+  const cats = Object.entries(CATEGORIES).map(([key, c]) => ({
+    params: { section: key },
+    props: { title: c.label, blurb: c.blurb, posts: posts.filter((p) => p.data.category === key) },
+  }));
+  const types = Object.entries(POST_TYPES).map(([key, t]) => {
+    let list = posts.filter((p) => p.data.type === key);
+    if (key === 'deal') list = list.filter((p) => isDealLive(p));
+    return { params: { section: t.path }, props: { title: t.plural, blurb: blurbs[key], posts: list } };
+  });
+  return [...cats, ...types];
+}
+
+const { title, blurb, posts } = Astro.props;
+const [lead, ...rest] = posts;
+const top = rest.slice(0, 3);
+const stream = rest.slice(3);
+---
+<BaseLayout title={title} description={blurb}>
+  <section class="section-head">
+    <div class="wrap">
+      <h1 class="section-title">{title}</h1>
+      <p class="section-blurb">{blurb}</p>
+    </div>
+  </section>
+
+  {lead ? (
+    <>
+      <section class="wrap section-top">
+        <div class="home-lead"><Story post={lead} variant="lead" /></div>
+        <div class="home-secondary">
+          {top.map((p) => <Story post={p} variant="top" />)}
+        </div>
+      </section>
+      <section class="wrap home-latest">
+        <div class="latest-stream">
+          {stream.length > 0 && <h2 class="mod-h mod-h-lg">More in {title}</h2>}
+          {stream.map((p) => p.data.type === 'news' ? <Story post={p} variant="quick" /> : <Story post={p} variant="row" />)}
+        </div>
+        <aside class="latest-rail">
+          <div class="rail-sticky">
+            <section>
+              <h2 class="mod-h">Most Recent</h2>
+              <ol class="numbered">{posts.slice(0, 5).map((p) => <li><a href={postUrl(p)}>{p.data.title}</a></li>)}</ol>
+            </section>
+            <AdSlot slot="sidebar" />
+          </div>
+        </aside>
+      </section>
+    </>
+  ) : (
+    <section class="wrap empty"><p class="muted">Stories for this section are on the way. Check back soon.</p></section>
+  )}
+</BaseLayout>

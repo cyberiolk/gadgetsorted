@@ -1,0 +1,13 @@
+---
+import { POST_TYPES, CATEGORIES } from '../site.config';
+import type { Post } from '../lib/posts';
+interface Props { post: Post; mode?: 'both' | 'category' | 'type'; }
+const { post, mode = 'both' } = Astro.props;
+const d = post.data;
+const showType = d.type !== 'news';
+---
+<p class="kicker">
+  {(mode === 'both' || mode === 'category') && <a class="kicker-cat" href={`/${d.category}/`}>{CATEGORIES[d.category].label}</a>}
+  {mode === 'both' && showType && <span class="kicker-sep" aria-hidden="true">·</span>}
+  {(mode === 'type' || (mode === 'both' && showType)) && <a class="kicker-type" href={`/${POST_TYPES[d.type].path}/`}>{POST_TYPES[d.type].label}</a>}
+</p>
