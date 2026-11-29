@@ -13,7 +13,8 @@
     "photos": "node scripts/photos.mjs",
     "find-image": "node scripts/find-image.mjs",
     "press-image": "node scripts/press-image.mjs",
-    "newsroom-pin": "node scripts/newsroom-pin.mjs"
+    "newsroom-pin": "node scripts/newsroom-pin.mjs",
+    "newsroom-setup": "node scripts/newsroom-setup.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
