@@ -1,17 +1,16 @@
 ---
 // Live approvals: talks to /newsroom/api/* (Cloudflare Functions → GitHub). Rendered client-side.
 ---
-<section class="nr-approvals" data-approvals>
-  <div class="nr-appr-head">
-    <h2 class="mod-h">Waiting for your approval</h2>
-    <a class="nr-signout" href="/newsroom/api/logout">Sign out</a>
+<section class="nx-card nr-approvals" data-approvals aria-labelledby="nx-appr-h">
+  <div class="nx-card-head">
+    <h2 id="nx-appr-h" class="nx-card-h">Waiting for your approval</h2>
   </div>
   <div class="nr-appr-body" data-appr-body><p class="muted">Loading drafts…</p></div>
 
   <form class="nr-note" data-note>
     <label for="nr-note-text"><strong>Note to Max</strong> <span class="muted">Saved to mentor-notes and read at the next meeting.</span></label>
     <textarea id="nr-note-text" name="text" rows="3" maxlength="2000" placeholder="e.g. More iPhone fix guides this week. Skip gaming deals for now."></textarea>
-    <button type="submit">Send note</button>
+    <button type="submit" class="nx-btn nx-btn-sm">Send note</button>
     <span class="nr-note-msg" data-note-msg></span>
   </form>
 </section>

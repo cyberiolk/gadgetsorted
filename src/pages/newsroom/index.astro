@@ -1,12 +1,13 @@
 ---
-// Private newsroom dashboard. Locked behind an 8-digit PIN by functions/newsroom/_middleware.js (Cloudflare).
+// Private newsroom dashboard. Locked behind an 8-digit PIN by the Worker (worker/index.js).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MeetingReplay from '../../components/MeetingReplay.astro';
 import ApprovalsPanel from '../../components/ApprovalsPanel.astro';
 import NewsroomLive from '../../components/NewsroomLive.astro';
-import { TEAM, loadMeetings, parseBacklog } from '../../newsroom-team';
+import { loadMeetings, parseBacklog } from '../../newsroom-team';
 import backlogMd from '../../../newsroom/backlog.md?raw';
 import { getCollection } from 'astro:content';
+import '../../styles/newsroom.css';
 
 const meetings = loadMeetings();
 const latest = meetings[0];
@@ -18,68 +19,87 @@ const columns = [
   { key: 'in-review', label: 'In review' },
   { key: 'published', label: 'Published' },
 ];
-const posts = (await getCollection('posts', ({ data }) => !data.draft));
+const posts = await getCollection('posts', ({ data }) => !data.draft);
 const weekAgo = Date.now() - 7 * 86400000;
 const stats = [
-  { label: 'Published articles', value: posts.length },
-  { label: 'Published this week', value: posts.filter((p) => p.data.pubDate.valueOf() >= weekAgo).length },
-  { label: 'Ideas in pipeline', value: backlog.filter((b) => !['published', 'killed'].includes(b.status)).length },
-  { label: 'Meetings held', value: meetings.filter((m) => !m.example).length },
+  { label: 'Articles live', value: posts.length, icon: '📰' },
+  { label: 'Published this week', value: posts.filter((p) => p.data.pubDate.valueOf() >= weekAgo).length, icon: '📈' },
+  { label: 'Ideas in pipeline', value: backlog.filter((b) => !['published', 'killed'].includes(b.status)).length, icon: '💡' },
+  { label: 'Meetings held', value: meetings.filter((m) => !m.example).length, icon: '🗓️' },
 ];
 ---
 <BaseLayout title="Newsroom" description="Behind the scenes of the GadgetSorted AI newsroom." noindex>
-  <div class="wrap nr">
-    <header class="nr-head">
-      <p class="nr-eyebrow">Behind the scenes</p>
-      <h1>The Newsroom</h1>
-      <p class="nr-lede">The AI team that runs GadgetSorted: who they are, what they discussed, and what's moving through the pipeline.</p>
-    </header>
-
-    <NewsroomLive />
-
-    <ApprovalsPanel />
-
-    <section class="nr-stats">
-      {stats.map((s) => <div class="nr-stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
-    </section>
-
-
-    {latest && (
-      <section>
-        <h2 class="mod-h">Latest meeting <span class="nr-badge" data-real-badge>{latest.example ? 'Example (no real meeting yet)' : 'Published'}</span></h2>
-        <div data-real-meeting><MeetingReplay meeting={latest} /></div>
-      </section>
-    )}
-
-    <section>
-      <h2 class="mod-h">Pipeline</h2>
-      <div class="nr-board" data-real-pipeline>
-        {columns.map((col) => {
-          const items = backlog.filter((b) => b.status === col.key);
-          return (
-            <div class="nr-col">
-              <p class="nr-col-h">{col.label} <span>{items.length}</span></p>
-              {items.map((b) => <div class="nr-ticket"><span class="nr-ticket-type">{b.type}</span>{b.title}</div>)}
-              {items.length === 0 && <div class="nr-ticket nr-empty">Empty</div>}
-            </div>
-          );
-        })}
+  <div class="nx">
+    <header class="nx-hero">
+      <div class="nx-wrap nx-hero-inner">
+        <div>
+          <p class="nx-eyebrow">GadgetSorted · Behind the scenes</p>
+          <h1>Newsroom</h1>
+          <p class="nx-lede">Your AI editorial team, live: what they're debating, writing and publishing.</p>
+        </div>
+        <div class="nx-hero-side">
+          <a class="nx-btn nx-btn-ghost nx-btn-sm" href="/" target="_blank" rel="noopener">View site ↗</a>
+          <a class="nx-btn nx-btn-ghost nx-btn-sm" href="/newsroom/api/logout">Sign out</a>
+        </div>
       </div>
-    </section>
+    </header>
+    <nav class="nx-tabs" aria-label="Newsroom sections">
+      <div class="nx-wrap nx-tabs-inner">
+        <a href="#live">Live</a>
+        <a href="#approvals">Approvals</a>
+        <a href="#meetings">Meetings</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#stats">Stats</a>
+      </div>
+    </nav>
 
-    <section>
-      <h2 class="mod-h">Meeting history</h2>
-      <ul class="nr-history" data-real-history>
-        {meetings.map((m) => (
-          <li>
-            <a href={`/newsroom/${m.id}/`}>
-              <span class="nr-h-date">{m.example ? 'Example' : m.date} · {m.session}</span>
-              <span class="nr-h-sum">{m.summary}</span>
-              <span class="nr-h-ship">{m.shipped.length} shipped</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <main class="nx-wrap nx-main">
+      <NewsroomLive />
+
+      <div id="approvals" class="nx-anchor"><ApprovalsPanel /></div>
+
+      <section id="meetings" class="nx-section">
+        <div class="nx-section-head">
+          <h2>Latest meeting</h2>
+          {latest && <span class="nx-chip" data-real-badge>{latest.example ? 'Example' : 'Published'}</span>}
+        </div>
+        {latest && <div data-real-meeting><MeetingReplay meeting={latest} /></div>}
+        <h3 class="nx-sub-h">History</h3>
+        <ul class="nr-history" data-real-history>
+          {meetings.map((m) => (
+            <li>
+              <a href={`/newsroom/${m.id}/`}>
+                <span class="nr-h-date">{m.example ? 'Example' : m.date} · {m.session}</span>
+                <span class="nr-h-sum">{m.summary}</span>
+                <span class="nr-h-ship">{m.shipped.length} shipped</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="pipeline" class="nx-section">
+        <div class="nx-section-head"><h2>Pipeline</h2><span class="nx-chip">Swipe on mobile →</span></div>
+        <div class="nr-board" data-real-pipeline>
+          {columns.map((col) => {
+            const items = backlog.filter((b) => b.status === col.key);
+            return (
+              <div class={`nr-col nr-col-${col.key}`}>
+                <p class="nr-col-h">{col.label} <span>{items.length}</span></p>
+                {items.map((b) => <div class="nr-ticket"><span class="nr-ticket-type">{b.type}</span>{b.title}</div>)}
+                {items.length === 0 && <div class="nr-ticket nr-empty">Empty</div>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="stats" class="nx-section">
+        <div class="nx-section-head"><h2>At a glance</h2></div>
+        <div class="nx-kpis">
+          {stats.map((s) => <div class="nx-kpi"><span class="nx-kpi-icon" aria-hidden="true">{s.icon}</span><strong>{s.value}</strong><span>{s.label}</span></div>)}
+        </div>
+      </section>
+    </main>
   </div>
 </BaseLayout>

@@ -1,62 +1,125 @@
 ---
-// Live control room: run a meeting, watch it happen, toggle auto-publish, see the real latest meeting + pipeline.
+// Live control room: run a meeting, watch it happen, toggle auto-publish, real latest meeting + pipeline.
 import { TEAM } from '../newsroom-team';
 const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
+const steps = [
+  { key: 'setup', label: 'Setting up' },
+  { key: 'meeting', label: 'Meeting' },
+  { key: 'check', label: 'Quality check' },
+  { key: 'publish', label: 'Publish' },
+];
 ---
-<section class="lv" data-live data-team={JSON.stringify(TEAM)}>
-  <div class="lv-controls">
-    <div class="lv-run">
-      <select data-playbook aria-label="Meeting type">
-        <option value="morning-meeting">Morning meeting</option>
-        <option value="evening-meeting">Evening meeting</option>
-        <option value="weekly-review">Weekly review</option>
-      </select>
-      <input data-extra type="text" maxlength="500" placeholder="Optional instruction for Max (e.g. write a Click Frenzy laptop deals post)" />
-      <button class="nr-btn nr-btn-primary" data-run>▶ Run meeting now</button>
-    </div>
-    <label class="lv-toggle">
-      <input type="checkbox" data-auto />
-      <span class="lv-switch" aria-hidden="true"></span>
-      <span><strong>Auto-publish</strong> <span class="muted small" data-auto-text>Loading…</span></span>
-    </label>
-  </div>
-
-  <div class="lv-status" data-status>
-    <span class="lv-dot"></span><span data-status-text>Checking…</span>
-    <a class="small" data-run-link target="_blank" rel="noopener" hidden>View on GitHub ↗</a>
-  </div>
-
-  <ol class="lv-steps" data-steps>
-    <li data-step="setup">Setting up</li>
-    <li data-step="meeting">Meeting</li>
-    <li data-step="check">Quality check</li>
-    <li data-step="publish">Publish</li>
-  </ol>
-
-  <div class="lv-room">
-    <div class="lv-table" aria-hidden="true">
-      <span class="lv-table-label" data-room-label>Newsroom</span>
-    </div>
-    {seats.map((s) => (
-      <div class={`lv-seat lv-seat-${s}`} data-seat={s} style={`--c:${TEAM[s].color}`}>
-        <span class="nr-av nr-av-lg">{TEAM[s].name[0]}</span>
-        <span class="lv-name">{TEAM[s].name}</span>
-        <span class="lv-role">{TEAM[s].role}</span>
-        <span class="lv-bubble" data-bubble hidden></span>
+<div data-live data-team={JSON.stringify(TEAM)} class="nx-live">
+  <!-- Command bar -->
+  <section class="nx-card nx-command" aria-labelledby="nx-run-h">
+    <div class="nx-command-main">
+      <h2 id="nx-run-h" class="nx-card-h">Start a meeting</h2>
+      <div class="nx-run-row">
+        <label class="nx-field nx-field-select">
+          <span class="sr-only">Meeting type</span>
+          <select data-playbook>
+            <option value="morning-meeting">☀️ Morning meeting</option>
+            <option value="evening-meeting">🌙 Evening meeting</option>
+            <option value="weekly-review">📊 Weekly review</option>
+          </select>
+        </label>
+        <label class="nx-field nx-field-grow">
+          <span class="sr-only">Optional instruction for Max</span>
+          <input data-extra type="text" maxlength="500" placeholder="Optional: tell Max what to focus on…" />
+        </label>
+        <button class="nx-btn nx-btn-go" data-run type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span data-run-label>Run meeting now</span>
+        </button>
       </div>
-    ))}
+    </div>
+    <label class="nx-toggle">
+      <input type="checkbox" data-auto role="switch" />
+      <span class="nx-switch" aria-hidden="true"></span>
+      <span class="nx-toggle-text">
+        <strong>Auto-publish</strong>
+        <span class="nx-muted" data-auto-text>Loading…</span>
+      </span>
+    </label>
+  </section>
+
+  <!-- Status + stepper -->
+  <section class="nx-card nx-progress" aria-label="Meeting progress">
+    <div class="nx-status" data-status role="status" aria-live="polite">
+      <span class="nx-dot" aria-hidden="true"></span>
+      <span class="nx-status-text" data-status-text>Checking…</span>
+      <a class="nx-link" data-run-link target="_blank" rel="noopener" hidden>GitHub ↗</a>
+    </div>
+    <ol class="nx-steps" data-steps>
+      {steps.map((s, i) => (
+        <li data-step={s.key}><span class="nx-step-dot" aria-hidden="true">{i + 1}</span><span class="nx-step-label">{s.label}</span></li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Room + feed -->
+  <div class="nx-grid" id="live">
+    <div class="nx-col-main">
+      <section class="nx-card nx-stage-card" aria-labelledby="nx-room-h">
+        <div class="nx-card-head">
+          <h2 id="nx-room-h" class="nx-card-h">Meeting room</h2>
+          <span class="nx-chip" data-room-label>Quiet</span>
+        </div>
+        <div class="nx-stage">
+          <div class="nx-table" aria-hidden="true"></div>
+          {seats.map((s, i) => (
+            <button type="button" class={`nx-seat nx-seat-${i}`} data-seat={s} style={`--c:${TEAM[s].color}`} aria-label={`${TEAM[s].name}, ${TEAM[s].role}`} tabindex="-1">
+              <span class="nx-av">{TEAM[s].name[0]}</span>
+              <span class="nx-seat-name">{TEAM[s].name}</span>
+              <span class="nx-seat-role">{TEAM[s].role}</span>
+              <span class="nx-seat-bubble" data-bubble hidden></span>
+            </button>
+          ))}
+          <div class="nx-speaking" data-speaker aria-live="polite">
+            <span class="nx-av nx-av-xl" data-speaker-av>·</span>
+            <div class="nx-speaking-body">
+              <p class="nx-speaking-label">Now speaking</p>
+              <p class="nx-speaking-name" data-speaker-name>Nobody yet</p>
+              <p class="nx-speaking-text" data-speaker-text>Press <strong>Run meeting now</strong> and the team will gather here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="nx-card" aria-labelledby="nx-table-h">
+        <div class="nx-card-head">
+          <h2 id="nx-table-h" class="nx-card-h">On the table</h2>
+          <span class="nx-chip" data-board-count>0 topics</span>
+        </div>
+        <div class="nx-board" data-board><p class="nx-empty">Topics appear here as the team pitches and argues about them.</p></div>
+      </section>
+    </div>
+
+    <aside class="nx-col-side">
+      <section class="nx-card nx-feed-card" aria-labelledby="nx-feed-h">
+        <div class="nx-card-head">
+          <h2 id="nx-feed-h" class="nx-card-h">Live feed</h2>
+          <div class="nx-filters" role="group" aria-label="Filter the feed">
+            <button type="button" class="is-on" data-filter="all">All</button>
+            <button type="button" data-filter="talk">Talk</button>
+            <button type="button" data-filter="topic">Topics</button>
+            <button type="button" data-filter="research">Research</button>
+            <button type="button" data-filter="work">Work</button>
+          </div>
+        </div>
+        <ol class="nx-feed" data-feed aria-live="polite" aria-relevant="additions"><li class="nx-empty">When a meeting runs, every step appears here live.</li></ol>
+        <button type="button" class="nx-jump" data-jump hidden>↓ New activity</button>
+      </section>
+    </aside>
   </div>
 
-  <div class="lv-board-wrap">
-    <h3 class="mod-h">On the table</h3>
-    <div class="lv-board" data-board><p class="muted small lv-board-empty">Topics appear here as the team pitches and argues about them.</p></div>
+  <!-- Mobile dock -->
+  <div class="nx-dock" data-dock>
+    <span class="nx-dot" aria-hidden="true"></span>
+    <span class="nx-dock-text" data-dock-text>Checking…</span>
+    <button class="nx-btn nx-btn-go nx-btn-sm" data-run-dock type="button">▶ Run</button>
   </div>
-
-  <div class="lv-feed-wrap">
-    <h3 class="mod-h">Live feed</h3>
-    <ol class="lv-feed" data-feed><li class="lv-empty muted">When a meeting runs, every step appears here live.</li></ol>
-  </div>
-</section>
+</div>
 
 <script is:inline>
 (function () {
@@ -64,6 +127,7 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
   if (!root) return;
   var TEAM = JSON.parse(root.dataset.team);
   var $ = function (s, r) { return (r || root).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var api = function (path, opts) {
     opts = opts || {};
@@ -71,8 +135,9 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
     if (opts.body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opts.body); }
     return fetch('/newsroom/api/' + path, o).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Request failed'); return d; }); });
   };
-  var ICON = { topic: '📌', say: '🗣', browse: '🗂️', start: '🟢', handoff: '➡️', report: '💬', search: '🔎', read: '📖', write: '✍️', notes: '🗂️', check: '✅', image: '🖼️', done: '🏁', note: '•' };
+  var ICON = { topic: '📌', say: '💬', browse: '🗂️', start: '🟢', handoff: '➡️', report: '📝', search: '🔎', read: '📖', write: '✍️', notes: '🗂️', check: '✅', image: '🖼️', done: '🏁', note: '•' };
   var VERB = { browse: 'is looking through', search: 'is searching', read: 'is reading', write: 'is writing', notes: 'is updating notes', check: 'is running checks', image: 'is finding an image' };
+  var GROUP = { say: 'talk', report: 'talk', handoff: 'talk', start: 'talk', done: 'talk', topic: 'topic', search: 'research', read: 'research', browse: 'research', write: 'work', notes: 'work', check: 'work', image: 'work' };
 
   // ── Status + steps ──
   var runId = null, running = false, lastEvent = 0, startedAt = null, timer = null;
@@ -85,73 +150,90 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
   }
   function paintSteps(steps, run) {
     var state = { setup: 'todo', meeting: 'todo', check: 'todo', publish: 'todo' };
+    var rank = { todo: 0, skip: 1, done: 2, active: 3, fail: 4 };
     (steps || []).forEach(function (s) {
       var k = stepKey(s.name); if (!k) return;
       var st = s.status === 'completed' ? (s.conclusion === 'failure' ? 'fail' : s.conclusion === 'skipped' ? 'skip' : 'done') : s.status === 'in_progress' ? 'active' : 'todo';
-      var rank = { todo: 0, skip: 1, done: 2, active: 3, fail: 4 };
-      if (rank[st] > rank[state[k]] || (state[k] === 'done' && st === 'active')) state[k] = st;
+      if (rank[st] > rank[state[k]]) state[k] = st;
     });
-    if (run && run.status !== 'completed' && !steps.length) state.setup = 'active';
-    root.querySelectorAll('[data-step]').forEach(function (li) { li.className = 'lv-' + state[li.dataset.step]; });
+    if (run && run.status !== 'completed' && !(steps || []).length) state.setup = 'active';
+    $$('[data-step]').forEach(function (li) { li.className = 'is-' + state[li.dataset.step]; li.setAttribute('aria-current', state[li.dataset.step] === 'active' ? 'step' : 'false'); });
   }
   function fmt(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's'; }
+  function setStatus(cls, text) {
+    $('[data-status]').className = 'nx-status ' + cls; $('[data-status-text]').textContent = text;
+    $('[data-dock]').className = 'nx-dock ' + cls; $('[data-dock-text]').textContent = text;
+  }
   function paintStatus(d) {
-    var el = $('[data-status]'), txt = $('[data-status-text]'), link = $('[data-run-link]');
-    var r = d.run;
-    if (!r) { el.className = 'lv-status'; txt.textContent = 'No meetings yet. Press Run meeting now.'; link.hidden = true; return; }
+    var r = d.run, link = $('[data-run-link]');
+    if (!r) { setStatus('', 'No meetings yet'); link.hidden = true; return; }
     link.hidden = false; link.href = r.url;
     startedAt = new Date(r.started).getTime();
-    if (r.status !== 'completed') {
-      el.className = 'lv-status is-running';
-      txt.textContent = 'Meeting in progress · ' + fmt(Date.now() - startedAt);
-    } else if (r.conclusion === 'success') {
-      el.className = 'lv-status is-done';
-      txt.textContent = 'Last meeting finished ' + new Date(r.updated).toLocaleString('en-AU', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
-    } else {
-      el.className = 'lv-status is-fail';
-      txt.textContent = 'Last meeting ' + (r.conclusion || 'stopped') + '. Open GitHub for details.';
-    }
+    if (r.status !== 'completed') setStatus('is-running', 'Live · ' + fmt(Date.now() - startedAt));
+    else if (r.conclusion === 'success') setStatus('is-done', 'Last meeting ' + new Date(r.updated).toLocaleString('en-AU', { weekday: 'short', hour: 'numeric', minute: '2-digit' }));
+    else setStatus('is-fail', 'Last meeting ' + (r.conclusion || 'stopped'));
+  }
+  function setRunButtons(disabled, label) {
+    [$('[data-run]'), $('[data-run-dock]')].forEach(function (b) { b.disabled = disabled; });
+    $('[data-run-label]').textContent = label; $('[data-run-dock]').textContent = disabled ? '● Live' : '▶ Run';
   }
   function pollStatus() {
     api('run').then(function (d) {
-      if (d.error) throw new Error(d.error);
       var wasRunning = running;
       running = !!(d.run && d.run.status !== 'completed');
       if (d.run && d.run.id !== runId) { runId = d.run.id; lastEvent = 0; clearFeed(); }
       paintStatus(d); paintSteps(d.steps, d.run);
-      $('[data-run]').disabled = running;
-      $('[data-run]').textContent = running ? 'Meeting running…' : '▶ Run meeting now';
+      setRunButtons(running, running ? 'Meeting running…' : 'Run meeting now');
       pollFeed();
       if (wasRunning && !running) { setTimeout(loadOverview, 4000); if (window.__reloadApprovals) window.__reloadApprovals(); }
-    }).catch(function (e) { $('[data-status-text]').textContent = e.message; })
+    }).catch(function (e) { setStatus('is-fail', e.message); })
       .finally(function () { clearTimeout(timer); timer = setTimeout(pollStatus, running ? 4000 : 20000); });
   }
 
-  // ── Live feed + room ──
-  function clearFeed() { topics = {}; renderBoard(); $('[data-feed]').innerHTML = ''; root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.remove('is-active', 'is-done'); $('[data-bubble]', s).hidden = true; }); }
-  function setActive(who, text) {
-    root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.toggle('is-active', s.dataset.seat === who); });
-    var seat = root.querySelector('[data-seat="' + who + '"]');
-    if (seat) { seat.classList.add('is-done'); var b = $('[data-bubble]', seat); b.textContent = text; b.hidden = false; }
-    root.querySelectorAll('[data-seat]').forEach(function (s) { if (s.dataset.seat !== who) $('[data-bubble]', s).hidden = true; });
-    $('[data-room-label]').textContent = TEAM[who] ? TEAM[who].name + ' has the floor' : 'Newsroom';
+  // ── Room ──
+  function setSpeaker(who, text) {
+    var t = TEAM[who] || { name: 'Newsroom', role: '', color: '#888' };
+    $$('[data-seat]').forEach(function (s) {
+      var on = s.dataset.seat === who;
+      s.classList.toggle('is-active', on);
+      if (on) s.classList.add('has-spoken');
+      var b = $('[data-bubble]', s); b.hidden = !on; if (on) b.textContent = text.length > 70 ? text.slice(0, 69) + '…' : text;
+    });
+    var sp = $('[data-speaker]'); sp.style.setProperty('--c', t.color); sp.classList.add('is-on');
+    $('[data-speaker-av]').textContent = t.name[0];
+    $('[data-speaker-name]').innerHTML = esc(t.name) + (t.role ? ' <span>' + esc(t.role) + '</span>' : '');
+    $('[data-speaker-text]').textContent = text;
+    $('[data-room-label]').textContent = t.name + ' has the floor';
   }
+  function resetRoom() {
+    $$('[data-seat]').forEach(function (s) { s.classList.remove('is-active', 'has-spoken'); $('[data-bubble]', s).hidden = true; });
+    var sp = $('[data-speaker]'); sp.classList.remove('is-on');
+    $('[data-speaker-av]').textContent = '·'; $('[data-speaker-name]').textContent = 'Nobody yet';
+    $('[data-speaker-text]').innerHTML = 'Press <strong>Run meeting now</strong> and the team will gather here.';
+    $('[data-room-label]').textContent = 'Quiet';
+  }
+
   // ── Topic board ──
   var topics = {};
   function topicKey(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   function renderBoard() {
     var board = $('[data-board]'); var list = Object.values(topics);
-    if (!list.length) { board.innerHTML = '<p class="muted small lv-board-empty">Topics appear here as the team pitches and argues about them.</p>'; return; }
+    $('[data-board-count]').textContent = list.length + (list.length === 1 ? ' topic' : ' topics');
+    if (!list.length) { board.innerHTML = '<p class="nx-empty">Topics appear here as the team pitches and argues about them.</p>'; return; }
+    var order = { go: 0, undefined: 1, null: 1, kill: 2 };
+    list.sort(function (a, b) { return (order[a.verdict] - order[b.verdict]); });
     board.innerHTML = list.map(function (t) {
       var by = TEAM[t.by] || { name: '?', color: '#888' };
-      var cls = t.verdict === 'go' ? ' is-go' : t.verdict === 'kill' ? ' is-kill' : '';
-      return '<article class="lv-topic' + cls + '">' +
-        '<p class="lv-topic-meta">' + (t.type ? '<span>' + esc(t.type) + '</span>' : '') + '<span class="muted">pitched by ' + esc(by.name) + '</span>' +
-          (t.verdict ? '<span class="lv-verdict lv-verdict-' + t.verdict + '">' + (t.verdict === 'go' ? '✓ GO' : '✗ KILLED') + '</span>' : '<span class="lv-verdict">Debating</span>') + '</p>' +
-        '<h4>' + esc(t.title) + '</h4>' + (t.reason ? '<p class="small muted">' + esc(t.reason) + '</p>' : '') +
-        (t.votes.length ? '<ul class="lv-votes">' + t.votes.map(function (v) { var p = TEAM[v.who] || { name: v.who, color: '#888' };
-          return '<li class="lv-vote lv-vote-' + v.stance + '" style="--c:' + p.color + '"><span class="nr-av nr-av-sm">' + esc(p.name[0]) + '</span><span><strong>' + esc(p.name) + '</strong> ' + (v.stance === 'back' ? '👍' : '👎') + ' ' + esc(v.reason) + '</span></li>'; }).join('') + '</ul>' : '') +
-        (t.why ? '<p class="lv-why"><strong>Max:</strong> ' + esc(t.why) + '</p>' : '') +
+      var backs = t.votes.filter(function (v) { return v.stance === 'back'; }).length, opp = t.votes.length - backs;
+      return '<article class="nx-topic' + (t.verdict ? ' is-' + t.verdict : '') + '">' +
+        '<header><span class="nx-topic-type">' + esc(t.type || 'Idea') + '</span>' +
+        '<span class="nx-verdict">' + (t.verdict === 'go' ? 'Go' : t.verdict === 'kill' ? 'Killed' : 'Debating') + '</span></header>' +
+        '<h3>' + esc(t.title) + '</h3>' +
+        '<p class="nx-topic-by"><span class="nx-av nx-av-xs" style="--c:' + by.color + '">' + esc(by.name[0]) + '</span>Pitched by ' + esc(by.name) + (t.reason ? ' · ' + esc(t.reason) : '') + '</p>' +
+        (t.votes.length ? '<div class="nx-tally"><span class="nx-tally-up" style="flex:' + (backs || 0.001) + '"></span><span class="nx-tally-down" style="flex:' + (opp || 0.001) + '"></span></div>' +
+          '<ul class="nx-votes">' + t.votes.map(function (v) { var p = TEAM[v.who] || { name: v.who, color: '#888' };
+            return '<li class="is-' + v.stance + '"><span class="nx-av nx-av-xs" style="--c:' + p.color + '">' + esc(p.name[0]) + '</span><p><strong>' + esc(p.name) + (v.stance === 'back' ? ' backs' : ' opposes') + '</strong> ' + esc(v.reason) + '</p></li>'; }).join('') + '</ul>' : '') +
+        (t.why ? '<p class="nx-ruling"><strong>Max’s ruling:</strong> ' + esc(t.why) + '</p>' : '') +
       '</article>';
     }).join('');
   }
@@ -169,40 +251,61 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
       : name + (t.action === 'back' ? ' backs' : ' opposes') + ' “' + t.title + '”' + (t.reason ? ': ' + t.reason : '');
   }
 
+  // ── Feed ──
+  var filter = 'all', feed = $('[data-feed]'), jump = $('[data-jump]');
+  function nearBottom() { return feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80; }
+  function clearFeed() { topics = {}; renderBoard(); feed.innerHTML = ''; resetRoom(); }
   function addEvent(e) {
     if (e.kind === 'topic') { var said = applyTopic(e); if (!said) return; e = Object.assign({}, e, { text: said }); }
-    var feed = $('[data-feed]'); var empty = feed.querySelector('.lv-empty'); if (empty) empty.remove();
+    var empty = feed.querySelector('.nx-empty'); if (empty) empty.remove();
     var t = TEAM[e.who] || { name: 'System', color: '#888' };
-    var line = e.kind === 'handoff' ? 'Max → ' + e.text : (VERB[e.kind] ? t.name + ' ' + VERB[e.kind] + ': ' + e.text : e.text);
+    var line = e.kind === 'handoff' ? 'Over to ' + e.text : (VERB[e.kind] ? VERB[e.kind].charAt(0).toUpperCase() + VERB[e.kind].slice(1) + ' ' + e.text : e.text);
+    if (VERB[e.kind]) line = t.name + ' ' + VERB[e.kind] + ': ' + e.text;
+    var group = GROUP[e.kind] || 'talk';
+    var stick = nearBottom();
     var li = document.createElement('li');
-    li.className = 'lv-ev lv-ev-' + e.kind;
+    li.className = 'nx-ev nx-ev-' + e.kind; li.dataset.group = group;
     li.style.setProperty('--c', t.color);
-    li.innerHTML = '<span class="nr-av nr-av-sm">' + esc(t.name[0]) + '</span><div><p class="lv-ev-meta"><strong>' + esc(t.name) + '</strong> <span>' + (ICON[e.kind] || '•') + ' ' + new Date(e.ts).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '</span></p><p>' + esc(line) + '</p></div>';
+    if (filter !== 'all' && filter !== group) li.hidden = true;
+    li.innerHTML = '<span class="nx-av nx-av-sm">' + esc(t.name[0]) + '</span><div class="nx-ev-body"><p class="nx-ev-meta"><strong>' + esc(t.name) + '</strong><span class="nx-ev-kind">' + (ICON[e.kind] || '•') + '</span><time>' + new Date(e.ts).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '</time></p><p class="nx-ev-text">' + esc(line) + '</p></div>';
     feed.appendChild(li);
-    feed.scrollTop = feed.scrollHeight;
-    var bubble = e.kind === 'handoff' ? 'Over to ' + e.text : (VERB[e.kind] ? (VERB[e.kind].replace('is ', '').charAt(0).toUpperCase() + VERB[e.kind].replace('is ', '').slice(1) + '…') : e.text);
-    setActive(e.kind === 'handoff' ? 'max' : e.who, bubble.length > 120 ? bubble.slice(0, 119) + '…' : bubble);
-    if (e.kind === 'done') root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.remove('is-active'); });
+    if (stick) feed.scrollTop = feed.scrollHeight; else jump.hidden = false;
+    var bubble = e.kind === 'handoff' ? 'Over to ' + e.text : (VERB[e.kind] ? VERB[e.kind].replace('is ', '').replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + e.text : e.text);
+    setSpeaker(e.kind === 'handoff' ? 'max' : e.who, bubble);
+    if (e.kind === 'done') { $$('[data-seat]').forEach(function (s) { s.classList.remove('is-active'); }); $('[data-room-label]').textContent = 'Meeting over'; }
   }
+  feed.addEventListener('scroll', function () { if (nearBottom()) jump.hidden = true; });
+  jump.addEventListener('click', function () { feed.scrollTop = feed.scrollHeight; jump.hidden = true; });
+  $$('[data-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.dataset.filter;
+      $$('[data-filter]').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+      $$('.nx-ev', feed).forEach(function (li) { li.hidden = filter !== 'all' && li.dataset.group !== filter; });
+    });
+  });
   function pollFeed() {
     if (!runId) return;
     api('live?run=' + encodeURIComponent(runId) + '&after=' + lastEvent).then(function (d) {
+      var first = lastEvent === 0;
       (d.events || []).forEach(function (e) { lastEvent = Math.max(lastEvent, e.id); addEvent(e); });
-      if (d.error && !$('[data-feed] .lv-ev')) $('[data-feed]').innerHTML = '<li class="lv-empty muted">' + esc(d.error) + '</li>';
+      if (first && (d.events || []).length) { feed.scrollTop = feed.scrollHeight; jump.hidden = true; }
+      if (d.error && !feed.querySelector('.nx-ev')) feed.innerHTML = '<li class="nx-empty">' + esc(d.error) + '</li>';
     }).catch(function () {});
   }
 
-  // ── Run button ──
-  $('[data-run]').addEventListener('click', function () {
-    var btn = this; btn.disabled = true; btn.textContent = 'Starting…';
+  // ── Run ──
+  function run() {
+    setRunButtons(true, 'Starting…');
     api('run', { method: 'POST', body: { playbook: $('[data-playbook]').value, extra: $('[data-extra]').value } })
-      .then(function () { clearFeed(); $('[data-status-text]').textContent = 'Starting meeting… (GitHub takes ~20 seconds to spin up)'; $('[data-status]').className = 'lv-status is-running'; runId = null; setTimeout(pollStatus, 6000); })
-      .catch(function (e) { btn.disabled = false; btn.textContent = '▶ Run meeting now'; alert(e.message); });
-  });
+      .then(function () { clearFeed(); setStatus('is-running', 'Starting… (about 20 seconds)'); runId = null; setTimeout(pollStatus, 6000); document.getElementById('live').scrollIntoView({ behavior: 'smooth', block: 'start' }); })
+      .catch(function (e) { setRunButtons(false, 'Run meeting now'); alert(e.message); });
+  }
+  $('[data-run]').addEventListener('click', run);
+  $('[data-run-dock]').addEventListener('click', run);
 
-  // ── Auto-publish toggle ──
+  // ── Auto-publish ──
   var auto = $('[data-auto]'), autoText = $('[data-auto-text]');
-  function paintAuto(on) { auto.checked = on; autoText.textContent = on ? 'ON: the team publishes straight to the site after its own checks.' : 'OFF: articles wait for your approval below.'; }
+  function paintAuto(on) { auto.checked = on; auto.setAttribute('aria-checked', on); autoText.textContent = on ? 'On: publishes straight after the team’s own checks' : 'Off: new articles wait for your approval'; }
   api('settings').then(function (d) { paintAuto(!!d.autoPublish); }).catch(function (e) { autoText.textContent = e.message; auto.disabled = true; });
   auto.addEventListener('change', function () {
     var want = auto.checked; auto.disabled = true;
@@ -214,19 +317,20 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
   function meetingHtml(m) {
     var label = { morning: 'Morning meeting', evening: 'Evening meeting', weekly: 'Weekly review' }[m.session] || 'Meeting';
     var who = Array.from(new Set((m.transcript || []).map(function (t) { return t.who; })));
-    return '<section class="nr-meeting"><header class="nr-meeting-head"><div><p class="nr-eyebrow">' + esc(m.date) + ' · ' + label + '</p><p class="nr-summary">' + esc(m.summary) + '</p></div>' +
-      '<div class="nr-attendees">' + who.map(function (w) { var t = TEAM[w] || { name: '?', color: '#888' }; return '<span class="nr-av nr-av-sm" style="--c:' + t.color + '">' + esc(t.name[0]) + '</span>'; }).join('') + '</div></header>' +
+    var li = function (a) { return (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); };
+    return '<section class="nr-meeting"><header class="nr-meeting-head"><div><p class="nx-eyebrow">' + esc(m.date) + ' · ' + label + '</p><p class="nr-summary">' + esc(m.summary) + '</p></div>' +
+      '<div class="nr-attendees">' + who.map(function (w) { var t = TEAM[w] || { name: '?', color: '#888' }; return '<span class="nx-av nx-av-sm" style="--c:' + t.color + '">' + esc(t.name[0]) + '</span>'; }).join('') + '</div></header>' +
       '<ol class="nr-chat">' + (m.transcript || []).map(function (t) { var p = TEAM[t.who] || { name: t.who, role: '', color: '#888' };
-        return '<li class="nr-msg' + (t.who === 'max' ? ' nr-msg-lead' : '') + '" style="--c:' + p.color + '"><span class="nr-av">' + esc(p.name[0]) + '</span><div class="nr-bubble"><p class="nr-who"><strong>' + esc(p.name) + '</strong> <span>' + esc(p.role) + '</span></p><p>' + esc(t.text) + '</p></div></li>'; }).join('') + '</ol>' +
-      '<div class="nr-outcomes"><div class="nr-card"><h3>✅ Decisions</h3><ul>' + (m.decisions || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="nr-card"><h3>📦 Shipped</h3><ul>' + ((m.shipped || []).length ? m.shipped.map(function (s) { return '<li>' + (s.url ? '<a href="' + esc(s.url) + '">' + esc(s.title) + '</a>' : esc(s.title)) + ' <span class="nr-status nr-status-' + esc(String(s.status).replace(/\s+/g, '-')) + '">' + esc(s.status) + '</span></li>'; }).join('') : '<li class="muted">Nothing shipped</li>') + '</ul></div>' +
-      '<div class="nr-card"><h3>⏭ Next</h3><ul>' + (m.next || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div></section>';
+        return '<li class="nr-msg' + (t.who === 'max' ? ' nr-msg-lead' : '') + '" style="--c:' + p.color + '"><span class="nx-av">' + esc(p.name[0]) + '</span><div class="nr-bubble"><p class="nr-who"><strong>' + esc(p.name) + '</strong> <span>' + esc(p.role) + '</span></p><p>' + esc(t.text) + '</p></div></li>'; }).join('') + '</ol>' +
+      '<div class="nr-outcomes"><div class="nr-card"><h3>Decisions</h3><ul>' + li(m.decisions) + '</ul></div>' +
+      '<div class="nr-card"><h3>Shipped</h3><ul>' + ((m.shipped || []).length ? m.shipped.map(function (s) { return '<li>' + (s.url ? '<a href="' + esc(s.url) + '">' + esc(s.title) + '</a>' : esc(s.title)) + ' <span class="nr-status nr-status-' + esc(String(s.status).replace(/\s+/g, '-')) + '">' + esc(s.status) + '</span></li>'; }).join('') : '<li class="nx-muted">Nothing shipped</li>') + '</ul></div>' +
+      '<div class="nr-card"><h3>Next</h3><ul>' + li(m.next) + '</ul></div></div></section>';
   }
   function backlogHtml(md) {
     var rows = md.split('\n').filter(function (l) { return /^\|\s*\d+\s*\|/.test(l); }).map(function (l) { var c = l.split('|').slice(1, -1).map(function (x) { return x.trim(); }); return { title: c[1], type: c[2], status: (c[5] || '').toLowerCase() }; });
     var cols = [['idea', 'Ideas'], ['briefed', 'Briefed'], ['drafted', 'Drafting'], ['in-review', 'In review'], ['published', 'Published']];
     return cols.map(function (c) { var items = rows.filter(function (r) { return r.status === c[0]; });
-      return '<div class="nr-col"><p class="nr-col-h">' + c[1] + ' <span>' + items.length + '</span></p>' + (items.length ? items.map(function (b) { return '<div class="nr-ticket"><span class="nr-ticket-type">' + esc(b.type) + '</span>' + esc(b.title) + '</div>'; }).join('') : '<div class="nr-ticket nr-empty">Empty</div>') + '</div>'; }).join('');
+      return '<div class="nr-col nr-col-' + c[0] + '"><p class="nr-col-h">' + c[1] + ' <span>' + items.length + '</span></p>' + (items.length ? items.map(function (b) { return '<div class="nr-ticket"><span class="nr-ticket-type">' + esc(b.type) + '</span>' + esc(b.title) + '</div>'; }).join('') : '<div class="nr-ticket nr-empty">Empty</div>') + '</div>'; }).join('');
   }
   function loadOverview() {
     api('overview').then(function (d) {
@@ -234,14 +338,14 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
       if (d.meeting && mt) mt.innerHTML = meetingHtml(d.meeting);
       if (d.backlog && pl) pl.innerHTML = backlogHtml(d.backlog);
       if (hist && d.meetings && d.meetings.length) {
-        hist.innerHTML = d.meetings.map(function (id) { return '<li><a href="#" data-load-meeting="' + esc(id) + '"><span class="nr-h-date">' + esc(id) + '</span><span class="nr-h-sum">Open this meeting</span><span class="nr-h-ship">' + (d.ref === 'main' ? 'published' : 'from latest drafts') + '</span></a></li>'; }).join('');
+        hist.innerHTML = d.meetings.map(function (id) { return '<li><a href="#meetings" data-load-meeting="' + esc(id) + '"><span class="nr-h-date">' + esc(id) + '</span><span class="nr-h-sum">Open this meeting</span><span class="nr-h-ship">' + (d.ref === 'main' ? 'Published' : 'Latest drafts') + '</span></a></li>'; }).join('');
         hist.querySelectorAll('[data-load-meeting]').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); api('overview?id=' + encodeURIComponent(a.dataset.loadMeeting)).then(function (x) { if (x.meeting && mt) { mt.innerHTML = meetingHtml(x.meeting); mt.scrollIntoView({ behavior: 'smooth' }); } }); }); });
       }
-      var badge = document.querySelector('[data-real-badge]'); if (badge) badge.textContent = d.meeting ? 'Live from GitHub' : 'Example (no real meeting yet)';
+      var badge = document.querySelector('[data-real-badge]'); if (badge) badge.textContent = d.meeting ? 'Live from GitHub' : 'Example';
     }).catch(function () {});
   }
 
-  setInterval(function () { if (running && startedAt) $('[data-status-text]').textContent = 'Meeting in progress · ' + fmt(Date.now() - startedAt); }, 1000);
+  setInterval(function () { if (running && startedAt) { var txt = 'Live · ' + fmt(Date.now() - startedAt); $('[data-status-text]').textContent = txt; $('[data-dock-text]').textContent = txt; } }, 1000);
   pollStatus();
   loadOverview();
 })();
