@@ -47,6 +47,11 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
     ))}
   </div>
 
+  <div class="lv-board-wrap">
+    <h3 class="mod-h">On the table</h3>
+    <div class="lv-board" data-board><p class="muted small lv-board-empty">Topics appear here as the team pitches and argues about them.</p></div>
+  </div>
+
   <div class="lv-feed-wrap">
     <h3 class="mod-h">Live feed</h3>
     <ol class="lv-feed" data-feed><li class="lv-empty muted">When a meeting runs, every step appears here live.</li></ol>
@@ -66,7 +71,7 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
     if (opts.body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opts.body); }
     return fetch('/newsroom/api/' + path, o).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Request failed'); return d; }); });
   };
-  var ICON = { say: '🗣', browse: '🗂️', start: '🟢', handoff: '➡️', report: '💬', search: '🔎', read: '📖', write: '✍️', notes: '🗂️', check: '✅', image: '🖼️', done: '🏁', note: '•' };
+  var ICON = { topic: '📌', say: '🗣', browse: '🗂️', start: '🟢', handoff: '➡️', report: '💬', search: '🔎', read: '📖', write: '✍️', notes: '🗂️', check: '✅', image: '🖼️', done: '🏁', note: '•' };
   var VERB = { browse: 'is looking through', search: 'is searching', read: 'is reading', write: 'is writing', notes: 'is updating notes', check: 'is running checks', image: 'is finding an image' };
 
   // ── Status + steps ──
@@ -123,7 +128,7 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
   }
 
   // ── Live feed + room ──
-  function clearFeed() { $('[data-feed]').innerHTML = ''; root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.remove('is-active', 'is-done'); $('[data-bubble]', s).hidden = true; }); }
+  function clearFeed() { topics = {}; renderBoard(); $('[data-feed]').innerHTML = ''; root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.remove('is-active', 'is-done'); $('[data-bubble]', s).hidden = true; }); }
   function setActive(who, text) {
     root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.toggle('is-active', s.dataset.seat === who); });
     var seat = root.querySelector('[data-seat="' + who + '"]');
@@ -131,7 +136,41 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
     root.querySelectorAll('[data-seat]').forEach(function (s) { if (s.dataset.seat !== who) $('[data-bubble]', s).hidden = true; });
     $('[data-room-label]').textContent = TEAM[who] ? TEAM[who].name + ' has the floor' : 'Newsroom';
   }
+  // ── Topic board ──
+  var topics = {};
+  function topicKey(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function renderBoard() {
+    var board = $('[data-board]'); var list = Object.values(topics);
+    if (!list.length) { board.innerHTML = '<p class="muted small lv-board-empty">Topics appear here as the team pitches and argues about them.</p>'; return; }
+    board.innerHTML = list.map(function (t) {
+      var by = TEAM[t.by] || { name: '?', color: '#888' };
+      var cls = t.verdict === 'go' ? ' is-go' : t.verdict === 'kill' ? ' is-kill' : '';
+      return '<article class="lv-topic' + cls + '">' +
+        '<p class="lv-topic-meta">' + (t.type ? '<span>' + esc(t.type) + '</span>' : '') + '<span class="muted">pitched by ' + esc(by.name) + '</span>' +
+          (t.verdict ? '<span class="lv-verdict lv-verdict-' + t.verdict + '">' + (t.verdict === 'go' ? '✓ GO' : '✗ KILLED') + '</span>' : '<span class="lv-verdict">Debating</span>') + '</p>' +
+        '<h4>' + esc(t.title) + '</h4>' + (t.reason ? '<p class="small muted">' + esc(t.reason) + '</p>' : '') +
+        (t.votes.length ? '<ul class="lv-votes">' + t.votes.map(function (v) { var p = TEAM[v.who] || { name: v.who, color: '#888' };
+          return '<li class="lv-vote lv-vote-' + v.stance + '" style="--c:' + p.color + '"><span class="nr-av nr-av-sm">' + esc(p.name[0]) + '</span><span><strong>' + esc(p.name) + '</strong> ' + (v.stance === 'back' ? '👍' : '👎') + ' ' + esc(v.reason) + '</span></li>'; }).join('') + '</ul>' : '') +
+        (t.why ? '<p class="lv-why"><strong>Max:</strong> ' + esc(t.why) + '</p>' : '') +
+      '</article>';
+    }).join('');
+  }
+  function applyTopic(e) {
+    var t; try { t = JSON.parse(e.text); } catch (x) { return null; }
+    var k = topicKey(t.title); if (!k) return null;
+    var cur = topics[k] || (topics[k] = { title: t.title, by: e.who, type: '', reason: '', votes: [], verdict: null, why: '' });
+    if (t.action === 'pitch') { if (!cur.reason) { cur.by = e.who; cur.type = t.type || cur.type; cur.reason = t.reason || ''; } }
+    else if (t.action === 'back' || t.action === 'oppose') cur.votes.push({ who: e.who, stance: t.action, reason: t.reason || '' });
+    else if (t.action === 'decide') { cur.verdict = t.verdict; cur.why = t.reason || ''; }
+    renderBoard();
+    var name = (TEAM[e.who] || { name: e.who }).name;
+    return t.action === 'pitch' ? name + ' pitched “' + t.title + '”' + (t.reason ? ': ' + t.reason : '')
+      : t.action === 'decide' ? 'Max ruled ' + (t.verdict === 'go' ? 'GO' : 'KILL') + ' on “' + t.title + '”' + (t.reason ? ': ' + t.reason : '')
+      : name + (t.action === 'back' ? ' backs' : ' opposes') + ' “' + t.title + '”' + (t.reason ? ': ' + t.reason : '');
+  }
+
   function addEvent(e) {
+    if (e.kind === 'topic') { var said = applyTopic(e); if (!said) return; e = Object.assign({}, e, { text: said }); }
     var feed = $('[data-feed]'); var empty = feed.querySelector('.lv-empty'); if (empty) empty.remove();
     var t = TEAM[e.who] || { name: 'System', color: '#888' };
     var line = e.kind === 'handoff' ? 'Max → ' + e.text : (VERB[e.kind] ? t.name + ' ' + VERB[e.kind] + ': ' + e.text : e.text);

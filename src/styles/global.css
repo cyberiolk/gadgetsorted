@@ -536,3 +536,26 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 78%; line-height: 1.05; 
 .lv-empty { padding: 10px; }
 @keyframes lvin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .mod-h .nr-badge { margin-left: 8px; font-size: 0.65rem; vertical-align: middle; }
+
+/* Live topic board */
+.lv-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.lv-board-empty { margin: 0; }
+.lv-topic { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; animation: lvin .35s ease; }
+.lv-topic.is-go { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); }
+.lv-topic.is-kill { opacity: 0.6; }
+.lv-topic.is-kill h4 { text-decoration: line-through; }
+.lv-topic h4 { margin: 0; font-family: var(--display); font-stretch: 80%; font-size: 1.15rem; line-height: 1.15; }
+.lv-topic p { margin: 0; }
+.lv-topic-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.lv-topic-meta > span:first-child { color: var(--accent); }
+.lv-verdict { margin-left: auto; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.lv-verdict-go { color: var(--good); border-color: var(--good); }
+.lv-verdict-kill { color: var(--bad); border-color: var(--bad); }
+.lv-votes { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lv-vote { display: flex; gap: 8px; align-items: flex-start; font-size: 0.85rem; line-height: 1.35; }
+.lv-vote .nr-av-sm { margin: 0; flex-shrink: 0; width: 22px; height: 22px; font-size: 0.7rem; }
+.lv-vote-oppose strong { color: var(--bad); }
+.lv-vote-back strong { color: var(--good); }
+.lv-why { font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 6px; }
+.lv-ev-topic { border-left: 3px solid var(--c); }
+.lv-ev-say p:last-child { font-size: 1rem; }

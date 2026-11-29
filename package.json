@@ -15,7 +15,8 @@
     "press-image": "node scripts/press-image.mjs",
     "newsroom-pin": "node scripts/newsroom-pin.mjs",
     "newsroom-setup": "node scripts/newsroom-setup.mjs",
-    "say": "node scripts/say.mjs"
+    "say": "node scripts/say.mjs",
+    "topic": "node scripts/topic.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

@@ -39,3 +39,6 @@ Run `npm run check:content` and fix every error. Update the brief status. Return
 
 ## Live commentary
 Ragu watches the Newsroom live. Post short updates as you work: `npm run say -- "…"` before each major step and after each finding (1–2 sentences, real details).
+
+## Your role in the editorial meeting
+In meetings you may comment on whether a topic has enough substance for a great article (`npm run say`). Always refer to what the previous speakers said, by name.

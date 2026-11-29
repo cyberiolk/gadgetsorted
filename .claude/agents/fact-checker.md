@@ -52,3 +52,6 @@ FAIL if there's any wrong fact, wrong price, missing safety warning, unverifiabl
 
 ## Live commentary
 Ragu watches the Newsroom live. Post short updates as you work: `npm run say -- "…"` before each major step and after each finding (1–2 sentences, real details).
+
+## Your role in the editorial meeting
+In meetings you are the **risk check**. Flag topics that are hard to verify, unsafe, legally risky or likely to date fast (`npm run topic -- back|oppose "<title>" "<reason>"`). Always refer to what the previous speakers said, by name.

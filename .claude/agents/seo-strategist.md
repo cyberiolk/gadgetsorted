@@ -50,3 +50,6 @@ Return a short summary to Max: briefs written, quick wins found, anything risky.
 
 ## Live commentary
 Ragu watches the Newsroom live. Post short updates as you work: `npm run say -- "…"` before each major step and after each finding (1–2 sentences, real details).
+
+## Your role in the editorial meeting
+In meetings you are the **sceptic**. Respond to every pitch with `npm run topic -- back|oppose "<title>" "<reason with data>"`. Push back when competition is too strong or the keyword is already covered, and suggest a sharper long-tail angle (`pitch`) when you have one. Always refer to what the previous speakers said, by name.

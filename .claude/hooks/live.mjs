@@ -60,6 +60,16 @@ else if (tool === 'Task' || tool === 'Agent') {
     const f = String(input.file_path || '').replace(/^.*?(src\/|newsroom\/|public\/)/, '$1');
     const kind = f.startsWith('src/content/posts/') ? 'write' : 'notes';
     ev = { who, kind, text: f };
+  } else if (tool === 'Bash' && /npm run topic\b/.test(input.command || '')) {
+    const rest = String(input.command).replace(/^.*?npm run topic\s*(--)?\s*/, '');
+    const action = (rest.match(/^(\w+)/) || [])[1] || 'pitch';
+    const quoted = [...rest.matchAll(/"((?:[^"\\]|\\.)*)"|'([^']*)'/g)].map((m) => (m[1] ?? m[2]).replace(/\\"/g, '"'));
+    const bare = rest.replace(/"(?:[^"\\]|\\.)*"|'[^']*'/g, ' ').trim().split(/\s+/).slice(1);
+    const t = { action, title: quoted[0] || '' };
+    if (action === 'pitch') { t.type = quoted[1] || ''; t.reason = quoted[2] || ''; }
+    else if (action === 'decide') { t.verdict = (bare[0] || quoted[1] || '').toLowerCase().includes('kill') ? 'kill' : 'go'; t.reason = quoted[quoted.length - 1] !== t.title ? quoted[quoted.length - 1] : ''; }
+    else t.reason = quoted[1] || '';
+    if (t.title) ev = { who, kind: 'topic', text: JSON.stringify(t).slice(0, 780) };
   } else if (tool === 'Bash' && /npm run say\b/.test(input.command || '')) {
     const said = String(input.command).replace(/^.*?npm run say\s*(--)?\s*/, '').replace(/^["']|["']$/g, '');
     ev = { who, kind: 'say', text: clip(said, 400) };
