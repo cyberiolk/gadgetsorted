@@ -1,0 +1,181 @@
+---
+title: "Windows 11 Update Error 0x800f0993: Fixes, Safest First"
+description: "Windows update failing with 0x800f0993? Work through the fixes in order, from a restart to DISM and a repair install, and learn when to get a tech."
+pubDate: 2026-11-29
+type: fix-guide
+category: software
+region: both
+tags: [windows-11, windows-update, error-codes, troubleshooting]
+difficulty: Medium
+timeRequired: "30-90 minutes"
+appliesTo: ["Windows 11 24H2", "Windows 11 25H2"]
+toolsNeeded: ["Admin account", "Backup drive"]
+targetKeyword: "windows 11 update error 0x800f0993"
+faq:
+  - q: "What does error 0x800f0993 mean?"
+    a: "It means a Windows update couldn't be installed. Microsoft's support page for the November 2026 update (KB5132061) lists it, with 0x80070306 and 0x800f0989, as codes that can appear when that update fails or keeps retrying. Microsoft doesn't state a cause there. Owner reports often point to damaged or missing system files, but that is a pattern in reports, not something Microsoft states."
+  - q: "Will these fixes delete my files?"
+    a: "Fixes 1 to 6 don't touch your personal files. A reinstall of Windows is a bigger step, and no repair method comes with a guarantee, so back up first regardless."
+  - q: "Has Microsoft fixed this error?"
+    a: "For one specific case, yes. Microsoft's KB5132061 page says the November 2026 install failure on Windows 11 24H2 Enterprise and Education was repaired automatically on connected devices and marked resolved on 16 November 2026. If your PC is a different edition or still fails, work through the ladder below."
+  - q: "Is it safe to skip this month's update?"
+    a: "Monthly updates carry security fixes, so don't skip them for long. Try the safe fixes first. If nothing works and you can't get help straight away, keep the PC off risky sites and attachments until it's fixed."
+  - q: "Is 0x800f0993 the same as 0x80073712?"
+    a: "Not necessarily. Microsoft's KB5132061 page doesn't mention 0x80073712. That code is widely reported as a damaged component store, but we haven't confirmed from Microsoft that the two share a cause."
+sources:
+  - title: "Microsoft Support: Troubleshoot problems updating Windows"
+    url: "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d177eb136c"
+  - title: "Microsoft Support: November 2026 security update (KB5132061)"
+    url: "https://support.microsoft.com/help/5132061"
+  - title: "Microsoft Support: Using System File Checker in Windows"
+    url: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/using-system-file-checker-in-windows"
+  - title: "Microsoft Learn: Repair a Windows image (DISM)"
+    url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image"
+  - title: "Microsoft Learn: Windows 11 24H2 known issues and notifications"
+    url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
+  - title: "Microsoft Learn: Windows 11 25H2 known issues and notifications"
+    url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
+  - title: "Microsoft Update Catalog"
+    url: "https://www.catalog.update.microsoft.com"
+---
+
+Error 0x800f0993 means a Windows 11 update failed to install, and the PC is probably stuck retrying or rolling back. Start with a restart, a free-space check and the Windows Update troubleshooter. Only move on to DISM, SFC and a Windows reinstall if those don't work.
+
+Microsoft's support page for the November 2026 update (KB5132061) lists 0x800f0993 as one of three codes (with 0x80070306 and 0x800f0989) that can appear when that update fails. It says Windows 11 24H2 Enterprise and Education devices were affected, that a repair ran automatically on connected devices, and that the issue was marked resolved on 16 November 2026. If you're on Home or Pro, or you're still failing after that, this guide is for you.
+
+<Callout type="info" title="What we could and couldn't confirm">
+Microsoft's KB5132061 page doesn't state a cause for the November issue. Many owners report this error on PCs upgraded from older Windows versions, but that's a pattern in reports, not something Microsoft has said.
+</Callout>
+
+## Before you start
+
+- **Back up your files** to an external drive or cloud storage. Microsoft says to do this before any deeper repair.
+- **Free up space.** Microsoft's guide says you need about 20 GB free on a 64-bit PC.
+- **Plug laptops in** and keep them on mains power until you're done.
+- **Note the update.** Find the update history in Windows Update settings and write down the KB number that failed.
+
+<Callout type="warning" title="Command-line fixes carry risk">
+Fixes 5 and 6 use administrator commands. Microsoft says to try command-line steps only if you're comfortable with them. Typed wrongly, or stopped halfway, they can leave Windows Update broken. If you're not sure, stop at Fix 4 and get help.
+</Callout>
+
+## Which fix for which symptom
+
+| What you see | Try | Risk |
+|---|---|---|
+| First failure, low disk space | Fix 1 | Safe |
+| Update stuck or "Retrying" | Fix 2, then Fix 3 | Safe |
+| Fails with a third-party antivirus installed | Fix 3 | Safe |
+| Same KB fails again and again | Fix 4 | Low |
+| Troubleshooter finds nothing, error returns | Fix 5 | Medium |
+| Update downloads stall or never start | Fix 6 | Medium to high |
+| DISM says source files not found | Fix 7 | Higher |
+| SFC can't repair files, or crashes appear | Stop and see a pro | n/a |
+
+## Fix 1: restart, retry and clear the decks (safe)
+
+1. Restart the PC using **Start > Power > Restart**.
+2. Unplug USB drives, printers and docks.
+3. Go to **Settings > Windows Update > Check for updates**.
+4. If space is tight, free up drive space. Microsoft's guide links to a "Free up drive space in Windows" article for this.
+
+**Why it works:** a half-finished install can leave an update waiting on a reboot. Low disk space makes unpacking fail.
+
+## Fix 2: run the Windows Update troubleshooter (safe)
+
+Microsoft's guide says to start by running the automated Windows Update troubleshooter in the **Get Help** app. You can also go to **Start > Settings > System > Troubleshoot > Other troubleshooters**, find **Windows Update** and select **Run**. Restart afterwards and check for updates again.
+
+**Why it works:** it resets simple service and setting problems without you typing anything.
+
+## Fix 3: check date, antivirus and pause/resume (safe)
+
+- Make sure the date, time and time zone are right in your Windows date and time settings.
+- If you use third-party security software, temporarily turn it off, retry the update, then turn it back on straight away.
+- In Windows Update settings, pause updates, restart, then resume and check again.
+
+**Why it works:** wrong clocks break the secure connection to Microsoft's servers, and security software sometimes blocks update files.
+
+## Fix 4: install the update manually (low risk)
+
+1. Press **Windows key + R**, type `winver` and press Enter. Note your version (24H2, 25H2) and build.
+2. Search the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com) for the KB number you noted.
+3. Pick the entry that matches your system type (x64 for most PCs, Arm64 for Arm laptops) and your Windows version.
+4. Download it and double-click to install.
+
+**Why it works:** it skips the Windows Update download step, which is where some failures happen. If the install itself fails, the component store is the likely issue, so move to Fix 5.
+
+## Fix 5: repair system files with DISM, then SFC (medium)
+
+<Callout type="warning" title="Don't power off">
+DISM can sit at 20% or 62% for a long time. That's normal. Don't force the PC off, and keep laptops plugged in.
+</Callout>
+
+1. Search for **Command Prompt**, right-click it, choose **Run as administrator** and select **Yes**.
+2. Run DISM first. Microsoft's guide says to keep a space before each slash:
+
+```
+DISM.exe /Online /Cleanup-image /Restorehealth
+```
+
+3. Wait for "The operation completed successfully."
+4. Then run the System File Checker:
+
+```
+sfc /scannow
+```
+
+5. Wait for "Verification 100% complete," type `exit`, restart, and try the update again.
+
+**Why it works:** DISM repairs the Windows component store (where update files are built from), and SFC then repairs system files using it. DISM normally pulls replacement files from Windows Update, so you need to be online. If it reports that source files can't be found, go to Fix 7.
+
+## Fix 6: reset Windows Update components (medium to high)
+
+<Callout type="warning" title="Type carefully">
+This stops update services and renames two folders. Don't delete anything inside System32. Restart afterwards. Your update history may look reset, which is expected.
+</Callout>
+
+In an administrator Command Prompt, run these one at a time (this is the sequence in Microsoft's "Troubleshoot problems updating Windows" guide):
+
+```
+net stop bits
+net stop wuauserv
+ren %systemroot%\softwaredistribution softwaredistribution.bak
+ren %systemroot%\system32\catroot2 catroot2.bak
+net start bits
+net start wuauserv
+```
+
+Restart, then check for updates. Once updates work, you can delete the `.bak` folders.
+
+**Why it works:** Windows rebuilds both folders fresh, which clears a corrupted download cache.
+
+## Fix 7: reinstall Windows (higher risk)
+
+If DISM says it can't find source files, or everything above fails, the next step is a reinstall of Windows. Microsoft's guide includes a "Perform a clean installation" section that uses its download tool. Back up everything first, because a clean install can remove your apps and files.
+
+We haven't verified a current Microsoft page for a repair install that keeps your files, so we're not giving menu steps for one. Check Microsoft's support site for the current option, or have a technician do it. The DISM documentation also says you can point DISM at your own repair source with `/Source` and `/LimitAccess`, which is the more advanced route if Windows Update itself is the problem.
+
+<Callout type="tip" title="Work or school PC?">
+Call your IT team. Managed PCs often have update policies that limit what you can change.
+</Callout>
+
+## If your code is 0x80070306 instead
+
+Microsoft's KB5132061 page lists it alongside 0x800f0993 for the same November issue. We haven't found a Microsoft statement of its cause outside that, so don't assume the two are identical. The same ladder above is a reasonable first pass.
+
+## When to stop and see a professional
+
+- DISM keeps failing, or SFC reports files it can't repair.
+- You see disk errors, SMART warnings or blue screens.
+- The update rolls back repeatedly.
+- It's a work PC. Call IT rather than running repair commands.
+- You don't have a backup and the files matter.
+
+If your PC can't reach Windows Update at all, check your connection first. Our [Wi-Fi connected but no internet guide](/internet/windows-11-wifi-connected-no-internet/) covers the network reset steps. If slow or patchy Wi-Fi is why updates stall, see [whether you need Wi-Fi 7 or a mesh router](/internet/do-you-need-wifi-7-mesh-router/).
+
+## Common mistakes
+
+- Running DISM while offline.
+- Skipping the backup.
+- Deleting folders inside System32.
+- Downloading "registry cleaner" or "update fixer" tools.
+- Forcing a power-off during DISM or SFC.

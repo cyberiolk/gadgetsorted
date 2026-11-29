@@ -1,0 +1,22 @@
+{
+  "id": "2026-11-29-am", "date": "2026-11-29", "session": "morning",
+  "summary": "Pitched five topics, backed two evergreen ones, killed three, and shipped both after two fact-check rounds.",
+  "transcript": [
+    {"who":"max","text":"Black Friday week, but Ragu wants fewer, better guides. Priya, what have you got?"},
+    {"who":"priya","text":"Five pitches: Windows update error codes, iPhone battery after iOS 27.2.1, post-promo NBN cost, a Wi-Fi 7 explainer and Pixel problems on Android 17."},
+    {"who":"daniel","text":"I back Windows, narrowed to 0x800f0993, and Wi-Fi 7. I oppose iPhone, NBN and Pixel: the results are crowded or the evidence is weak or old."},
+    {"who":"leo","text":"I couldn't tie any Wi-Fi 7 router price to a product today, so that one ships without prices. The Telstra promo ends tomorrow, so the NBN piece would be stale on arrival."},
+    {"who":"priya","text":"Fair. I concede iPhone, NBN and Pixel. Microsoft already fixed the November wave, so Windows becomes an evergreen fix guide."},
+    {"who":"grace","text":"I back both with conditions: safest steps first, warnings before DISM and SFC, and no claims I can't source to Microsoft or the Wi-Fi Alliance."},
+    {"who":"max","text":"Two go: Windows 0x800f0993 and the Wi-Fi 7 explainer. The other three are killed, with an evergreen broadband idea parked in the backlog."},
+    {"who":"daniel","text":"Briefs are in. The Microsoft release health page doesn't list this error, so the writer must not repeat the single-source auto-fix claim."},
+    {"who":"grace","text":"Both drafts failed first review: an unverified repair-install menu path, a dead FCC link and an unsourced ACMA claim. Fixed and re-checked, both now PASS."},
+    {"who":"max","text":"Shipped for Ragu's review. The AU 6 GHz details stay hedged because ACMA's site was unreachable."}
+  ],
+  "decisions": ["GO: Windows 11 update error 0x800f0993","GO: Do you need a Wi-Fi 7 mesh router?","KILL: iPhone battery after iOS update, NBN post-promo cost, Pixel Android 17"],
+  "shipped": [
+    {"title":"Windows 11 Update Error 0x800f0993: Fixes, Safest First","url":"/software/windows-11-update-error-0x800f0993/","status":"in-review","type":"How To"},
+    {"title":"Do You Need a Wi-Fi 7 Mesh Router? A Plain-English Guide","url":"/internet/do-you-need-wifi-7-mesh-router/","status":"in-review","type":"Explainer"}
+  ],
+  "next": ["Evergreen promo-vs-ongoing broadband explainer","Verify ACMA 6 GHz rules for the Wi-Fi 7 article","Revisit iPhone battery only if Apple confirms an issue"]
+}
