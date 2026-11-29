@@ -84,6 +84,7 @@ jobs:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
           prompt: |
             Read newsroom/playbooks/${{ steps.pb.outputs.name }}.md and run it exactly, as Max the Editor-in-Chief.
             Today's date: run `date +%F` to get it.
