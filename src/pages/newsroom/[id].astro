@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MeetingReplay from '../../components/MeetingReplay.astro';
+import { loadMeetings, type Meeting } from '../../newsroom-team';
+
+export function getStaticPaths() {
+  return loadMeetings().map((m) => ({ params: { id: m.id }, props: { meeting: m } }));
+}
+const { meeting } = Astro.props as { meeting: Meeting };
+---
+<BaseLayout title={`Newsroom: ${meeting.date} ${meeting.session}`} description="GadgetSorted newsroom meeting" noindex>
+  <div class="wrap nr">
+    <p class="nr-back"><a href="/newsroom/">← Newsroom</a></p>
+    <MeetingReplay meeting={meeting} />
+  </div>
+</BaseLayout>

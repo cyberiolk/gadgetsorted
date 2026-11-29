@@ -1,0 +1,71 @@
+---
+import { TEAM, type Meeting } from '../newsroom-team';
+interface Props { meeting: Meeting; }
+const { meeting: m } = Astro.props;
+const sessionLabel = { morning: 'Morning meeting', evening: 'Evening meeting', weekly: 'Weekly review' }[m.session];
+const attendees = [...new Set(m.transcript.map((t) => t.who))];
+const dateLabel = new Date(m.date + 'T00:00:00').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+---
+<section class="nr-meeting" data-replay>
+  <header class="nr-meeting-head">
+    <div>
+      <p class="nr-eyebrow">{m.example ? 'Example' : dateLabel} · {sessionLabel}</p>
+      <p class="nr-summary">{m.summary}</p>
+    </div>
+    <div class="nr-attendees" aria-label="Attendees">
+      {attendees.map((w) => <span class="nr-av nr-av-sm" style={`--c:${TEAM[w].color}`} title={`${TEAM[w].name}, ${TEAM[w].role}`}>{TEAM[w].name[0]}</span>)}
+      <button type="button" class="nr-replay-btn" data-replay-btn>▶ Replay</button>
+    </div>
+  </header>
+
+  <ol class="nr-chat">
+    {m.transcript.map((t, i) => (
+      <li class={`nr-msg ${t.who === 'max' ? 'nr-msg-lead' : ''}`} style={`--c:${TEAM[t.who].color}; --i:${i}`}>
+        <span class="nr-av" aria-hidden="true">{TEAM[t.who].name[0]}</span>
+        <div class="nr-bubble">
+          <p class="nr-who"><strong>{TEAM[t.who].name}</strong> <span>{TEAM[t.who].role}</span></p>
+          <p>{t.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="nr-outcomes">
+    <div class="nr-card">
+      <h3>✅ Decisions</h3>
+      <ul>{m.decisions.map((d) => <li>{d}</li>)}</ul>
+    </div>
+    <div class="nr-card">
+      <h3>📦 Shipped</h3>
+      <ul>{m.shipped.length ? m.shipped.map((s) => (
+        <li>{s.url ? <a href={s.url}>{s.title}</a> : s.title} <span class={`nr-status nr-status-${s.status.replace(/\s+/g, '-')}`}>{s.status}</span></li>
+      )) : <li class="muted">Nothing shipped this meeting</li>}</ul>
+    </div>
+    <div class="nr-card">
+      <h3>⏭ Next</h3>
+      <ul>{m.next.map((n) => <li>{n}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-replay]').forEach(function (root) {
+      var msgs = root.querySelectorAll('.nr-msg');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timers = [];
+      function play() {
+        timers.forEach(clearTimeout); timers = [];
+        msgs.forEach(function (m) { m.classList.remove('nr-in'); m.classList.add('nr-wait'); });
+        msgs.forEach(function (m, i) {
+          timers.push(setTimeout(function () { m.classList.remove('nr-wait'); m.classList.add('nr-in'); }, reduce ? 0 : 400 + i * 1300));
+        });
+      }
+      root.querySelector('[data-replay-btn]')?.addEventListener('click', play);
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.2 });
+        io.observe(root);
+      }
+    });
+  })();
+</script>

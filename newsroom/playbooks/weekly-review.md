@@ -27,4 +27,6 @@ Articles published / updated · indexed pages · clicks · impressions · avg po
 ## Questions for Ragu (decisions only he can make, max 3)
 ```
 
+Also record the meeting JSON as `newsroom/meetings/YYYY-MM-DD-weekly.json` (see the morning playbook for the format).
+
 Be honest. If growth is flat, say so and say what you'll change. Run `npm run check:content` and `npm run build` before finishing.

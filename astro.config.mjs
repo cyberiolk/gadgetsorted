@@ -8,7 +8,7 @@ const SITE_URL = process.env.SITE_URL || 'https://gadgetsorted.com';
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/404') })],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/newsroom') })],
   markdown: {
     shikiConfig: { theme: 'github-dark' },
   },

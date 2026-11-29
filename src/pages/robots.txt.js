@@ -2,7 +2,7 @@ import { SITE } from '../site.config';
 
 export function GET() {
   return new Response(
-    `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap-index.xml\n`,
+    `User-agent: *\nAllow: /\nDisallow: /newsroom/\n\nSitemap: ${SITE.url}/sitemap-index.xml\n`,
     { headers: { 'Content-Type': 'text/plain' } },
   );
 }

@@ -1,0 +1,29 @@
+{
+  "id": "0000-example",
+  "date": "2026-11-30",
+  "session": "morning",
+  "example": true,
+  "summary": "Example meeting showing how this page works. Your first real meeting replaces it automatically.",
+  "transcript": [
+    { "who": "max", "text": "Morning team. Ragu's note this week: one great guide beats five average ones. Priya, what are people struggling with right now?" },
+    { "who": "priya", "text": "Three signals. The latest iOS update is draining batteries (lots of fresh forum threads), Click Frenzy deals start Tuesday, and 'printer offline after Windows update' is trending again." },
+    { "who": "daniel", "text": "No Search Console data yet, so I checked the results pages. The iOS battery query is crowded but the top results are thin and outdated. The printer fix has weak competition. That's our best chance to rank." },
+    { "who": "leo", "text": "If we do Click Frenzy, I can verify laptop prices at JB Hi-Fi, Officeworks and Amazon AU, but most sale prices won't be live until Tuesday morning." },
+    { "who": "max", "text": "Then deals wait for Tuesday. Decision: Sam writes the printer-offline fix guide now, and Daniel briefs the iOS battery guide for tonight." },
+    { "who": "sam", "text": "Printer guide drafted: 11 fixes from easiest to hardest, with separate steps for HP, Canon, Epson and Brother, and links to our Wi-Fi guide." },
+    { "who": "grace", "text": "FAIL on the first pass: step 6 used an old Windows 10 menu path. Sam fixed it and I re-checked it against Microsoft's docs. Now PASS." },
+    { "who": "max", "text": "Good. Shipping the printer guide for Ragu's review. Tonight: the iOS battery guide, and Leo preps the Click Frenzy price list." }
+  ],
+  "decisions": [
+    "Write the printer-offline fix guide now (low competition, high demand)",
+    "Brief the iOS battery guide for the evening meeting",
+    "Hold Click Frenzy deals until sale prices are live on Tuesday"
+  ],
+  "shipped": [
+    { "title": "Printer Offline After Windows Update? 11 Fixes", "status": "in-review", "type": "How To" }
+  ],
+  "next": [
+    "iOS battery drain guide (evening)",
+    "Click Frenzy laptop price list (Tuesday)"
+  ]
+}

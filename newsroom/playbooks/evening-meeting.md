@@ -19,4 +19,4 @@ Same pipeline as the morning: brief → prices → write → fact-check. Prefer:
 Ask **seo-strategist** to re-rank the top 15 backlog ideas and kill weak ones. Keep the backlog under 40 open items.
 
 ## 5. Wrap up
-Same as the morning: update memory files, write minutes `newsroom/reports/meeting-YYYY-MM-DD-pm.md`, run `npm run check:content` and `npm run build`, and write `newsroom/PR_BODY.md`.
+Same as the morning: update memory files, write minutes `newsroom/reports/meeting-YYYY-MM-DD-pm.md`, record the meeting JSON (`-pm`, see the morning playbook), run `npm run check:content` and `npm run build`, and write `newsroom/PR_BODY.md`.

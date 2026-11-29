@@ -360,3 +360,62 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 78%; line-height: 1.05; 
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin: 7px 0; font-size: 0.95rem; }
 .footer-base { margin: 32px 0 0; padding-top: 18px; border-top: 1px solid #262626; color: #8a8a8a; font-size: 0.82rem; }
+
+/* ───── Newsroom dashboard (/newsroom/) ───── */
+.nr { padding-top: 32px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 44px; }
+.nr-head h1 { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 900; font-stretch: 62%; line-height: 0.9; letter-spacing: -0.03em; }
+.nr-eyebrow { margin: 0 0 6px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.nr-lede { color: var(--text-2); font-size: 1.1rem; max-width: 620px; margin: 12px 0 0; }
+.nr-back a { font-weight: 700; color: var(--muted); }
+.nr-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.nr-stat { background: var(--bg); padding: 18px 20px; display: flex; flex-direction: column; }
+.nr-stat strong { font-family: var(--display); font-weight: 900; font-size: 2.6rem; line-height: 1; }
+.nr-stat span { color: var(--muted); font-size: 0.82rem; margin-top: 6px; }
+@media (max-width: 700px) { .nr-stats { grid-template-columns: 1fr 1fr; } }
+
+.nr-av { width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center; flex-shrink: 0; font-family: var(--display); font-weight: 900; font-size: 1.1rem; color: #0f0f0f; background: var(--c, var(--accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--accent)) 25%, transparent); }
+.nr-av-sm { width: 28px; height: 28px; font-size: 0.8rem; margin-left: -6px; box-shadow: 0 0 0 2px var(--bg); }
+.nr-av-lg { width: 52px; height: 52px; font-size: 1.4rem; }
+[data-theme='light'] .nr-member[style*='#ffffff'] .nr-av, [data-theme='light'] .nr-msg[style*='#ffffff'] .nr-av { background: #0f0f0f; color: #fff; }
+.nr-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+.nr-member { display: flex; gap: 14px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 10px; border-left: 4px solid var(--c); }
+.nr-member strong { display: block; font-size: 1.05rem; }
+.nr-role { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.nr-blurb { display: block; font-size: 0.85rem; color: var(--text-2); margin-top: 2px; }
+
+.nr-meeting { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 14px; background: var(--bg-2); }
+.nr-meeting-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; padding: 18px 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.nr-summary { margin: 0; font-weight: 600; max-width: 640px; }
+.nr-attendees { display: flex; align-items: center; padding-left: 6px; }
+.nr-replay-btn { margin-left: 14px; background: var(--text); color: var(--bg); border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+.nr-chat { list-style: none; margin: 0; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.nr-msg { display: flex; gap: 12px; align-items: flex-start; transition: opacity .45s ease, transform .45s ease; }
+.nr-msg.nr-wait { opacity: 0; transform: translateY(10px); }
+.nr-msg.nr-in { opacity: 1; transform: none; }
+.nr-bubble { background: var(--bg); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 10px 14px; max-width: 760px; }
+.nr-msg-lead .nr-bubble { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); }
+.nr-bubble p { margin: 0; }
+.nr-who { font-size: 0.85rem; margin-bottom: 3px !important; }
+.nr-who span { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; margin-left: 6px; }
+.nr-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+.nr-card { background: var(--bg); padding: 18px 20px; }
+.nr-card h3 { font-family: var(--body); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+.nr-card ul { margin: 0; padding-left: 18px; font-size: 0.95rem; }
+.nr-card li { margin: 5px 0; }
+.nr-status { display: inline-block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: 4px; }
+.nr-status-published { color: var(--good); border-color: var(--good); }
+.nr-status-in-review { color: var(--warn); border-color: var(--warn); }
+@media (max-width: 800px) { .nr-outcomes { grid-template-columns: 1fr; } .nr-chat { padding: 16px 12px; } .nr-av { width: 34px; height: 34px; font-size: 0.95rem; } }
+
+.nr-board { display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; overflow-x: auto; padding-bottom: 6px; }
+.nr-col { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 140px; }
+.nr-col-h { margin: 0 0 4px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.nr-col-h span { color: var(--muted); }
+.nr-ticket { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 0.88rem; font-weight: 600; line-height: 1.3; }
+.nr-ticket-type { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.nr-empty { color: var(--muted); font-weight: 500; border-style: dashed; background: transparent; }
+.nr-history { list-style: none; margin: 10px 0 0; padding: 0; }
+.nr-history a { display: grid; grid-template-columns: 200px 1fr auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.nr-h-date { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.nr-h-ship { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 700px) { .nr-history a { grid-template-columns: 1fr; gap: 4px; } }

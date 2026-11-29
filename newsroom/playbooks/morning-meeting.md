@@ -26,5 +26,17 @@ For each piece:
 ## 5. Wrap up
 - Update `newsroom/backlog.md`, `newsroom/keywords.md`, and append today's decisions to `newsroom/decisions.md`.
 - Write minutes to `newsroom/reports/meeting-YYYY-MM-DD-am.md` (who said what in 1 line each, the decision, what shipped, what's next).
+- **Record the meeting for the Newsroom page:** write `newsroom/meetings/YYYY-MM-DD-am.json` (use `-pm` for the evening and `-weekly` for Sunday) in this exact shape:
+  ```json
+  {
+    "id": "2026-12-01-am", "date": "2026-12-01", "session": "morning",
+    "summary": "One sentence on what this meeting achieved.",
+    "transcript": [ { "who": "max", "text": "..." }, { "who": "priya", "text": "..." } ],
+    "decisions": ["..."],
+    "shipped": [ { "title": "...", "url": "/category/slug/", "status": "in-review", "type": "How To" } ],
+    "next": ["..."]
+  }
+  ```
+  `who` is one of: max, priya, daniel, leo, sam, grace. Write 6–14 lines in each person's own voice, 1–3 sentences each, and keep it true to what actually happened this run (real findings, real PASS/FAIL results). It's a readable record for Ragu, not fiction. `status` is `in-review`, `published` or `draft`.
 - Run `npm run check:content` and `npm run build`. Both must pass.
 - Write `newsroom/PR_BODY.md` (overwrite it): 3–6 bullets for Ragu covering what changed, why, and anything you want his judgement on. He reads this on his phone.
