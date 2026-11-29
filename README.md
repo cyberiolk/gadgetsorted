@@ -11,7 +11,7 @@ GitHub Actions (7am + 5pm Sydney, plus a Sunday review)
         ├─ Sam    · writer           → articles
         └─ Grace  · fact-checker     → PASS/FAIL quality gate
    └─ commits to branch newsroom/drafts → one PR you review on your phone
-Cloudflare Pages → free preview link for drafts, production on merge to main
+Cloudflare Worker (static site + private /newsroom) → preview link for drafts, production on merge to main
 ```
 
 ## Stack
@@ -25,7 +25,7 @@ Brand is set to **GadgetSorted** (gadgetsorted.com). To tweak, edit **`src/site.
 ### 2. GitHub
 Create a **public** repo and push this folder to `main` (public = unlimited free Actions minutes; secrets stay hidden). Turn on GitHub → Settings → Emails → *Keep my email address private*.
 
-### 3. Cloudflare Pages (free, unlimited bandwidth)
+### 3. Cloudflare (Worker with static assets; config in `wrangler.jsonc`)
 1. **Move gadgetsorted.com's DNS to Cloudflare (domain stays registered at SiteGround):**
    - Cloudflare dashboard → **Add a domain** → `gadgetsorted.com` → Free plan. Note the two nameservers it gives you (e.g. `xxx.ns.cloudflare.com`).
    - SiteGround → **Client Area → Services → Domains → gadgetsorted.com → Manage → Nameservers** → replace SiteGround's nameservers with Cloudflare's two. It usually takes from a few minutes to a few hours.
@@ -34,7 +34,7 @@ Create a **public** repo and push this folder to `main` (public = unlimited free
 4. Build settings: Framework preset **Astro** · Build command `npm run build` · Output directory `dist` · Production branch `main`.
 5. Environment variable (Production): `SITE_URL` = `https://gadgetsorted.com`. Node 22 is picked up from `.nvmrc`.
 6. After the first deploy: project → **Custom domains** → add `gadgetsorted.com` and `www.gadgetsorted.com`, then redirect www → root (Rules → Redirect Rules → "Redirect from WWW to root" template).
-7. Draft previews appear at `https://newsroom-drafts.<project>.pages.dev`. Bookmark it on your phone so you can read drafts before merging. Preview URLs are automatically marked `noindex` (`public/_headers`), so Google only indexes your real domain.
+7. Draft previews appear at `https://newsroom-drafts-gadgetsorted.ragu-k.workers.dev` (enable Settings → Build → Branch control → Builds for non-production branches). Bookmark it on your phone so you can read drafts before merging. Preview URLs are automatically marked `noindex` (`public/_headers`), so Google only indexes your real domain.
 
 Included already: `public/_headers` (security headers, 1-year caching of build assets, noindex on previews) and `public/_redirects` (for when an article URL changes).
 
@@ -91,3 +91,7 @@ Cloudflare tip: leave Rocket Loader **off**, since it can interfere with ad scri
 - Every price links to a retailer page that was actually fetched, with the date shown; stale prices get a warning
 - No fake "hands-on testing" claims
 - Fact-checker must PASS before anything merges
+
+## Private Newsroom (/newsroom/)
+Locked by an 8-digit code (Worker in `worker/`, config `wrangler.jsonc`). Setup: `npm run newsroom-pin`, then add in Cloudflare → Worker → Settings → Variables and Secrets:
+`NEWSROOM_PIN_HASH` (Secret), `NEWSROOM_SECRET` (Secret), `GITHUB_TOKEN` (Secret; fine-grained, Contents + Pull requests read/write on this repo), `GITHUB_REPO` = `cyberiolk/gadgetsorted` (Variable), `PREVIEW_BASE` = `https://newsroom-drafts-gadgetsorted.ragu-k.workers.dev` (Variable).

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Newsroom sign in" description="Private area" noindex>
+  <section class="wrap nr-login">
+    <form class="nr-login-card" data-login>
+      <img src="/brand/icon.svg" alt="" width="48" height="48" />
+      <h1>Newsroom</h1>
+      <p class="muted">Enter your 8-digit code.</p>
+      <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" minlength="8"
+        autocomplete="current-password" required aria-label="8-digit code" placeholder="••••••••" autofocus />
+      <button type="submit">Unlock</button>
+      <p class="nr-login-msg" role="alert" data-msg></p>
+    </form>
+  </section>
+  <script is:inline>
+    (function () {
+      var form = document.querySelector('[data-login]');
+      var msg = document.querySelector('[data-msg]');
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var pin = form.pin.value.trim();
+        if (!/^\d{8}$/.test(pin)) { msg.textContent = 'The code is 8 digits.'; return; }
+        form.querySelector('button').disabled = true; msg.textContent = 'Checking…';
+        try {
+          var r = await fetch('/newsroom/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: pin }) });
+          if (r.ok) {
+            var next = new URLSearchParams(location.search).get('next') || '/newsroom/';
+            location.href = next.startsWith('/newsroom') ? next : '/newsroom/';
+            return;
+          }
+          var d = await r.json().catch(function () { return {}; });
+          msg.textContent = d.error || 'Could not sign in.';
+        } catch (err) { msg.textContent = 'Sign-in only works on the live site.'; }
+        form.pin.value = ''; form.querySelector('button').disabled = false; form.pin.focus();
+      });
+    })();
+  </script>
+</BaseLayout>

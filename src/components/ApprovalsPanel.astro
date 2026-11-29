@@ -1,0 +1,88 @@
+---
+// Live approvals: talks to /newsroom/api/* (Cloudflare Functions → GitHub). Rendered client-side.
+---
+<section class="nr-approvals" data-approvals>
+  <div class="nr-appr-head">
+    <h2 class="mod-h">Waiting for your approval</h2>
+    <a class="nr-signout" href="/newsroom/api/logout">Sign out</a>
+  </div>
+  <div class="nr-appr-body" data-appr-body><p class="muted">Loading drafts…</p></div>
+
+  <form class="nr-note" data-note>
+    <label for="nr-note-text"><strong>Note to Max</strong> <span class="muted">Saved to mentor-notes and read at the next meeting.</span></label>
+    <textarea id="nr-note-text" name="text" rows="3" maxlength="2000" placeholder="e.g. More iPhone fix guides this week. Skip gaming deals for now."></textarea>
+    <button type="submit">Send note</button>
+    <span class="nr-note-msg" data-note-msg></span>
+  </form>
+</section>
+
+<script is:inline>
+  (function () {
+    var body = document.querySelector('[data-appr-body]');
+    var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var post = function (payload) {
+      return fetch('/newsroom/api/approve', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Newsroom': '1' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Failed'); return d; }); });
+    };
+    var typeLabel = { 'fix-guide': 'How To', 'buying-guide': 'Best', news: 'News', review: 'Review', comparison: 'Comparison', deal: 'Deal', explainer: 'Explainer', feature: 'Feature' };
+
+    function load() {
+      body.innerHTML = '<p class="muted">Loading drafts…</p>';
+      fetch('/newsroom/api/pending', { headers: { 'X-Newsroom': '1' } })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Could not load'); return d; }); })
+        .then(render)
+        .catch(function (e) { body.innerHTML = '<p class="nr-appr-err">' + esc(e.message) + '</p><p class="muted small">Approvals only work on the live site (gadgetsorted.com/newsroom/).</p>'; });
+    }
+
+    function render(d) {
+      if (!d.pr) { body.innerHTML = '<div class="nr-appr-empty">🎉 Nothing waiting. The team will send new drafts after the next meeting.</div>'; return; }
+      var live = d.articles.filter(function (a) { return !a.held; });
+      var html = '<div class="nr-pr-summary"><div class="nr-pr-note">' + esc(d.pr.body || '').replace(/\n/g, '<br>') + '</div>' +
+        '<a class="small" href="' + esc(d.pr.url) + '" target="_blank" rel="noopener">Open on GitHub (#' + d.pr.number + ') ↗</a></div>';
+      html += '<ul class="nr-drafts">' + d.articles.map(function (a) {
+        return '<li class="nr-draft' + (a.held ? ' is-held' : '') + '">' +
+          '<div class="nr-draft-main">' +
+            '<p class="nr-draft-meta"><span>' + esc(typeLabel[a.type] || a.type) + '</span>' + (a.isNew ? '<span class="nr-badge">New</span>' : '<span class="nr-badge">Update</span>') + (a.held ? '<span class="nr-badge nr-badge-held">Held</span>' : '') + '<span class="muted">' + a.words + ' words</span></p>' +
+            '<h3>' + esc(a.title) + '</h3><p class="muted small">' + esc(a.description) + '</p>' +
+          '</div>' +
+          '<div class="nr-draft-actions">' +
+            (a.previewUrl ? '<a class="nr-btn" href="' + esc(a.previewUrl) + '" target="_blank" rel="noopener">Preview ↗</a>' : '') +
+            (a.held ? '' : '<button class="nr-btn nr-btn-ghost" data-hold="' + esc(a.path) + '">Hold</button>') +
+          '</div>' +
+          '<form class="nr-hold-form" data-hold-form="' + esc(a.path) + '" hidden><input name="note" placeholder="What should the team change?" maxlength="1000"><button class="nr-btn" type="submit">Hold with note</button></form>' +
+        '</li>';
+      }).join('') + '</ul>';
+      html += '<div class="nr-publish"><button class="nr-btn nr-btn-primary" data-publish ' + (live.length ? '' : 'disabled') + '>✓ Approve & publish ' + live.length + ' article' + (live.length === 1 ? '' : 's') + '</button><span class="muted small">Held articles stay unpublished until the team fixes them.</span><span data-publish-msg></span></div>';
+      body.innerHTML = html;
+
+      body.querySelectorAll('[data-hold]').forEach(function (b) {
+        b.addEventListener('click', function () { var f = body.querySelector('[data-hold-form="' + b.dataset.hold + '"]'); f.hidden = !f.hidden; if (!f.hidden) f.note.focus(); });
+      });
+      body.querySelectorAll('[data-hold-form]').forEach(function (f) {
+        f.addEventListener('submit', function (e) {
+          e.preventDefault(); f.querySelector('button').disabled = true;
+          post({ action: 'hold', path: f.dataset.holdForm, note: f.note.value }).then(load).catch(function (err) { alertMsg(err.message); f.querySelector('button').disabled = false; });
+        });
+      });
+      var pub = body.querySelector('[data-publish]');
+      pub && pub.addEventListener('click', function () {
+        if (!confirm('Publish ' + live.length + ' article(s) to gadgetsorted.com now?')) return;
+        pub.disabled = true; pub.textContent = 'Publishing…';
+        post({ action: 'publish' }).then(function (d) { body.innerHTML = '<div class="nr-appr-empty">✅ ' + esc(d.message) + '</div>'; })
+          .catch(function (err) { pub.disabled = false; pub.textContent = 'Try again'; alertMsg(err.message); });
+      });
+    }
+    function alertMsg(m) { var el = body.querySelector('[data-publish-msg]'); if (el) el.textContent = ' ' + m; else window.alert(m); }
+
+    var note = document.querySelector('[data-note]');
+    note.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = note.querySelector('[data-note-msg]'); var btn = note.querySelector('button');
+      if (!note.text.value.trim()) return;
+      btn.disabled = true; msg.textContent = 'Saving…';
+      post({ action: 'note', text: note.text.value }).then(function (d) { msg.textContent = '✓ ' + d.message; note.text.value = ''; })
+        .catch(function (err) { msg.textContent = err.message; }).finally(function () { btn.disabled = false; });
+    });
+    load();
+  })();
+</script>

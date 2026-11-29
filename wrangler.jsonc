@@ -1,0 +1,16 @@
+{
+  // Cloudflare Worker config for gadgetsorted.com
+  "name": "gadgetsorted",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the private newsroom runs code; every other page is served as a plain static file (fast and free).
+    "run_worker_first": ["/newsroom", "/newsroom/*", "/NEWSROOM/*"]
+  },
+  // Keep variables you set in the Cloudflare dashboard when the site redeploys.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

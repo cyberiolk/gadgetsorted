@@ -1,10 +1,4 @@
-# Cloudflare Pages headers
-
-# Keep preview/draft deployments out of Google (only the custom domain gets indexed)
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex
+# Cloudflare static asset headers (Workers). workers.dev preview URLs are noindexed by Cloudflare automatically.
 
 /*
   X-Content-Type-Options: nosniff

@@ -12,7 +12,8 @@
     "stale-prices": "node scripts/stale-prices.mjs",
     "photos": "node scripts/photos.mjs",
     "find-image": "node scripts/find-image.mjs",
-    "press-image": "node scripts/press-image.mjs"
+    "press-image": "node scripts/press-image.mjs",
+    "newsroom-pin": "node scripts/newsroom-pin.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

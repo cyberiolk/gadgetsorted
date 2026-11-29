@@ -419,3 +419,52 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 78%; line-height: 1.05; 
 .nr-h-date { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .nr-h-ship { font-size: 0.8rem; color: var(--muted); }
 @media (max-width: 700px) { .nr-history a { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Newsroom: login + approvals */
+.nr-login { min-height: 60vh; display: grid; place-items: center; padding: 48px 16px; }
+.nr-login-card { width: min(380px, 100%); border: 1px solid var(--line); border-radius: 14px; padding: 32px 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; background: var(--bg-2); }
+.nr-login-card h1 { font-size: 2.4rem; font-stretch: 68%; }
+.nr-login-card p { margin: 0; }
+.nr-login-card input { width: 100%; font: inherit; font-size: 1.6rem; letter-spacing: 0.45em; text-align: center; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); margin-top: 8px; }
+.nr-login-card input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.nr-login-card button, .nr-note button { width: 100%; font: inherit; font-weight: 800; padding: 12px; border-radius: 10px; border: 0; background: var(--text); color: var(--bg); cursor: pointer; }
+.nr-login-card button:disabled { opacity: 0.6; }
+.nr-login-msg { min-height: 1.4em; color: var(--bad); font-size: 0.9rem; }
+
+.nr-approvals { border: 2px solid var(--line-strong); border-radius: 12px; padding: 18px 20px 20px; }
+.nr-appr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.nr-appr-head .mod-h { border: 0; padding: 0; margin: 0; }
+.nr-signout { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.nr-appr-body { margin-top: 14px; }
+.nr-appr-err { color: var(--bad); font-weight: 600; margin: 0; }
+.nr-appr-empty { padding: 18px; border-radius: 10px; background: var(--bg-2); font-weight: 600; }
+.nr-pr-summary { background: var(--bg-2); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; font-size: 0.95rem; }
+.nr-pr-note { margin-bottom: 6px; }
+.nr-drafts { list-style: none; margin: 0; padding: 0; }
+.nr-draft { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.nr-draft.is-held { opacity: 0.6; }
+.nr-draft h3 { font-size: 1.25rem; margin: 2px 0; }
+.nr-draft p { margin: 0; }
+.nr-draft-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.nr-draft-meta > span:first-child { color: var(--accent); }
+.nr-badge { border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; color: var(--muted); }
+.nr-badge-held { color: var(--warn); border-color: var(--warn); }
+.nr-draft-actions { display: flex; gap: 8px; }
+.nr-btn { font: inherit; font-size: 0.85rem; font-weight: 800; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; white-space: nowrap; display: inline-block; }
+.nr-btn:hover { border-color: var(--text); color: var(--text); }
+.nr-btn-primary { background: var(--good); border-color: var(--good); color: #04130a; padding: 12px 20px; font-size: 0.95rem; }
+.nr-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.nr-hold-form { grid-column: 1 / -1; display: flex; gap: 8px; }
+.nr-hold-form[hidden] { display: none; }
+.nr-hold-form input { flex: 1; font: inherit; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.nr-publish { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.nr-note { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.nr-note label span { font-size: 0.85rem; margin-left: 6px; }
+.nr-note textarea { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); resize: vertical; }
+.nr-note button { width: auto; align-self: flex-start; padding: 9px 18px; }
+.nr-note-msg { font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 640px) {
+  .nr-draft { grid-template-columns: 1fr; }
+  .nr-hold-form { flex-direction: column; }
+  .nr-approvals { padding: 16px 14px; }
+}

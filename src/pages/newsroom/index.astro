@@ -1,7 +1,8 @@
 ---
-// Private newsroom dashboard. Not linked anywhere, noindex, and blocked in robots.txt.
+// Private newsroom dashboard. Locked behind an 8-digit PIN by functions/newsroom/_middleware.js (Cloudflare).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MeetingReplay from '../../components/MeetingReplay.astro';
+import ApprovalsPanel from '../../components/ApprovalsPanel.astro';
 import { TEAM, loadMeetings, parseBacklog } from '../../newsroom-team';
 import backlogMd from '../../../newsroom/backlog.md?raw';
 import { getCollection } from 'astro:content';
@@ -32,6 +33,8 @@ const stats = [
       <h1>The Newsroom</h1>
       <p class="nr-lede">The AI team that runs GadgetSorted: who they are, what they discussed, and what's moving through the pipeline.</p>
     </header>
+
+    <ApprovalsPanel />
 
     <section class="nr-stats">
       {stats.map((s) => <div class="nr-stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
