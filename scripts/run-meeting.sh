@@ -8,7 +8,7 @@ git fetch origin && git checkout -B newsroom/drafts origin/newsroom/drafts 2>/de
 git merge --no-edit origin/main
 npm ci --silent
 npm run gsc || true
-claude -p "Read newsroom/playbooks/${PLAYBOOK}.md and run it exactly, as Max the Editor-in-Chief. Do not run git commands." \
+CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 claude -p "Read newsroom/playbooks/${PLAYBOOK}.md and run it exactly, as Max the Editor-in-Chief. Do not run git commands. Run every subagent in the foreground and wait for it; never use background tasks. Do not stop until the whole playbook is done." \
   --max-turns 120 \
   --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TodoWrite,Bash(npm run:*),Bash(date:*),Bash(ls:*)"
 npm run check:content && npm run build

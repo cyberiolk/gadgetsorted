@@ -82,6 +82,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         env:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
@@ -90,6 +91,10 @@ jobs:
             Today's date: run `date +%F` to get it.
             ${{ inputs.extra && format('One-off instruction from Ragu for this run: {0}', inputs.extra) || '' }}
             Do not run git commands; the workflow commits for you.
+            IMPORTANT, this is an unattended automated run:
+            - Run every subagent in the FOREGROUND and wait for its result. Never use run_in_background or background tasks, because the run ends when your turn ends and background work is lost.
+            - Do not end your turn until the whole playbook is finished, including the wrap-up files (minutes, meeting JSON, PR_BODY.md) and a passing `npm run check:content` and `npm run build`.
+            - There is no human to answer questions. Make reasonable decisions and record them in decisions.md.
           claude_args: |
             --max-turns 120
             --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TodoWrite,Bash(npm run:*),Bash(date:*),Bash(ls:*)"
