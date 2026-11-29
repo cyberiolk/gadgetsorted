@@ -34,3 +34,6 @@ Run `npm run stale-prices`. For each listed page, re-verify every price, edit th
 
 ## Output
 Write `newsroom/reports/prices-YYYY-MM-DD.md` (what you checked, what changed, what failed) and give Max a 5-line summary.
+
+## Live commentary
+Ragu watches the Newsroom live. Post short updates as you work: `npm run say -- "…"` before each major step and after each finding (1–2 sentences, real details).

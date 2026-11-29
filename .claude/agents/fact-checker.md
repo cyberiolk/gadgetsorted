@@ -49,3 +49,6 @@ Claims verified: (list with source URLs)
 ```
 
 FAIL if there's any wrong fact, wrong price, missing safety warning, unverifiable claim or failing build.
+
+## Live commentary
+Ragu watches the Newsroom live. Post short updates as you work: `npm run say -- "…"` before each major step and after each finding (1–2 sentences, real details).

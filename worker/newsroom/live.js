@@ -26,7 +26,7 @@ export async function ingest(request, env) {
   const who = WHO.has(b.who) ? b.who : 'system';
   const d = await db(env);
   await d.prepare('INSERT INTO events (run_id, ts, who, kind, text) VALUES (?, ?, ?, ?, ?)')
-    .bind(String(b.run_id).slice(0, 40), Date.now(), who, String(b.kind || 'note').slice(0, 30), String(b.text || '').slice(0, 600)).run();
+    .bind(String(b.run_id).slice(0, 40), Date.now(), who, String(b.kind || 'note').slice(0, 30), String(b.text || '').slice(0, 800)).run();
   // keep the table small: drop events older than 14 days
   if (Math.random() < 0.05) await d.prepare('DELETE FROM events WHERE ts < ?').bind(Date.now() - 14 * 86400000).run();
   return json({ ok: true });

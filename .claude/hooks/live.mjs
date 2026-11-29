@@ -43,16 +43,26 @@ else if (tool === 'Task' || tool === 'Agent') {
     ev = { who: 'max', kind: 'handoff', text: `${NAMES[sub] || sub}: ${clip(input.description || input.prompt, 180)}` };
   } else {
     setCurrent('max');
-    const out = clip(textOf(h.tool_response), 320);
+    const out = clip(textOf(h.tool_response), 600);
     ev = { who: sub, kind: 'report', text: out || `${NAMES[sub]} finished` };
   }
 } else if (phase === 'pre') {
   if (tool === 'WebSearch') ev = { who, kind: 'search', text: clip(input.query, 160) };
+  else if (tool === 'Read') {
+    const f = String(input.file_path || '');
+    const short = f.replace(/^.*?(src\/|newsroom\/|\.claude\/|CLAUDE\.md)/, '$1');
+    // only announce the interesting reads, not every file
+    ev = { who, kind: 'read', text: short };
+  }
+  else if (tool === 'Glob' || tool === 'Grep') ev = { who, kind: 'browse', text: clip(input.pattern || input.query || '', 120) };
   else if (tool === 'WebFetch') { let host = ''; try { host = new URL(input.url).hostname.replace(/^www\./, ''); } catch {} ev = { who, kind: 'read', text: host || 'a web page' }; }
   else if (tool === 'Write' || tool === 'Edit') {
     const f = String(input.file_path || '').replace(/^.*?(src\/|newsroom\/|public\/)/, '$1');
     const kind = f.startsWith('src/content/posts/') ? 'write' : 'notes';
     ev = { who, kind, text: f };
+  } else if (tool === 'Bash' && /npm run say\b/.test(input.command || '')) {
+    const said = String(input.command).replace(/^.*?npm run say\s*(--)?\s*/, '').replace(/^["']|["']$/g, '');
+    ev = { who, kind: 'say', text: clip(said, 400) };
   } else if (tool === 'Bash' && /npm run (check:content|build)/.test(input.command || '')) ev = { who, kind: 'check', text: clip(input.command, 80) };
   else if (tool === 'Bash' && /npm run (find-image|press-image|photos)/.test(input.command || '')) ev = { who, kind: 'image', text: clip(input.command, 100) };
 }

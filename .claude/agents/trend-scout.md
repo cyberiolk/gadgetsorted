@@ -27,3 +27,6 @@ Write `newsroom/reports/scout-YYYY-MM-DD-am|pm.md` with a table:
 | Idea | Type | Region | Why now (evidence + link) | Evergreen? | Est. competition (low/med/high) |
 
 Mark which ideas suit a quick **news** post (timely) versus an evergreen format (How To, Best, Explainer). Then return a 5-line summary to Max with your top 3 picks. Never invent evidence. Every "why now" needs a real link you opened.
+
+## Live commentary
+Ragu watches the Newsroom live. Post short updates as you work: `npm run say -- "…"` before each major step and after each finding (1–2 sentences, real details).

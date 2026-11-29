@@ -66,8 +66,8 @@ const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
     if (opts.body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opts.body); }
     return fetch('/newsroom/api/' + path, o).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Request failed'); return d; }); });
   };
-  var ICON = { start: '🟢', handoff: '➡️', report: '💬', search: '🔎', read: '📖', write: '✍️', notes: '🗂️', check: '✅', image: '🖼️', done: '🏁', note: '•' };
-  var VERB = { search: 'is searching', read: 'is reading', write: 'is writing', notes: 'is updating notes', check: 'is running checks', image: 'is finding an image' };
+  var ICON = { say: '🗣', browse: '🗂️', start: '🟢', handoff: '➡️', report: '💬', search: '🔎', read: '📖', write: '✍️', notes: '🗂️', check: '✅', image: '🖼️', done: '🏁', note: '•' };
+  var VERB = { browse: 'is looking through', search: 'is searching', read: 'is reading', write: 'is writing', notes: 'is updating notes', check: 'is running checks', image: 'is finding an image' };
 
   // ── Status + steps ──
   var runId = null, running = false, lastEvent = 0, startedAt = null, timer = null;

@@ -1,7 +1,7 @@
 {
   "hooks": {
     "SessionStart": [{ "hooks": [{ "type": "command", "command": "node .claude/hooks/live.mjs start", "timeout": 5 }] }],
-    "PreToolUse": [{ "matcher": "Task|Agent|WebSearch|WebFetch|Write|Edit|Bash", "hooks": [{ "type": "command", "command": "node .claude/hooks/live.mjs pre", "timeout": 5 }] }],
+    "PreToolUse": [{ "matcher": "Task|Agent|WebSearch|WebFetch|Write|Edit|Bash|Read|Glob|Grep", "hooks": [{ "type": "command", "command": "node .claude/hooks/live.mjs pre", "timeout": 5 }] }],
     "PostToolUse": [{ "matcher": "Task|Agent", "hooks": [{ "type": "command", "command": "node .claude/hooks/live.mjs post", "timeout": 5 }] }],
     "Stop": [{ "hooks": [{ "type": "command", "command": "node .claude/hooks/live.mjs stop", "timeout": 5 }] }]
   }

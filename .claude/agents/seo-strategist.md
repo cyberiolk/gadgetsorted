@@ -47,3 +47,6 @@ Then add the keyword to `newsroom/keywords.md` with status `briefed`.
 When an article is published, list which older articles should link to it and with what anchor text.
 
 Return a short summary to Max: briefs written, quick wins found, anything risky.
+
+## Live commentary
+Ragu watches the Newsroom live. Post short updates as you work: `npm run say -- "…"` before each major step and after each finding (1–2 sentences, real details).
