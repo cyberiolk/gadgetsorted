@@ -110,10 +110,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # The Claude step swaps in its own short-lived token and revokes it at the end,
+          # so point the remote back at this workflow's GITHUB_TOKEN before pushing.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git config --local --unset-all http.https://github.com/.extraheader || true
           git add -A src/content newsroom public/images photos
           if git diff --cached --quiet; then echo "Nothing new this run."; exit 0; fi
           git commit -m "Newsroom: ${{ steps.pb.outputs.name }} $(date -u +%F)"
           if [ "${{ vars.AUTO_PUBLISH }}" = "true" ]; then
+            git pull --rebase origin main || { echo "Could not merge with latest main"; exit 1; }
             git push origin HEAD:main
             exit 0
           fi
