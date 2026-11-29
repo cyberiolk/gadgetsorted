@@ -5,6 +5,10 @@ import { checkSession, json } from '../lib/newsroom-server.js';
 import { login, logout } from './newsroom/auth.js';
 import { pending } from './newsroom/pending.js';
 import { approve } from './newsroom/approve.js';
+import { ingest, read } from './newsroom/live.js';
+import { start, status } from './newsroom/run.js';
+import { overview } from './newsroom/overview.js';
+import { getSettings, setSettings } from './newsroom/settings.js';
 
 const OPEN = new Set(['/newsroom/login/', '/newsroom/login', '/newsroom/api/login', '/newsroom/api/logout']);
 
@@ -18,6 +22,7 @@ export default {
     // Public part of the newsroom: login page + login/logout endpoints
     if (path === '/newsroom/api/login') return request.method === 'POST' ? login(request, env) : json({ error: 'Method not allowed' }, 405);
     if (path === '/newsroom/api/logout') return logout(request);
+    if (path === '/newsroom/api/live' && request.method === 'POST') return ingest(request, env); // runner → feed (feed key)
     if (OPEN.has(path)) return privateHeaders(await env.ASSETS.fetch(request));
 
     if (!env.NEWSROOM_PIN_HASH || !env.NEWSROOM_SECRET) {
@@ -30,6 +35,10 @@ export default {
 
     if (path === '/newsroom/api/pending') return request.method === 'GET' ? pending(env) : json({ error: 'Method not allowed' }, 405);
     if (path === '/newsroom/api/approve') return approve(request, env);
+    if (path === '/newsroom/api/live') return read(request, env);
+    if (path === '/newsroom/api/run') return request.method === 'POST' ? start(request, env) : status(env);
+    if (path === '/newsroom/api/overview') return overview(request, env);
+    if (path === '/newsroom/api/settings') return request.method === 'POST' ? setSettings(request, env) : getSettings(env);
     if (path.startsWith('/newsroom/api/')) return json({ error: 'Not found' }, 404);
 
     return privateHeaders(await env.ASSETS.fetch(request));

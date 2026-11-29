@@ -83,6 +83,7 @@
       post({ action: 'note', text: note.text.value }).then(function (d) { msg.textContent = '✓ ' + d.message; note.text.value = ''; })
         .catch(function (err) { msg.textContent = err.message; }).finally(function () { btn.disabled = false; });
     });
+    window.__reloadApprovals = load;
     load();
   })();
 </script>

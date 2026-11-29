@@ -1,0 +1,209 @@
+---
+// Live control room: run a meeting, watch it happen, toggle auto-publish, see the real latest meeting + pipeline.
+import { TEAM } from '../newsroom-team';
+const seats = ['max', 'priya', 'daniel', 'leo', 'sam', 'grace'] as const;
+---
+<section class="lv" data-live data-team={JSON.stringify(TEAM)}>
+  <div class="lv-controls">
+    <div class="lv-run">
+      <select data-playbook aria-label="Meeting type">
+        <option value="morning-meeting">Morning meeting</option>
+        <option value="evening-meeting">Evening meeting</option>
+        <option value="weekly-review">Weekly review</option>
+      </select>
+      <input data-extra type="text" maxlength="500" placeholder="Optional instruction for Max (e.g. write a Click Frenzy laptop deals post)" />
+      <button class="nr-btn nr-btn-primary" data-run>▶ Run meeting now</button>
+    </div>
+    <label class="lv-toggle">
+      <input type="checkbox" data-auto />
+      <span class="lv-switch" aria-hidden="true"></span>
+      <span><strong>Auto-publish</strong> <span class="muted small" data-auto-text>Loading…</span></span>
+    </label>
+  </div>
+
+  <div class="lv-status" data-status>
+    <span class="lv-dot"></span><span data-status-text>Checking…</span>
+    <a class="small" data-run-link target="_blank" rel="noopener" hidden>View on GitHub ↗</a>
+  </div>
+
+  <ol class="lv-steps" data-steps>
+    <li data-step="setup">Setting up</li>
+    <li data-step="meeting">Meeting</li>
+    <li data-step="check">Quality check</li>
+    <li data-step="publish">Publish</li>
+  </ol>
+
+  <div class="lv-room">
+    <div class="lv-table" aria-hidden="true">
+      <span class="lv-table-label" data-room-label>Newsroom</span>
+    </div>
+    {seats.map((s) => (
+      <div class={`lv-seat lv-seat-${s}`} data-seat={s} style={`--c:${TEAM[s].color}`}>
+        <span class="nr-av nr-av-lg">{TEAM[s].name[0]}</span>
+        <span class="lv-name">{TEAM[s].name}</span>
+        <span class="lv-role">{TEAM[s].role}</span>
+        <span class="lv-bubble" data-bubble hidden></span>
+      </div>
+    ))}
+  </div>
+
+  <div class="lv-feed-wrap">
+    <h3 class="mod-h">Live feed</h3>
+    <ol class="lv-feed" data-feed><li class="lv-empty muted">When a meeting runs, every step appears here live.</li></ol>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  var root = document.querySelector('[data-live]');
+  if (!root) return;
+  var TEAM = JSON.parse(root.dataset.team);
+  var $ = function (s, r) { return (r || root).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var api = function (path, opts) {
+    opts = opts || {};
+    var o = { method: opts.method || 'GET', headers: { 'X-Newsroom': '1' } };
+    if (opts.body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opts.body); }
+    return fetch('/newsroom/api/' + path, o).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Request failed'); return d; }); });
+  };
+  var ICON = { start: '🟢', handoff: '➡️', report: '💬', search: '🔎', read: '📖', write: '✍️', notes: '🗂️', check: '✅', image: '🖼️', done: '🏁', note: '•' };
+  var VERB = { search: 'is searching', read: 'is reading', write: 'is writing', notes: 'is updating notes', check: 'is running checks', image: 'is finding an image' };
+
+  // ── Status + steps ──
+  var runId = null, running = false, lastEvent = 0, startedAt = null, timer = null;
+  function stepKey(name) {
+    if (/Run the meeting/i.test(name)) return 'meeting';
+    if (/quality gate/i.test(name)) return 'check';
+    if (/Commit and publish/i.test(name)) return 'publish';
+    if (/Post Run|Complete job/i.test(name)) return null;
+    return 'setup';
+  }
+  function paintSteps(steps, run) {
+    var state = { setup: 'todo', meeting: 'todo', check: 'todo', publish: 'todo' };
+    (steps || []).forEach(function (s) {
+      var k = stepKey(s.name); if (!k) return;
+      var st = s.status === 'completed' ? (s.conclusion === 'failure' ? 'fail' : s.conclusion === 'skipped' ? 'skip' : 'done') : s.status === 'in_progress' ? 'active' : 'todo';
+      var rank = { todo: 0, skip: 1, done: 2, active: 3, fail: 4 };
+      if (rank[st] > rank[state[k]] || (state[k] === 'done' && st === 'active')) state[k] = st;
+    });
+    if (run && run.status !== 'completed' && !steps.length) state.setup = 'active';
+    root.querySelectorAll('[data-step]').forEach(function (li) { li.className = 'lv-' + state[li.dataset.step]; });
+  }
+  function fmt(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + 'm ' + String(s % 60).padStart(2, '0') + 's'; }
+  function paintStatus(d) {
+    var el = $('[data-status]'), txt = $('[data-status-text]'), link = $('[data-run-link]');
+    var r = d.run;
+    if (!r) { el.className = 'lv-status'; txt.textContent = 'No meetings yet. Press Run meeting now.'; link.hidden = true; return; }
+    link.hidden = false; link.href = r.url;
+    startedAt = new Date(r.started).getTime();
+    if (r.status !== 'completed') {
+      el.className = 'lv-status is-running';
+      txt.textContent = 'Meeting in progress · ' + fmt(Date.now() - startedAt);
+    } else if (r.conclusion === 'success') {
+      el.className = 'lv-status is-done';
+      txt.textContent = 'Last meeting finished ' + new Date(r.updated).toLocaleString('en-AU', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+    } else {
+      el.className = 'lv-status is-fail';
+      txt.textContent = 'Last meeting ' + (r.conclusion || 'stopped') + '. Open GitHub for details.';
+    }
+  }
+  function pollStatus() {
+    api('run').then(function (d) {
+      if (d.error) throw new Error(d.error);
+      var wasRunning = running;
+      running = !!(d.run && d.run.status !== 'completed');
+      if (d.run && d.run.id !== runId) { runId = d.run.id; lastEvent = 0; clearFeed(); }
+      paintStatus(d); paintSteps(d.steps, d.run);
+      $('[data-run]').disabled = running;
+      $('[data-run]').textContent = running ? 'Meeting running…' : '▶ Run meeting now';
+      pollFeed();
+      if (wasRunning && !running) { setTimeout(loadOverview, 4000); if (window.__reloadApprovals) window.__reloadApprovals(); }
+    }).catch(function (e) { $('[data-status-text]').textContent = e.message; })
+      .finally(function () { clearTimeout(timer); timer = setTimeout(pollStatus, running ? 4000 : 20000); });
+  }
+
+  // ── Live feed + room ──
+  function clearFeed() { $('[data-feed]').innerHTML = ''; root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.remove('is-active', 'is-done'); $('[data-bubble]', s).hidden = true; }); }
+  function setActive(who, text) {
+    root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.toggle('is-active', s.dataset.seat === who); });
+    var seat = root.querySelector('[data-seat="' + who + '"]');
+    if (seat) { seat.classList.add('is-done'); var b = $('[data-bubble]', seat); b.textContent = text; b.hidden = false; }
+    root.querySelectorAll('[data-seat]').forEach(function (s) { if (s.dataset.seat !== who) $('[data-bubble]', s).hidden = true; });
+    $('[data-room-label]').textContent = TEAM[who] ? TEAM[who].name + ' has the floor' : 'Newsroom';
+  }
+  function addEvent(e) {
+    var feed = $('[data-feed]'); var empty = feed.querySelector('.lv-empty'); if (empty) empty.remove();
+    var t = TEAM[e.who] || { name: 'System', color: '#888' };
+    var line = e.kind === 'handoff' ? 'Max → ' + e.text : (VERB[e.kind] ? t.name + ' ' + VERB[e.kind] + ': ' + e.text : e.text);
+    var li = document.createElement('li');
+    li.className = 'lv-ev lv-ev-' + e.kind;
+    li.style.setProperty('--c', t.color);
+    li.innerHTML = '<span class="nr-av nr-av-sm">' + esc(t.name[0]) + '</span><div><p class="lv-ev-meta"><strong>' + esc(t.name) + '</strong> <span>' + (ICON[e.kind] || '•') + ' ' + new Date(e.ts).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '</span></p><p>' + esc(line) + '</p></div>';
+    feed.appendChild(li);
+    feed.scrollTop = feed.scrollHeight;
+    var bubble = e.kind === 'handoff' ? 'Over to ' + e.text : (VERB[e.kind] ? (VERB[e.kind].replace('is ', '').charAt(0).toUpperCase() + VERB[e.kind].replace('is ', '').slice(1) + '…') : e.text);
+    setActive(e.kind === 'handoff' ? 'max' : e.who, bubble.length > 120 ? bubble.slice(0, 119) + '…' : bubble);
+    if (e.kind === 'done') root.querySelectorAll('[data-seat]').forEach(function (s) { s.classList.remove('is-active'); });
+  }
+  function pollFeed() {
+    if (!runId) return;
+    api('live?run=' + encodeURIComponent(runId) + '&after=' + lastEvent).then(function (d) {
+      (d.events || []).forEach(function (e) { lastEvent = Math.max(lastEvent, e.id); addEvent(e); });
+      if (d.error && !$('[data-feed] .lv-ev')) $('[data-feed]').innerHTML = '<li class="lv-empty muted">' + esc(d.error) + '</li>';
+    }).catch(function () {});
+  }
+
+  // ── Run button ──
+  $('[data-run]').addEventListener('click', function () {
+    var btn = this; btn.disabled = true; btn.textContent = 'Starting…';
+    api('run', { method: 'POST', body: { playbook: $('[data-playbook]').value, extra: $('[data-extra]').value } })
+      .then(function () { clearFeed(); $('[data-status-text]').textContent = 'Starting meeting… (GitHub takes ~20 seconds to spin up)'; $('[data-status]').className = 'lv-status is-running'; runId = null; setTimeout(pollStatus, 6000); })
+      .catch(function (e) { btn.disabled = false; btn.textContent = '▶ Run meeting now'; alert(e.message); });
+  });
+
+  // ── Auto-publish toggle ──
+  var auto = $('[data-auto]'), autoText = $('[data-auto-text]');
+  function paintAuto(on) { auto.checked = on; autoText.textContent = on ? 'ON: the team publishes straight to the site after its own checks.' : 'OFF: articles wait for your approval below.'; }
+  api('settings').then(function (d) { paintAuto(!!d.autoPublish); }).catch(function (e) { autoText.textContent = e.message; auto.disabled = true; });
+  auto.addEventListener('change', function () {
+    var want = auto.checked; auto.disabled = true;
+    api('settings', { method: 'POST', body: { autoPublish: want } }).then(function (d) { paintAuto(d.autoPublish); })
+      .catch(function (e) { paintAuto(!want); alert(e.message); }).finally(function () { auto.disabled = false; });
+  });
+
+  // ── Real latest meeting + pipeline (from GitHub) ──
+  function meetingHtml(m) {
+    var label = { morning: 'Morning meeting', evening: 'Evening meeting', weekly: 'Weekly review' }[m.session] || 'Meeting';
+    var who = Array.from(new Set((m.transcript || []).map(function (t) { return t.who; })));
+    return '<section class="nr-meeting"><header class="nr-meeting-head"><div><p class="nr-eyebrow">' + esc(m.date) + ' · ' + label + '</p><p class="nr-summary">' + esc(m.summary) + '</p></div>' +
+      '<div class="nr-attendees">' + who.map(function (w) { var t = TEAM[w] || { name: '?', color: '#888' }; return '<span class="nr-av nr-av-sm" style="--c:' + t.color + '">' + esc(t.name[0]) + '</span>'; }).join('') + '</div></header>' +
+      '<ol class="nr-chat">' + (m.transcript || []).map(function (t) { var p = TEAM[t.who] || { name: t.who, role: '', color: '#888' };
+        return '<li class="nr-msg' + (t.who === 'max' ? ' nr-msg-lead' : '') + '" style="--c:' + p.color + '"><span class="nr-av">' + esc(p.name[0]) + '</span><div class="nr-bubble"><p class="nr-who"><strong>' + esc(p.name) + '</strong> <span>' + esc(p.role) + '</span></p><p>' + esc(t.text) + '</p></div></li>'; }).join('') + '</ol>' +
+      '<div class="nr-outcomes"><div class="nr-card"><h3>✅ Decisions</h3><ul>' + (m.decisions || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="nr-card"><h3>📦 Shipped</h3><ul>' + ((m.shipped || []).length ? m.shipped.map(function (s) { return '<li>' + (s.url ? '<a href="' + esc(s.url) + '">' + esc(s.title) + '</a>' : esc(s.title)) + ' <span class="nr-status nr-status-' + esc(String(s.status).replace(/\s+/g, '-')) + '">' + esc(s.status) + '</span></li>'; }).join('') : '<li class="muted">Nothing shipped</li>') + '</ul></div>' +
+      '<div class="nr-card"><h3>⏭ Next</h3><ul>' + (m.next || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div></section>';
+  }
+  function backlogHtml(md) {
+    var rows = md.split('\n').filter(function (l) { return /^\|\s*\d+\s*\|/.test(l); }).map(function (l) { var c = l.split('|').slice(1, -1).map(function (x) { return x.trim(); }); return { title: c[1], type: c[2], status: (c[5] || '').toLowerCase() }; });
+    var cols = [['idea', 'Ideas'], ['briefed', 'Briefed'], ['drafted', 'Drafting'], ['in-review', 'In review'], ['published', 'Published']];
+    return cols.map(function (c) { var items = rows.filter(function (r) { return r.status === c[0]; });
+      return '<div class="nr-col"><p class="nr-col-h">' + c[1] + ' <span>' + items.length + '</span></p>' + (items.length ? items.map(function (b) { return '<div class="nr-ticket"><span class="nr-ticket-type">' + esc(b.type) + '</span>' + esc(b.title) + '</div>'; }).join('') : '<div class="nr-ticket nr-empty">Empty</div>') + '</div>'; }).join('');
+  }
+  function loadOverview() {
+    api('overview').then(function (d) {
+      var mt = document.querySelector('[data-real-meeting]'), pl = document.querySelector('[data-real-pipeline]'), hist = document.querySelector('[data-real-history]');
+      if (d.meeting && mt) mt.innerHTML = meetingHtml(d.meeting);
+      if (d.backlog && pl) pl.innerHTML = backlogHtml(d.backlog);
+      if (hist && d.meetings && d.meetings.length) {
+        hist.innerHTML = d.meetings.map(function (id) { return '<li><a href="#" data-load-meeting="' + esc(id) + '"><span class="nr-h-date">' + esc(id) + '</span><span class="nr-h-sum">Open this meeting</span><span class="nr-h-ship">' + (d.ref === 'main' ? 'published' : 'from latest drafts') + '</span></a></li>'; }).join('');
+        hist.querySelectorAll('[data-load-meeting]').forEach(function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); api('overview?id=' + encodeURIComponent(a.dataset.loadMeeting)).then(function (x) { if (x.meeting && mt) { mt.innerHTML = meetingHtml(x.meeting); mt.scrollIntoView({ behavior: 'smooth' }); } }); }); });
+      }
+      var badge = document.querySelector('[data-real-badge]'); if (badge) badge.textContent = d.meeting ? 'Live from GitHub' : 'Example (no real meeting yet)';
+    }).catch(function () {});
+  }
+
+  setInterval(function () { if (running && startedAt) $('[data-status-text]').textContent = 'Meeting in progress · ' + fmt(Date.now() - startedAt); }, 1000);
+  pollStatus();
+  loadOverview();
+})();
+</script>

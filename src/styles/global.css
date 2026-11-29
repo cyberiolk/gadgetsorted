@@ -468,3 +468,71 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 78%; line-height: 1.05; 
   .nr-hold-form { flex-direction: column; }
   .nr-approvals { padding: 16px 14px; }
 }
+
+/* Newsroom live control room */
+.lv { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 20px; background: var(--bg-2); display: flex; flex-direction: column; gap: 16px; }
+.lv-controls { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
+.lv-run { display: flex; gap: 8px; flex: 1 1 520px; flex-wrap: wrap; }
+.lv-run select, .lv-run input { font: inherit; font-size: 0.9rem; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.lv-run input { flex: 1 1 220px; min-width: 0; }
+.lv-run .nr-btn-primary { padding: 9px 18px; }
+.lv-toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; max-width: 420px; }
+.lv-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.lv-switch { width: 46px; height: 26px; border-radius: 999px; background: var(--line); position: relative; flex-shrink: 0; transition: background .2s; }
+.lv-switch::after { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.lv-toggle input:checked + .lv-switch { background: var(--good); }
+.lv-toggle input:checked + .lv-switch::after { transform: translateX(20px); }
+.lv-toggle input:focus-visible + .lv-switch { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lv-status { display: flex; align-items: center; gap: 10px; font-weight: 700; flex-wrap: wrap; }
+.lv-status a { font-weight: 600; color: var(--muted); text-decoration: underline; }
+.lv-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.lv-status.is-running .lv-dot { background: var(--good); animation: lvpulse 1.2s infinite; }
+.lv-status.is-done .lv-dot { background: var(--good); }
+.lv-status.is-fail .lv-dot { background: var(--bad); }
+@keyframes lvpulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); } 50% { box-shadow: 0 0 0 7px transparent; } }
+.lv-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0; padding: 0; counter-reset: s; }
+.lv-steps li { counter-increment: s; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 12px 10px 34px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); position: relative; }
+.lv-steps li::before { content: counter(s); position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 0.7rem; background: var(--line); color: var(--text); }
+.lv-steps li.lv-active { color: var(--text); border-color: var(--good); }
+.lv-steps li.lv-active::before { background: var(--good); color: #04130a; animation: lvpulse 1.2s infinite; }
+.lv-steps li.lv-done { color: var(--text); }
+.lv-steps li.lv-done::before { content: '✓'; background: var(--good); color: #04130a; }
+.lv-steps li.lv-fail { color: var(--bad); border-color: var(--bad); }
+.lv-steps li.lv-fail::before { content: '!'; background: var(--bad); }
+.lv-steps li.lv-skip { opacity: 0.5; }
+@media (max-width: 640px) { .lv-steps { grid-template-columns: 1fr 1fr; } }
+
+.lv-room { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; gap: 14px; padding: 10px 0; }
+.lv-table { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: min(560px, 100%); height: 74px; border-radius: 999px; border: 2px dashed var(--line); display: grid; place-items: center; }
+.lv-table-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lv-seat { --c: var(--accent); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px 8px; border-radius: 12px; border: 1px solid transparent; transition: all .3s; opacity: 0.55; position: relative; }
+.lv-seat.is-done { opacity: 0.85; }
+.lv-seat.is-active { opacity: 1; border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); transform: translateY(-2px); }
+.lv-seat.is-active .nr-av { animation: lvtalk 1s ease-in-out infinite; box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 30%, transparent); }
+@keyframes lvtalk { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.lv-seat-max, .lv-seat-priya, .lv-seat-daniel { grid-row: 1; }
+.lv-seat-leo, .lv-seat-sam, .lv-seat-grace { grid-row: 3; }
+.lv-name { font-weight: 800; }
+.lv-role { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lv-bubble { margin-top: 6px; font-size: 0.82rem; line-height: 1.35; background: var(--bg); border: 1px solid var(--c); border-radius: 12px; padding: 8px 10px; max-width: 260px; }
+@media (max-width: 640px) {
+  .lv-room { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .lv-seat { padding: 8px 2px; }
+  .lv-seat .nr-av-lg { width: 40px; height: 40px; font-size: 1.05rem; }
+  .lv-role { display: none; }
+  .lv-bubble { font-size: 0.74rem; max-width: 120px; }
+  .lv-table { height: 48px; }
+}
+.lv-feed-wrap .mod-h { margin-bottom: 8px; }
+.lv-feed { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+.lv-ev { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); animation: lvin .35s ease; }
+.lv-ev .nr-av-sm { margin: 0; flex-shrink: 0; }
+.lv-ev p { margin: 0; font-size: 0.92rem; }
+.lv-ev-meta { font-size: 0.75rem !important; color: var(--muted); }
+.lv-ev-meta strong { color: var(--text); }
+.lv-ev-handoff { border-left: 3px solid var(--c); }
+.lv-ev-report { border-color: var(--c); }
+.lv-ev-done { border-color: var(--good); }
+.lv-empty { padding: 10px; }
+@keyframes lvin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mod-h .nr-badge { margin-left: 8px; font-size: 0.65rem; vertical-align: middle; }

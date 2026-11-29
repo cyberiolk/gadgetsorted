@@ -3,6 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MeetingReplay from '../../components/MeetingReplay.astro';
 import ApprovalsPanel from '../../components/ApprovalsPanel.astro';
+import NewsroomLive from '../../components/NewsroomLive.astro';
 import { TEAM, loadMeetings, parseBacklog } from '../../newsroom-team';
 import backlogMd from '../../../newsroom/backlog.md?raw';
 import { getCollection } from 'astro:content';
@@ -34,34 +35,25 @@ const stats = [
       <p class="nr-lede">The AI team that runs GadgetSorted: who they are, what they discussed, and what's moving through the pipeline.</p>
     </header>
 
+    <NewsroomLive />
+
     <ApprovalsPanel />
 
     <section class="nr-stats">
       {stats.map((s) => <div class="nr-stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
     </section>
 
-    <section>
-      <h2 class="mod-h">The team</h2>
-      <div class="nr-team">
-        {Object.entries(TEAM).map(([, t]) => (
-          <div class="nr-member" style={`--c:${t.color}`}>
-            <span class="nr-av nr-av-lg">{t.name[0]}</span>
-            <div><strong>{t.name}</strong><span class="nr-role">{t.role}</span><span class="nr-blurb">{t.blurb}</span></div>
-          </div>
-        ))}
-      </div>
-    </section>
 
     {latest && (
       <section>
-        <h2 class="mod-h">Latest meeting</h2>
-        <MeetingReplay meeting={latest} />
+        <h2 class="mod-h">Latest meeting <span class="nr-badge" data-real-badge>{latest.example ? 'Example (no real meeting yet)' : 'Published'}</span></h2>
+        <div data-real-meeting><MeetingReplay meeting={latest} /></div>
       </section>
     )}
 
     <section>
       <h2 class="mod-h">Pipeline</h2>
-      <div class="nr-board">
+      <div class="nr-board" data-real-pipeline>
         {columns.map((col) => {
           const items = backlog.filter((b) => b.status === col.key);
           return (
@@ -77,7 +69,7 @@ const stats = [
 
     <section>
       <h2 class="mod-h">Meeting history</h2>
-      <ul class="nr-history">
+      <ul class="nr-history" data-real-history>
         {meetings.map((m) => (
           <li>
             <a href={`/newsroom/${m.id}/`}>
