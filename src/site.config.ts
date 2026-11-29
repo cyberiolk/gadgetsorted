@@ -26,9 +26,9 @@ export const SITE = {
 
 export const AUTHORS = {
   ragu: {
-    name: 'Ragu Karthigesan',
+    name: 'Ragu',
     role: 'Founder & Editor',
-    bio: 'IT support engineer and owner of a Sydney computer repair business. Years of hands-on experience fixing laptops, networks and business systems. Every guide on this site is reviewed against that real-world experience before it goes live.',
+    bio: 'Vivid tech enthusiast. Loves figuring out how gadgets work, and how to fix them when they don\'t.',
     avatar: '/images/authors/ragu.jpg',
     links: { linkedin: '' },
   },

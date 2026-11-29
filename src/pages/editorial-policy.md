@@ -15,7 +15,7 @@ We openly use AI tools to help us research trends, gather prices from retailers 
 1. **Fact check.** Claims are checked against official sources such as the manufacturer, retailer, regulator or carrier, and those sources are listed at the bottom of the article.
 2. **Price check.** Every price links to the retailer and shows the date it was checked. Comparison pages are rechecked regularly. A warning appears when prices are more than 14 days old.
 3. **Safety check.** Fix guides warn you about data loss, warranty and electrical risks, and tell you when to stop and see a professional.
-4. **Human review.** Articles are reviewed by our editor, who has hands-on IT repair experience.
+4. **Human review.** Our editor, Ragu, keeps an eye on everything we publish.
 
 ## How we score
 

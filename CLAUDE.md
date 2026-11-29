@@ -83,13 +83,21 @@ Mark the single best piece of the week `featured: true`, which puts it in the ho
 - Frontmatter schema is in `src/content.config.ts`. Templates are in `newsroom/templates/`. Title ≤ 70 chars, description 70–160 chars.
 - Available MDX components (no import needed): `<Callout type="tip|warning|info|au|us" title="…">`.
 - Comparison/deal price tables are generated from `products[].prices`, so don't hand-write price tables in the body.
-- **Images (rights matter; a credit is not permission).** Pick a hero image for every article, in this order:
+- **Images: every article needs a hero image** (the quality check fails without one). Rights matter, and a credit is not permission. Choose in this order:
   1. **Ragu's own photos:** check `newsroom/photo-library.md`. Set `heroSource: own`.
-  2. **Official press kit image** for a specific product: find it on the manufacturer's newsroom/press page, then run `npm run press-image -- <image-url> <slug> "<Brand>" <press-page-url>` and paste the output.
-  3. **Unsplash** for general scenes (person using a laptop, a router on a shelf): `npm run find-image -- "words"`, pick the best, then `npm run find-image -- --pick <ID>` and paste the output. Never edit the URL or credit it prints.
-  4. **Nothing fits:** leave `heroImage` empty and the site shows a generated cover. This is better than a wrong or random image.
-  - Never use images from news sites, blogs, retailers, social media, Google Images or AI generators, and never an image that shows a different product model than the article is about.
-  - Always write a real `heroAlt` that describes the image.
+  2. **Unsplash** (free licence) for scenes, devices and products. If `UNSPLASH_ACCESS_KEY` is set, use `npm run find-image -- "words"`, then `npm run find-image -- --pick <ID>` and paste the output exactly. **If the key isn't set:** WebFetch `https://unsplash.com/s/photos/<words>`, pick a fitting photo, then **WebFetch that photo's own page to confirm** the photographer, the image URL (`https://images.unsplash.com/photo-…`) and that it's **free under the Unsplash License, not Unsplash+**. Then set:
+     ```yaml
+     heroImage: "https://images.unsplash.com/photo-XXXX?auto=format&fit=crop&w=1600&q=80"
+     heroAlt: "<what the photo actually shows>"
+     heroSource: unsplash
+     heroCredit: "<Photographer name> / Unsplash"
+     heroCreditUrl: "https://unsplash.com/@<username>?utm_source=gadgetsorted&utm_medium=referral"
+     heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
+     ```
+  3. **Official press kit image** for a specific new product: `npm run press-image -- <image-url> <slug> "<Brand>" <press-page-url>`.
+  - Never use images from news sites, blogs, retailers, social media, Google Images or AI generators, and never a photo of a different product model than the article is about. A neutral scene (a router, a laptop in use) is fine.
+  - Use a different photo for each article.
+- **Author:** the byline is **Ragu**. Never mention Ragu's job, business, qualifications or background in any article. Write "we", or speak as the GadgetSorted team.
 - Internal links: every new article links to 2+ related existing articles, and you edit 1+ older article to link to the new one.
 - Before finishing any run: `npm run check:content` and `npm run build` must both pass.
 - Don't touch `src/site.config.ts`, layouts, components or workflows unless Ragu asks in `mentor-notes.md`. Never commit secrets.

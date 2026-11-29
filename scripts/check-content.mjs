@@ -63,6 +63,7 @@ for (const f of files) {
     }
   }
   if (d.type === 'deal' && !d.dealExpires) err('deal needs dealExpires');
+  if (!d.heroImage) err('no heroImage: every article needs a credited photo (see CLAUDE.md image rules)');
   if (d.heroImage) {
     if (!d.heroSource) err('heroImage needs heroSource (own | unsplash | press)');
     if (d.heroSource !== 'own' && !d.heroCredit) err('heroImage needs heroCredit');
