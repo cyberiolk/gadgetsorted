@@ -25,8 +25,8 @@ export function toast(msg: string, bad = false) {
 export const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 export const num = (n: number) => (n >= 10000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'k' : Math.round(n).toLocaleString());
 export const pct = (n: number) => (n * 100).toFixed(n < 0.1 ? 1 : 0) + '%';
-export const dateStr = (d: string | number) => new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
-export const timeStr = (d: string | number) => new Date(d).toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+export const dateStr = (d: string | number) => new Date(d).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric' });
+export const timeStr = (d: string | number) => new Date(d).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 export function ago(d: string | number) {
   const s = (Date.now() - new Date(d).valueOf()) / 1000;
   if (s < 60) return 'just now';

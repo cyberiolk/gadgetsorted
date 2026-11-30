@@ -27,6 +27,7 @@ export function lastUpdated(post: Post) {
 
 export function formatDate(d: Date, _region?: string) {
   return d.toLocaleDateString('en-AU', {
+    timeZone: 'Australia/Sydney',
     day: 'numeric',
     month: 'short',
     year: 'numeric',

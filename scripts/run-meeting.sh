@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PLAYBOOK="${1:-morning-meeting}"
+export TZ=Australia/Sydney
 git fetch origin && git checkout -B newsroom/drafts origin/newsroom/drafts 2>/dev/null || git checkout -B newsroom/drafts origin/main
 git merge --no-edit origin/main
 npm ci --silent

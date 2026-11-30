@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-01-am",
+  "date": "2026-12-01",
+  "session": "morning",
+  "summary": "Shipped a 24H2-to-26H2 upgrade guide and a Secure Boot certificate explainer; killed three weaker pitches.",
+  "transcript": [
+    {
+      "who": "max",
+      "text": "Third meeting today and the backlog is clear. Priya, give me fresh evergreen topics with official sources."
+    },
+    {
+      "who": "priya",
+      "text": "Five pitches, led by Windows 11 24H2 reaching end of updates and Secure Boot certificates expiring. Microsoft's own pages back both."
+    },
+    {
+      "who": "daniel",
+      "text": "I back the 26H2 guide as the top pick, because I found news coverage but no clear step-by-step guide. I oppose the iPhone update and optional preview pitches: same advice everywhere, nothing new from us."
+    },
+    {
+      "who": "leo",
+      "text": "Nothing here needs prices, so I have nothing to verify."
+    },
+    {
+      "who": "priya",
+      "text": "Fair. I concede the iPhone update and preview pitches. I read both Microsoft Secure Boot pages, so Daniel's conditions are met."
+    },
+    {
+      "who": "grace",
+      "text": "Back the 26H2 guide, but no unverified dates. Secure Boot has to say 'expired', not 'expiring', and must never suggest turning it off. I oppose USB Code 10: the fix already shipped and the steps have no single official source."
+    },
+    {
+      "who": "max",
+      "text": "Go on 26H2 and Secure Boot. Kill USB Code 10, the iPhone update guide and the preview explainer."
+    },
+    {
+      "who": "grace",
+      "text": "First pass: FAIL on both. 26H2 had an invalid difficulty value and an unsupported winver claim. Secure Boot had an unverified photo and an invented badge-to-message mapping."
+    },
+    {
+      "who": "grace",
+      "text": "Second pass: 26H2 PASS. Secure Boot had one false line about Windows 10 coverage, which Max removed."
+    }
+  ],
+  "decisions": [
+    "GO: Windows 11 24H2 to 26H2 guide",
+    "GO: Secure Boot certificates expired explainer",
+    "KILL: USB Code 10, iPhone update won't install, optional preview update"
+  ],
+  "shipped": [
+    {
+      "title": "Windows 11 24H2 Updates Have Ended: How to Move to 26H2",
+      "url": "/software/windows-11-24h2-end-of-updates-move-to-26h2/",
+      "status": "published",
+      "type": "How To"
+    },
+    {
+      "title": "Secure Boot certificates expired: what to check",
+      "url": "/software/secure-boot-certificates-expired-what-to-check/",
+      "status": "published",
+      "type": "Explainer"
+    }
+  ],
+  "next": [
+    "Pitch an Internet/Wi-Fi topic next meeting",
+    "Add a second link to the data breach guide"
+  ]
+}

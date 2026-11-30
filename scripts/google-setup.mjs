@@ -43,9 +43,10 @@ const ENABLE = `https://console.cloud.google.com/flows/enableapi?apiid=searchcon
 
 // 2. Store it in Cloudflare + GitHub
 const raw = fs.readFileSync(keyPath, 'utf8');
-const cf = spawnSync('npx', ['-y', 'wrangler@4', 'secret', 'put', 'GOOGLE_SA_JSON'], { input: JSON.stringify(JSON.parse(raw)), encoding: 'utf8' });
+console.log('  Saving to Cloudflare…');
+const cf = spawnSync('npx', ['-y', 'wrangler@4', 'secret', 'put', 'GOOGLE_SA_JSON'], { input: JSON.stringify(JSON.parse(raw)), stdio: ['pipe', 'inherit', 'inherit'] });
 if (cf.status === 0) ok('Saved to Cloudflare (secret GOOGLE_SA_JSON)');
-else { bad('Could not save to Cloudflare.'); info((cf.stderr || cf.stdout || '').trim().split('\n').slice(-3).join('\n    ')); info('If it asks you to log in, run: npx wrangler login   then run this again.'); todo.push('Fix the Cloudflare login above and run npm run google-setup again.'); }
+else { bad('Could not save to Cloudflare (see the message just above).'); info('If it asks you to log in, run: npx wrangler login   then run this again.'); todo.push('Fix the Cloudflare login above and run npm run google-setup again.'); }
 const g = spawnSync('gh', ['secret', 'set', 'GSC_SA_JSON'], { input: raw, encoding: 'utf8' });
 if (g.status === 0) ok('Saved to GitHub (secret GSC_SA_JSON, used by the newsroom meetings)');
 else info('(Skipped GitHub secret: the GitHub CLI isn\'t logged in. Not critical.)');

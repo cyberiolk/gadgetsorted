@@ -170,7 +170,7 @@ const steps = [
     link.hidden = false; link.href = r.url;
     startedAt = new Date(r.started).getTime();
     if (r.status !== 'completed') setStatus('is-running', 'Live · ' + fmt(Date.now() - startedAt));
-    else if (r.conclusion === 'success') setStatus('is-done', 'Last meeting ' + new Date(r.updated).toLocaleString('en-AU', { weekday: 'short', hour: 'numeric', minute: '2-digit' }));
+    else if (r.conclusion === 'success') setStatus('is-done', 'Last meeting ' + new Date(r.updated).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', hour: 'numeric', minute: '2-digit' }));
     else setStatus('is-fail', 'Last meeting ' + (r.conclusion || 'stopped'));
   }
   function setRunButtons(disabled, label) {
@@ -267,7 +267,7 @@ const steps = [
     li.className = 'nx-ev nx-ev-' + e.kind; li.dataset.group = group;
     li.style.setProperty('--c', t.color);
     if (filter !== 'all' && filter !== group) li.hidden = true;
-    li.innerHTML = '<span class="nx-av nx-av-sm">' + esc(t.name[0]) + '</span><div class="nx-ev-body"><p class="nx-ev-meta"><strong>' + esc(t.name) + '</strong><span class="nx-ev-kind">' + (ICON[e.kind] || '•') + '</span><time>' + new Date(e.ts).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '</time></p><p class="nx-ev-text">' + esc(line) + '</p></div>';
+    li.innerHTML = '<span class="nx-av nx-av-sm">' + esc(t.name[0]) + '</span><div class="nx-ev-body"><p class="nx-ev-meta"><strong>' + esc(t.name) + '</strong><span class="nx-ev-kind">' + (ICON[e.kind] || '•') + '</span><time>' + new Date(e.ts).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '</time></p><p class="nx-ev-text">' + esc(line) + '</p></div>';
     feed.appendChild(li);
     if (stick) feed.scrollTop = feed.scrollHeight; else jump.hidden = false;
     var bubble = e.kind === 'handoff' ? 'Over to ' + e.text : (VERB[e.kind] ? VERB[e.kind].replace('is ', '').replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + e.text : e.text);

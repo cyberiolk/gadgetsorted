@@ -43,6 +43,9 @@ env:
 jobs:
   meeting:
     if: vars.NEWSROOM_PAUSED != 'true'
+    # Everything the newsroom does (dates in articles, meeting files, commits) uses Sydney time.
+    env:
+      TZ: Australia/Sydney
     # Set repo variable RUNNER=self-hosted to use your own machine (free, unlimited).
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 240
@@ -101,7 +104,7 @@ jobs:
           show_full_output: true
           prompt: |
             Read newsroom/playbooks/${{ steps.pb.outputs.name }}.md and run it exactly, as Max the Editor-in-Chief.
-            Today's date: run `date +%F` to get it.
+            Today's date: run `date +%F` to get it. All dates and times are Sydney time (Australia/Sydney); use that date for pubDate, updatedDate and file names.
             ${{ inputs.extra && format('{0} from Ragu for this run: {1}', steps.pb.outputs.name == 'commission' && 'Article request' || 'One-off instruction', inputs.extra) || '' }}
             ${{ steps.pb.outputs.name == 'launch-batch' && format('Launch settings: BATCH = {0} articles this run, TARGET = {1} articles in the plan.', inputs.batch_size || '5', inputs.target || '50') || '' }}
             Do not run git commands; the workflow commits for you.
@@ -133,7 +136,7 @@ jobs:
           git add -A src/content newsroom public/images photos
           if git diff --cached --quiet; then echo "Nothing new this run."; exit 0; fi
           echo "new=$(git diff --cached --name-only --diff-filter=A -- 'src/content/posts/*.mdx' | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
-          git commit -m "Newsroom: ${{ steps.pb.outputs.name }} $(date -u +%F)"
+          git commit -m "Newsroom: ${{ steps.pb.outputs.name }} $(date +%F)"
           if [ "${{ vars.AUTO_PUBLISH }}" = "true" ]; then
             git pull --rebase origin main || { echo "Could not merge with latest main"; exit 1; }
             git push origin HEAD:main

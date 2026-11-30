@@ -1,7 +1,7 @@
 // Approve & publish everything in the drafts PR, or hold one article with a note for the team.
 import { gh, json, openDraftsPR, prArticles, getFile, putFile, requireJsonPost, DRAFTS } from '../../lib/newsroom-server.js';
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date()); // YYYY-MM-DD, Sydney
 
 function setField(text, key, value) {
   const m = text.match(/^---\n([\s\S]*?)\n---/);
