@@ -1,0 +1,145 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+<AdminLayout title="Login & security" active="security" subtitle="Your password, Google Authenticator and the devices that are signed in.">
+  <div class="flash bad" data-bypass hidden>2FA is switched off by the emergency setting <b>NEWSROOM_DISABLE_2FA</b> in Cloudflare. Remove it once you can sign in again.</div>
+
+  <div class="adm-grid g2">
+    <div class="stack">
+      <!-- 2FA -->
+      <div class="card" data-2fa>
+        <div class="card-head"><h2>📱 Two-factor authentication</h2><span data-2fa-chip></span></div>
+        <div data-2fa-body><div class="skel" style="height:90px"></div></div>
+      </div>
+
+      <!-- Password -->
+      <form class="card form" data-pw>
+        <h2>🔑 Password</h2>
+        <p class="muted" style="margin:0" data-pw-note></p>
+        <label>Current password <input type="password" name="current" autocomplete="current-password" required /></label>
+        <label>New password <small>(at least 10 characters; a short sentence is easiest to remember)</small><input type="password" name="next" autocomplete="new-password" minlength="10" required /></label>
+        <label>Type it again <input type="password" name="again" autocomplete="new-password" required /></label>
+        <label data-pw-code hidden>Authenticator code <input name="code" class="code-in" inputmode="numeric" maxlength="9" autocomplete="one-time-code" /></label>
+        <button class="btn primary" type="submit">Change password</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>💻 Signed-in devices</h2><button class="btn sm danger" data-others>Sign out all others</button></div>
+      <div data-sessions><div class="skel" style="height:120px"></div></div>
+      <p class="hint">Sessions last 30 days. Changing your password or turning on 2FA signs out every other device.</p>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import QRCode from 'qrcode';
+  import { api, esc, toast, busy, ago, timeStr } from '../../scripts/admin';
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+  let info: any;
+
+  const device = (ua: string) => {
+    const os = /iPhone|iPad/.test(ua) ? (/iPad/.test(ua) ? 'iPad' : 'iPhone') : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : 'Device';
+    const br = /Edg\//.test(ua) ? 'Edge' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : '';
+    return `${os}${br ? ' · ' + br : ''}`;
+  };
+
+  function codesBox(codes: string[]) {
+    return `<div class="codes" data-codes>${codes.map((c) => `<span>${esc(c)}</span>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-copy>📋 Copy</button><button class="btn sm" data-download>⬇️ Download</button></div>`;
+  }
+  function wireCodes(root: HTMLElement, codes: string[]) {
+    const txt = `GadgetSorted admin backup codes (each works once)\n\n${codes.join('\n')}\n`;
+    root.querySelector('[data-copy]')?.addEventListener('click', () => navigator.clipboard.writeText(txt).then(() => toast('Copied')));
+    root.querySelector('[data-download]')?.addEventListener('click', () => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = 'gadgetsorted-backup-codes.txt'; a.click();
+    });
+  }
+
+  function render2fa() {
+    const body = $('[data-2fa-body]');
+    $('[data-2fa-chip]').innerHTML = info.twoFactor ? '<span class="chip ok">● On</span>' : '<span class="chip bad">Off</span>';
+    $('[data-bypass]').hidden = !info.bypass;
+    if (info.twoFactor) {
+      body.innerHTML = `<p style="margin-top:0">Signing in needs your password <b>and</b> a code from Google Authenticator. Turned on ${info.enabledAt ? timeStr(info.enabledAt) : ''}.</p>
+        <p><b>${info.backupLeft}</b> backup code${info.backupLeft === 1 ? '' : 's'} left ${info.backupLeft < 4 ? '<span class="chip warn">Make new ones</span>' : ''}</p>
+        <details><summary class="btn sm" style="display:inline-flex">Make new backup codes</summary>
+          <form class="form" data-newcodes style="margin-top:12px"><label>Authenticator code <input name="code" class="code-in" inputmode="numeric" maxlength="6" required /></label><button class="btn">Make new codes</button><div data-newcodes-out></div></form></details>
+        <details style="margin-top:10px"><summary class="btn sm danger" style="display:inline-flex">Turn off 2FA</summary>
+          <form class="form" data-off style="margin-top:12px"><label>Password <input type="password" name="password" required autocomplete="current-password" /></label><label>Authenticator or backup code <input name="code" required /></label><button class="btn danger solid">Turn off 2FA</button></form></details>`;
+      body.querySelector<HTMLFormElement>('[data-newcodes]')!.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const f = e.currentTarget as HTMLFormElement;
+        busy(f.querySelector('button'), async () => {
+          const r = await api('security', { action: 'backup-new', code: f.code.value });
+          const out = f.querySelector<HTMLElement>('[data-newcodes-out]')!;
+          out.innerHTML = `<p><b>Save these now.</b> Your old backup codes no longer work.</p>${codesBox(r.codes)}`;
+          wireCodes(out, r.codes);
+          info.backupLeft = r.codes.length;
+        });
+      });
+      body.querySelector<HTMLFormElement>('[data-off]')!.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const f = e.currentTarget as HTMLFormElement;
+        if (!confirm('Turn off two-factor authentication? Your admin will only be protected by the password.')) return;
+        busy(f.querySelector('button'), async () => { toast((await api('security', { action: '2fa-disable', password: f.password.value, code: f.code.value })).message); await load(); });
+      });
+    } else {
+      body.innerHTML = `<p style="margin-top:0">Add a second step to signing in: a 6-digit code from <b>Google Authenticator</b> on your phone. Even if someone learns your password, they can't get in without your phone.</p>
+        <button class="btn primary" data-start>Set up Google Authenticator</button>`;
+      body.querySelector('[data-start]')!.addEventListener('click', (e) => busy(e.currentTarget as HTMLButtonElement, startSetup));
+    }
+  }
+
+  async function startSetup() {
+    const r = await api('security', { action: '2fa-start' });
+    const img = await QRCode.toDataURL(r.url, { margin: 1, width: 392, errorCorrectionLevel: 'M' });
+    const body = $('[data-2fa-body]');
+    body.innerHTML = `<div class="stack">
+      <div class="step"><b class="n">1</b><span>Install <b>Google Authenticator</b> on your phone (<a href="https://apps.apple.com/app/google-authenticator/id388497605" target="_blank">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank">Android</a>).</span></div>
+      <div class="step"><b class="n">2</b><div>Tap <b>+</b> → <b>Scan a QR code</b> and scan this:
+        <div class="qr" style="margin:12px 0"><img src="${img}" alt="QR code for Google Authenticator" /></div>
+        <span class="muted" style="font-size:.85rem">On this phone? Tap <b>Enter a setup key</b> instead and type:<br><span class="mono" style="font-size:1rem;letter-spacing:.08em">${esc(r.secret.match(/.{1,4}/g).join(' '))}</span></span></div></div>
+      <div class="step"><b class="n">3</b><div><b>Save your backup codes.</b> If you lose your phone, each of these gets you in once.${codesBox(r.codes)}</div></div>
+      <form class="step form" data-confirm><b class="n">4</b><div class="grow form"><label>Enter the 6-digit code the app shows <input name="code" class="code-in" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required /></label>
+        <div class="row"><button class="btn primary">Turn on 2FA</button><button class="btn" type="button" data-cancel>Cancel</button></div></div></form>
+    </div>`;
+    wireCodes(body, r.codes);
+    const f = body.querySelector<HTMLFormElement>('[data-confirm]')!;
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      busy(f.querySelector('button'), async () => { toast((await api('security', { action: '2fa-confirm', code: f.code.value })).message); await load(); });
+    });
+    body.querySelector('[data-cancel]')!.addEventListener('click', async () => { await api('security', { action: '2fa-cancel' }); render2fa(); });
+  }
+
+  function renderSessions() {
+    $('[data-sessions]').innerHTML = `<ul class="list">${info.sessions.map((s: any) => `<li class="row between" style="align-items:flex-start">
+      <div><b>${esc(device(s.ua || ''))}</b> ${s.current ? '<span class="chip ok">This device</span>' : ''} ${s.two_factor ? '<span class="chip">2FA</span>' : ''}
+      <div class="muted" style="font-size:.85rem">Active ${ago(s.last_seen)} · signed in ${timeStr(s.created)}${s.ip ? ` · ${esc(s.ip)}` : ''}</div></div>
+      ${s.current ? '' : `<button class="btn sm danger" data-out="${esc(s.id)}">Sign out</button>`}</li>`).join('')}</ul>`;
+  }
+
+  async function load() {
+    info = await api('security');
+    render2fa(); renderSessions();
+    $('[data-pw-note]').textContent = info.passwordSet ? `Last changed ${info.passwordChangedAt ? timeStr(info.passwordChangedAt) : ''}.` : 'You are still using your original 8-digit code. Set a proper password here; the code stops working once you do.';
+    ($('[data-pw-code]') as HTMLElement).hidden = !info.twoFactor;
+  }
+
+  document.querySelector<HTMLFormElement>('[data-pw]')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.currentTarget as HTMLFormElement;
+    if (f.next.value !== f.again.value) { toast('The new passwords don\'t match.', true); return; }
+    busy(f.querySelector('button'), async () => {
+      const r = await api('security', { action: 'password', current: f.current.value, next: f.next.value, code: f.code.value });
+      toast(r.message); f.reset(); await load();
+    });
+  });
+  $('[data-sessions]').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-out]');
+    if (b) busy(b, async () => { await api('security', { action: 'signout', id: b.dataset.out }); await load(); });
+  });
+  $('[data-others]').addEventListener('click', (e) => busy(e.currentTarget as HTMLButtonElement, async () => { await api('security', { action: 'signout-others' }); toast('Other devices signed out.'); await load(); }));
+  load().catch((e) => toast(e.message, true));
+</script>

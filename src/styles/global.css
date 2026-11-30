@@ -354,6 +354,9 @@ h1, h2, h3 { font-family: var(--display); font-stretch: 78%; line-height: 1.05; 
 .site-footer a:hover { color: #fff; text-decoration: underline; }
 .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid #262626; }
 .footer-tag { margin: 0; color: #a3a3a3; font-size: 0.95rem; }
+.footer-social { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; padding: 0; font-size: 0.9rem; font-weight: 600; }
+.footer-social a { color: #d4d4d4; }
+.footer-social a:hover { color: #fff; }
 .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-top: 28px; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
 .footer-h { font-family: var(--body); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 12px; font-weight: 800; }

@@ -1,0 +1,78 @@
+---
+// Live newsroom: the meeting room, meeting history and pipeline.
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import MeetingReplay from '../../components/MeetingReplay.astro';
+import NewsroomLive from '../../components/NewsroomLive.astro';
+import { loadMeetings, parseBacklog } from '../../newsroom-team';
+import backlogMd from '../../../newsroom/backlog.md?raw';
+import { getCollection } from 'astro:content';
+
+const meetings = loadMeetings();
+const latest = meetings[0];
+const backlog = parseBacklog(backlogMd);
+const columns = [
+  { key: 'idea', label: 'Ideas' },
+  { key: 'briefed', label: 'Briefed' },
+  { key: 'drafted', label: 'Drafting' },
+  { key: 'in-review', label: 'In review' },
+  { key: 'published', label: 'Published' },
+];
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const weekAgo = Date.now() - 7 * 86400000;
+const stats = [
+  { label: 'Articles live', value: posts.length, icon: '📰' },
+  { label: 'Published this week', value: posts.filter((p) => p.data.pubDate.valueOf() >= weekAgo).length, icon: '📈' },
+  { label: 'Ideas in pipeline', value: backlog.filter((b) => !['published', 'killed'].includes(b.status)).length, icon: '💡' },
+  { label: 'Meetings held', value: meetings.filter((m) => !m.example).length, icon: '🗓️' },
+];
+---
+<AdminLayout title="Live newsroom" active="live" subtitle="Your AI editorial team, live: what they're debating, writing and publishing.">
+  <div class="nx">
+    <div class="nx-main" style="padding-top:0">
+      <NewsroomLive />
+
+      <section id="meetings" class="nx-section">
+        <div class="nx-section-head">
+          <h2>Latest meeting</h2>
+          {latest && <span class="nx-chip" data-real-badge>{latest.example ? 'Example' : 'Published'}</span>}
+        </div>
+        {latest && <div data-real-meeting><MeetingReplay meeting={latest} /></div>}
+        <h3 class="nx-sub-h">History</h3>
+        <ul class="nr-history" data-real-history>
+          {meetings.map((m) => (
+            <li>
+              <a href={`/newsroom/${m.id}/`}>
+                <span class="nr-h-date">{m.example ? 'Example' : m.date} · {m.session}</span>
+                <span class="nr-h-sum">{m.summary}</span>
+                <span class="nr-h-ship">{m.shipped.length} shipped</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="pipeline" class="nx-section">
+        <div class="nx-section-head"><h2>Pipeline</h2><span class="nx-chip">Swipe on mobile →</span></div>
+        <div class="nr-board" data-real-pipeline>
+          {columns.map((col) => {
+            const items = backlog.filter((b) => b.status === col.key);
+            return (
+              <div class={`nr-col nr-col-${col.key}`}>
+                <p class="nr-col-h">{col.label} <span>{items.length}</span></p>
+                {items.map((b) => <div class="nr-ticket"><span class="nr-ticket-type">{b.type}</span>{b.title}</div>)}
+                {items.length === 0 && <div class="nr-ticket nr-empty">Empty</div>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="stats" class="nx-section">
+        <div class="nx-section-head"><h2>At a glance</h2></div>
+        <div class="nx-kpis">
+          {stats.map((s) => <div class="nx-kpi"><span class="nx-kpi-icon" aria-hidden="true">{s.icon}</span><strong>{s.value}</strong><span>{s.label}</span></div>)}
+        </div>
+      </section>
+    </div>
+  </div>
+</AdminLayout>

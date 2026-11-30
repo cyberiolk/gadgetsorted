@@ -21,6 +21,7 @@ const { title, description, image, type = 'website', noindex = false, jsonLd, pu
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const fullTitle = title.startsWith(SITE.name) ? title : `${title} | ${SITE.name}`;
 const ogImage = new URL(image ?? '/og-default.png', SITE.url).toString();
+const isAdmin = Astro.url.pathname.startsWith('/newsroom');
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
@@ -51,10 +52,22 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
     {SITE.googleSiteVerification && <meta name="google-site-verification" content={SITE.googleSiteVerification} />}
+    {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
+    {SITE.ga4Id && !isAdmin && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
+        <script is:inline define:vars={{ id: SITE.ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', id);
+        </script>
+      </>
+    )}
 
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
 
-    {SITE.adsense.enabled && (
+    {SITE.adsense.enabled && !isAdmin && (
       <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense.client}`} crossorigin="anonymous"></script>
     )}
   </head>

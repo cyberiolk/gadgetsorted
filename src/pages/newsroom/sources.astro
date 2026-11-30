@@ -1,0 +1,43 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+<AdminLayout title="Sources" active="sources" subtitle="Where Priya (trend scout) looks first for stories and problems readers are having.">
+  <button slot="actions" class="btn primary" data-save disabled>💾 Save sources</button>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table class="tbl" data-table>
+        <thead><tr><th>On</th><th>Name</th><th>Link</th><th>Type</th><th>Notes</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <button class="btn sm" data-add style="margin-top:12px">➕ Add source</button>
+    <p class="hint">Types: <b>news</b> (tech news sites), <b>official</b> (Microsoft, Apple, Google support and release notes), <b>community</b> (forums where people ask for help), <b>retailer</b> (for prices), <b>rss</b>.</p>
+  </div>
+</AdminLayout>
+<script>
+  import { api, esc, toast, busy } from '../../scripts/admin';
+  const body = document.querySelector('[data-table] tbody')!;
+  const save = document.querySelector<HTMLButtonElement>('[data-save]')!;
+  let sha: string | null = null;
+  const TYPES = ['news', 'official', 'community', 'retailer', 'rss', 'site'];
+  const row = (s: any = { on: true, name: '', url: '', type: 'news', notes: '' }) => `<tr>
+    <td><input type="checkbox" name="on" ${s.on ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)" aria-label="On" /></td>
+    <td><input name="name" value="${esc(s.name)}" style="min-width:130px" /></td>
+    <td><input name="url" type="url" value="${esc(s.url)}" style="min-width:220px" /></td>
+    <td><select name="type" style="width:auto">${TYPES.map((t) => `<option ${t === s.type ? 'selected' : ''}>${t}</option>`).join('')}</select></td>
+    <td><input name="notes" value="${esc(s.notes)}" style="min-width:160px" /></td>
+    <td><button class="btn sm danger" data-del aria-label="Remove">✕</button></td></tr>`;
+  api('sources').then((d) => { sha = d.sha; body.innerHTML = d.sources.map(row).join('') || row(); save.disabled = false; }).catch((e) => toast(e.message, true));
+  document.querySelector('[data-add]')!.addEventListener('click', () => body.insertAdjacentHTML('beforeend', row()));
+  body.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('[data-del]'); if (b) b.closest('tr')!.remove(); });
+  save.addEventListener('click', () => busy(save, async () => {
+    const sources = Array.from(body.querySelectorAll('tr')).map((tr) => {
+      const g = (n: string) => tr.querySelector<HTMLInputElement>(`[name=${n}]`)!;
+      return { on: g('on').checked, name: g('name').value, url: g('url').value, type: g('type').value, notes: g('notes').value };
+    }).filter((s) => s.name || s.url);
+    const bad = sources.find((s) => !s.name || !/^https?:\/\//.test(s.url));
+    if (bad) throw new Error('Each source needs a name and a link starting with https://');
+    const r = await api('sources', { sources, sha });
+    sha = r.sha; toast(r.message);
+  }));
+</script>

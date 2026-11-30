@@ -1,0 +1,105 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { CATEGORIES } from '../../../site.config';
+---
+<AdminLayout title="All articles" active="articles" subtitle="Every article with its SEO score. Changes go live in about 2 minutes.">
+  <a slot="actions" class="btn primary" href="/newsroom/add/">➕ Add article</a>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:12px">
+      <input type="search" class="grow" placeholder="Search titles…" data-q aria-label="Search" style="min-width:180px" />
+      <select data-cat aria-label="Section" style="width:auto">
+        <option value="">All sections</option>
+        {Object.entries(CATEGORIES).map(([k, c]) => <option value={k}>{c.label}</option>)}
+      </select>
+      <div class="btn-group" data-filter>
+        <button data-f="all" class="on">All</button><button data-f="live">Live</button><button data-f="draft">Drafts</button><button data-f="weak">Needs SEO</button>
+      </div>
+    </div>
+    <p class="muted" data-count style="margin:0 0 4px;font-size:.85rem"></p>
+    <div data-list><div class="skel" style="height:220px"></div></div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { api, esc, dateStr, busy, toast } from '../../../scripts/admin';
+  type Post = { slug: string; url: string; title: string; description: string; typeLabel: string; categoryLabel: string; category: string; pubDate: string; draft: boolean; featured: boolean; heroImage: string | null; words: number; keyword: string; score: number; checks: { ok: boolean; warn?: boolean; label: string }[] };
+  let posts: Post[] = [];
+  let clicks = new Map<string, { clicks: number; position: number }>();
+  const list = document.querySelector<HTMLElement>('[data-list]')!;
+  const q = document.querySelector<HTMLInputElement>('[data-q]')!;
+  const cat = document.querySelector<HTMLSelectElement>('[data-cat]')!;
+  let filter = new URLSearchParams(location.search).get('filter') || 'all';
+
+  const scoreCls = (s: number) => (s >= 85 ? '' : s >= 70 ? 'mid' : 'low');
+  function render() {
+    const term = q.value.toLowerCase();
+    const rows = posts.filter((p) => (!term || p.title.toLowerCase().includes(term) || p.keyword.includes(term))
+      && (!cat.value || p.category === cat.value)
+      && (filter === 'all' || (filter === 'live' && !p.draft) || (filter === 'draft' && p.draft) || (filter === 'weak' && p.score < 80)));
+    document.querySelector('[data-count]')!.textContent = `${rows.length} of ${posts.length} articles`;
+    document.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.classList.toggle('on', b.dataset.f === filter));
+    list.innerHTML = rows.length ? rows.map((p) => {
+      const c = clicks.get(p.url);
+      const bad = p.checks.filter((x) => !x.ok);
+      return `<div class="art" data-slug="${esc(p.slug)}">
+        ${p.heroImage ? `<img src="${esc(p.heroImage.replace(/w=\d+/, 'w=240'))}" alt="" loading="lazy" />` : '<div class="noimg"></div>'}
+        <div class="grow">
+          <a class="t" href="${esc(p.url)}" target="_blank">${esc(p.title)}</a>
+          <div class="meta">
+            ${p.draft ? '<span class="chip warn">Draft</span>' : '<span class="chip ok">Live</span>'}
+            ${p.featured ? '<span class="chip acc">★ Lead story</span>' : ''}
+            <span>${esc(p.typeLabel)} · ${esc(p.categoryLabel)}</span><span>${dateStr(p.pubDate)}</span><span>${p.words.toLocaleString()} words</span>
+            ${c ? `<span>🔎 ${c.clicks} clicks · pos ${c.position.toFixed(1)}</span>` : ''}
+          </div>
+          ${p.keyword ? `<div class="meta">🎯 ${esc(p.keyword)}</div>` : ''}
+          <details><summary class="muted" style="cursor:pointer;font-size:.84rem;margin-top:6px">${bad.length ? `${bad.length} SEO suggestion${bad.length > 1 ? 's' : ''}` : 'All SEO checks pass'}</summary>
+            <ul class="checks">${p.checks.map((x) => `<li class="${x.ok ? '' : x.warn ? 'warn' : 'bad'}">${esc(x.label)}</li>`).join('')}</ul></details>
+          <div class="acts">
+            <a class="btn sm" href="/newsroom/articles/edit/?slug=${encodeURIComponent(p.slug)}">✏️ Edit</a>
+            <button class="btn sm" data-act="${p.draft ? 'publish' : 'draft'}">${p.draft ? '🚀 Publish' : '🙈 Unpublish'}</button>
+            ${!p.featured && !p.draft ? '<button class="btn sm" data-act="feature">★ Make lead story</button>' : ''}
+            <button class="btn sm" data-act="improve">🛠 Ask team to improve</button>
+          </div>
+        </div>
+        <span class="score ${scoreCls(p.score)}" title="SEO score">${p.score}</span>
+      </div>`;
+    }).join('') : '<div class="empty">No articles match.</div>';
+  }
+
+  list.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
+    if (!btn) return;
+    const slug = btn.closest<HTMLElement>('[data-slug]')!.dataset.slug!;
+    const p = posts.find((x) => x.slug === slug)!;
+    const act = btn.dataset.act!;
+    if (act === 'improve') {
+      const issues = p.checks.filter((x) => !x.ok).map((x) => x.label).join('; ');
+      await busy(btn, async () => {
+        const r = await api('commission', { mode: 'topic', type: 'auto', topic: `Improve the existing article ${p.url} ("${p.title}") — update it in place, do not create a new page`, notes: `Fix these SEO issues: ${issues || 'none flagged'}. Re-verify facts and prices, refresh for today, add internal links, set updatedDate.` });
+        toast(r.message);
+      });
+      return;
+    }
+    if (act === 'draft' && !confirm(`Unpublish “${p.title}”? It will disappear from the site.`)) return;
+    await busy(btn, async () => {
+      const r = await api('article', { action: act, slug, unfeature: posts.filter((x) => x.featured).map((x) => x.slug) });
+      toast(r.message);
+      if (act === 'feature') posts.forEach((x) => (x.featured = x.slug === slug));
+      else p.draft = act === 'draft';
+      render();
+    });
+  });
+  document.querySelector('[data-filter]')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-f]');
+    if (b) { filter = b.dataset.f!; render(); }
+  });
+  q.addEventListener('input', render);
+  cat.addEventListener('change', render);
+
+  fetch('/newsroom/data/posts.json').then((r) => r.json()).then((d) => { posts = d.posts; render(); });
+  api('seo?days=28').then((d) => {
+    clicks = new Map((d.gsc?.pages || []).map((p: any) => [p.key, p]));
+    if (posts.length) render();
+  }).catch(() => {});
+</script>

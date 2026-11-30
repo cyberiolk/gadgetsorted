@@ -1,0 +1,39 @@
+---
+// Loads src/data/site-settings.json through the API and saves a section of it.
+interface Props { section: string }
+const { section } = Astro.props;
+---
+<form class="stack" data-site-form data-section={section}>
+  <slot />
+  <div class="row"><button class="btn primary" type="submit" disabled>💾 Save</button><span class="muted" data-saved style="font-size:.88rem"></span></div>
+</form>
+<script>
+  import { api, toast, busy } from '../scripts/admin';
+  const form = document.querySelector<HTMLFormElement>('[data-site-form]')!;
+  const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  api('site').then(({ settings }) => {
+    for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+      if (!el.name) continue;
+      const [a, b] = el.name.split('.');
+      const v = b ? settings[a]?.[b] : settings[a];
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
+    }
+    btn.disabled = false;
+    form.dispatchEvent(new CustomEvent('loaded', { detail: settings }));
+  }).catch((e) => toast(e.message, true));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const out: Record<string, any> = {};
+    for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+      if (!el.name) continue;
+      const [a, b] = el.name.split('.');
+      const v = el.type === 'checkbox' ? el.checked : el.value;
+      if (b) (out[a] ||= {})[b] = v; else out[a] = v;
+    }
+    busy(btn, async () => {
+      const r = await api('site', { settings: out, section: form.dataset.section });
+      toast(r.message);
+      form.querySelector('[data-saved]')!.textContent = r.message;
+    });
+  });
+</script>

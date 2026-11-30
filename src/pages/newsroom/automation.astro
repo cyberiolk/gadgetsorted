@@ -1,0 +1,108 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+<AdminLayout title="Automation" active="automation" subtitle="When the newsroom meets, whether it publishes by itself, and what it has been doing.">
+  <a slot="actions" class="btn" href="/newsroom/live/">🔴 Live room</a>
+
+  <div class="adm-grid g2">
+    <div class="stack">
+      <div class="card">
+        <h2>Controls</h2>
+        <div class="setting">
+          <div class="txt"><b>Newsroom running</b><span>Turn off to pause every meeting (scheduled and launch batches).</span></div>
+          <label class="switch"><input type="checkbox" data-running aria-label="Newsroom running" disabled /><span></span></label>
+        </div>
+        <div class="setting">
+          <div class="txt"><b>Publish automatically</b><span>Off: finished articles wait in Approvals for your OK.</span></div>
+          <label class="switch"><input type="checkbox" data-auto aria-label="Publish automatically" disabled /><span></span></label>
+        </div>
+      </div>
+
+      <form class="card form" data-schedule>
+        <div class="card-head"><h2>⏰ Meeting schedule</h2><span class="chip">Sydney time</span></div>
+        <div data-slots><div class="skel" style="height:150px"></div></div>
+        <p class="hint" style="margin:0">Times are in 15-minute steps. Daylight saving is handled automatically.</p>
+        <button class="btn primary" type="submit">💾 Save schedule</button>
+      </form>
+
+      <div class="card">
+        <h2>▶️ Run something now</h2>
+        <div class="row">
+          <button class="btn" data-run="morning-meeting">Morning meeting</button>
+          <button class="btn" data-run="evening-meeting">Evening meeting</button>
+          <button class="btn" data-run="weekly-review">Weekly review</button>
+          <button class="btn" data-run="launch-batch">Launch batch</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card" data-launch-card hidden>
+        <h2>🚀 Launch: first 50 articles</h2>
+        <div data-launch></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>📜 Recent runs</h2><a class="btn sm" href="https://github.com/cyberiolk/gadgetsorted/actions" target="_blank">GitHub ↗</a></div>
+        <div data-runs><div class="skel" style="height:200px"></div></div>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+<script>
+  import { api, esc, toast, busy, timeStr, ago } from '../../scripts/admin';
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+  const running = $('[data-running]') as HTMLInputElement, auto = $('[data-auto]') as HTMLInputElement;
+  const times = Array.from({ length: 96 }, (_, i) => `${String(Math.floor(i / 4)).padStart(2, '0')}:${String((i % 4) * 15).padStart(2, '0')}`);
+  const nice = (t: string) => { const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  let days: string[] = [];
+
+  async function load() {
+    const d = await api('automation');
+    days = d.days;
+    running.checked = !d.paused; auto.checked = d.autoPublish; running.disabled = auto.disabled = false;
+    $('[data-slots]').innerHTML = Object.entries(d.config).map(([k, s]: [string, any]) => `
+      <div class="setting" data-slot="${k}">
+        <label class="switch"><input type="checkbox" name="on" ${s.on ? 'checked' : ''} aria-label="${esc(s.label)} on" /><span></span></label>
+        <div class="txt"><b>${esc(s.label)}</b><span>${d.lastRun[k] ? `Last started ${esc(d.lastRun[k])}` : 'Not run by the timer yet'}</span></div>
+        ${k === 'weekly' ? `<select name="day" style="width:auto">${days.map((x) => `<option ${x === s.day ? 'selected' : ''}>${x}</option>`).join('')}</select>` : ''}
+        <select name="time" style="width:auto">${times.map((t) => `<option value="${t}" ${t === s.time ? 'selected' : ''}>${nice(t)}</option>`).join('')}</select>
+      </div>`).join('');
+    if (d.launch) {
+      $('[data-launch-card]').hidden = false;
+      const L = d.launch;
+      $('[data-launch]').innerHTML = `<div class="row between"><b>${L.done} of ${L.total} written</b><span class="muted">${L.todo} to go${L.skipped ? ` · ${L.skipped} need work` : ''}</span></div><div class="bar" style="height:10px"><i style="width:${L.total ? (L.done / L.total) * 100 : 0}%"></i></div>
+        <p class="hint">${L.todo ? 'Batches keep running until the plan is finished. Scheduled meetings write launch articles until then.' : 'Done! Scheduled meetings are back to normal.'}</p>`;
+    }
+    $('[data-runs]').innerHTML = d.runs.length ? `<ul class="list">${d.runs.map((r: any) => {
+      const st = r.status !== 'completed' ? `<span class="chip ok">● ${esc(r.status.replace('_', ' '))}</span>` : `<span class="chip ${r.conclusion === 'success' ? '' : r.conclusion === 'cancelled' || r.conclusion === 'skipped' ? 'warn' : 'bad'}">${esc(r.conclusion)}</span>`;
+      const mins = r.status === 'completed' ? Math.round((new Date(r.updated).valueOf() - new Date(r.started).valueOf()) / 60000) : null;
+      return `<li class="row between"><span><a href="${esc(r.url)}" target="_blank">${timeStr(r.started)}</a> <span class="muted" style="font-size:.85rem">· ${r.event === 'schedule' ? 'timer' : 'started'}${mins != null ? ` · ${mins} min` : ` · ${ago(r.started)}`}</span></span>${st}</li>`;
+    }).join('')}</ul>` : '<div class="empty">No runs yet.</div>';
+  }
+
+  running.addEventListener('change', async () => {
+    running.disabled = true;
+    try { toast((await api('automation', { paused: !running.checked })).message); } catch (e) { running.checked = !running.checked; toast((e as Error).message, true); }
+    running.disabled = false;
+  });
+  auto.addEventListener('change', async () => {
+    auto.disabled = true;
+    try { toast((await api('automation', { autoPublish: auto.checked })).message); } catch (e) { auto.checked = !auto.checked; toast((e as Error).message, true); }
+    auto.disabled = false;
+  });
+  document.querySelector<HTMLFormElement>('[data-schedule]')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const config: Record<string, any> = {};
+    document.querySelectorAll<HTMLElement>('[data-slot]').forEach((el) => {
+      const g = (n: string) => el.querySelector<HTMLInputElement>(`[name=${n}]`);
+      config[el.dataset.slot!] = { on: g('on')!.checked, time: g('time')!.value, ...(g('day') ? { day: g('day')!.value } : {}) };
+    });
+    busy((e.currentTarget as HTMLFormElement).querySelector('button[type=submit]'), async () => toast((await api('automation', { config })).message));
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-run]').forEach((b) => b.addEventListener('click', () => busy(b, async () => {
+    const r = await api('run', { playbook: b.dataset.run });
+    toast(r.message || 'Started');
+    setTimeout(load, 4000);
+  })));
+  load().catch((e) => toast(e.message, true));
+</script>

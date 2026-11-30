@@ -8,7 +8,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     // Only the private newsroom runs code; every other page is served as a plain static file (fast and free).
-    "run_worker_first": ["/newsroom", "/newsroom/*", "/NEWSROOM/*"]
+    "run_worker_first": ["/newsroom", "/newsroom/*", "/NEWSROOM/*", "/api/*"]
   },
   // Non-secret settings for the private newsroom (secrets are set with: npm run newsroom-setup)
   "vars": {
@@ -18,7 +18,7 @@
   // Keep variables you set in the Cloudflare dashboard when the site redeploys.
   "d1_databases": [{ "binding": "DB", "database_name": "gadgetsorted-newsroom", "database_id": "b86e8b92-e1de-4e30-bff0-477f9f21974d" }],
   "keep_vars": true,
-  // Meeting timer (UTC): 07:17 and 17:17 Sydney summer time daily, plus the Sunday 09:17 weekly review.
-  "triggers": { "crons": ["17 20 * * *", "17 6 * * *", "17 22 * * 6"] },
+  // Every 15 minutes the Worker checks Admin → Automation (Sydney time) and starts any meeting that is due.
+  "triggers": { "crons": ["*/15 * * * *"] },
   "observability": { "enabled": true }
 }

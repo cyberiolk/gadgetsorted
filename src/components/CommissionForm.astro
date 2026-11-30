@@ -1,0 +1,53 @@
+---
+import { CATEGORIES, POST_TYPES } from '../site.config';
+interface Props { mode: 'topic' | 'link' }
+const { mode } = Astro.props;
+---
+<div class="adm-grid g2" style="grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr)">
+  <form class="card form" data-commission data-mode={mode}>
+    {mode === 'link' ? (
+      <label>Link to the story or page <input name="url" type="url" required placeholder="https://www.example.com/news/…" /><small>The team reads it, researches further and writes an original article. They never copy it.</small></label>
+    ) : (
+      <label>What should the article be about? <textarea name="topic" required rows="3" placeholder="e.g. How to fix an iPhone that won't charge"></textarea></label>
+    )}
+    <label>Target keyword <small>(optional; Daniel will check it)</small><input name="keyword" placeholder="e.g. iphone not charging" /></label>
+    <div class="adm-grid g2">
+      <label>Format
+        <select name="type">
+          <option value="auto">Let the team decide</option>
+          {Object.entries(POST_TYPES).map(([k, t]) => <option value={k}>{t.label}</option>)}
+        </select>
+      </label>
+      <label>Section
+        <select name="category">
+          <option value="">Let the team decide</option>
+          {Object.entries(CATEGORIES).map(([k, c]) => <option value={k}>{c.label}</option>)}
+        </select>
+      </label>
+    </div>
+    <label>Notes for the team <small>(optional)</small><textarea name="notes" rows="3" placeholder="Angle, things to include, your own experience…"></textarea></label>
+    <button class="btn primary" type="submit">🚀 Send to the newsroom</button>
+  </form>
+  <div class="card">
+    <h2>What happens next</h2>
+    <div class="stack">
+      <div class="step"><b class="n">1</b><span>Max briefs the team. Daniel checks the keyword and what already ranks.</span></div>
+      <div class="step"><b class="n">2</b><span>{mode === 'link' ? 'Priya reads the link and finds the original sources.' : 'Priya and Leo research facts and prices.'}</span></div>
+      <div class="step"><b class="n">3</b><span>Sam writes it with a credited photo; Grace fact-checks it.</span></div>
+      <div class="step"><b class="n">4</b><span>It publishes (or waits in Approvals if auto-publish is off). Takes about 20–40 minutes.</span></div>
+    </div>
+    <p class="muted" style="margin-bottom:0">Watch it happen in <a href="/newsroom/live/">Live newsroom</a>.</p>
+  </div>
+</div>
+<script>
+  import { api, toast, busy } from '../scripts/admin';
+  const f = document.querySelector<HTMLFormElement>('[data-commission]')!;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    busy(f.querySelector('button[type=submit]'), async () => {
+      const r = await api('commission', { mode: f.dataset.mode, ...Object.fromEntries(new FormData(f)) });
+      toast(r.message);
+      f.reset();
+    });
+  });
+</script>

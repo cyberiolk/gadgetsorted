@@ -1,0 +1,59 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import SiteSettingsForm from '../../components/SiteSettingsForm.astro';
+---
+<AdminLayout title="Ads" active="ads" subtitle="Google AdSense. Changes are live in about 2 minutes.">
+  <SiteSettingsForm section="ads">
+    <div class="adm-grid g2">
+      <div class="stack">
+        <div class="card">
+          <div class="setting">
+            <div class="txt"><b>Show ads on the site</b><span>Turns on AdSense Auto ads and any slots below. Leave off until Google approves the site.</span></div>
+            <label class="switch"><input type="checkbox" name="adsEnabled" aria-label="Show ads" /><span></span></label>
+          </div>
+        </div>
+        <div class="card form">
+          <h2>Publisher</h2>
+          <label>AdSense publisher ID <small>(AdSense → Account → Account information)</small><input name="adsenseClient" placeholder="ca-pub-1234567890123456" /></label>
+          <p class="hint" style="margin:0">This also creates <a href="/ads.txt" target="_blank" class="mono">gadgetsorted.com/ads.txt</a> automatically.</p>
+        </div>
+        <div class="card form">
+          <h2>Ad slots <small class="muted" style="font-weight:500">(optional)</small></h2>
+          <p class="hint" style="margin:0">Auto ads place ads for you. For fixed positions, create “Display ad” units in AdSense and paste their slot numbers.</p>
+          <label>Inside articles <input name="adSlots.inArticle" inputmode="numeric" placeholder="1234567890" /></label>
+          <label>Sidebar <input name="adSlots.sidebar" inputmode="numeric" /></label>
+          <label>Footer <input name="adSlots.footer" inputmode="numeric" /></label>
+        </div>
+        <details class="card form">
+          <summary>ads.txt override (advanced)</summary>
+          <label style="margin-top:12px">Custom ads.txt <small>Leave empty to generate it from the publisher ID.</small><textarea name="adsTxt" rows="4" class="mono"></textarea></label>
+        </details>
+      </div>
+      <div class="card">
+        <h2>✅ AdSense approval checklist</h2>
+        <ul class="checks" data-checklist style="font-size:.92rem;gap:8px"></ul>
+        <p class="hint">Apply at <a href="https://adsense.google.com" target="_blank">adsense.google.com</a> once most boxes are ticked. Google wants original, useful content, clear navigation, and About, Contact and Privacy pages.</p>
+      </div>
+    </div>
+  </SiteSettingsForm>
+</AdminLayout>
+<script>
+  import { esc } from '../../scripts/admin';
+  const form = document.querySelector('[data-site-form]')!;
+  form.addEventListener('loaded', async (e) => {
+    const s = (e as CustomEvent).detail;
+    const posts = (await fetch('/newsroom/data/posts.json').then((r) => r.json())).posts.filter((p: any) => !p.draft);
+    const avgWords = posts.length ? posts.reduce((a: number, p: any) => a + p.words, 0) / posts.length : 0;
+    const items: [boolean, string][] = [
+      [posts.length >= 30, `At least 30 quality articles (${posts.length} now)`],
+      [avgWords >= 800, `Articles are substantial (average ${Math.round(avgWords)} words)`],
+      [posts.every((p: any) => p.heroImage), 'Every article has a credited image'],
+      [true, 'About, Contact, Privacy, Terms and Disclosure pages exist'],
+      [!!s.ga4Id, 'Google Analytics connected'],
+      [!!s.gscSite, 'Search Console connected'],
+      [!!s.adsenseClient, 'Publisher ID added'],
+      [s.adsEnabled, 'Ads switched on (after approval)'],
+    ];
+    document.querySelector('[data-checklist]')!.innerHTML = items.map(([ok, t]) => `<li class="${ok ? '' : 'bad'}">${esc(t)}</li>`).join('');
+  });
+</script>

@@ -2,6 +2,10 @@
 //  ONE FILE TO BRAND THE WHOLE SITE.
 //  Brand: GadgetSorted (gadgetsorted.com)
 // ─────────────────────────────────────────────────────────────
+// Settings edited in the admin (Site & SEO settings, Ads) live in src/data/site-settings.json.
+import S from './data/site-settings.json';
+
+const adsOk = S.adsEnabled && /^ca-pub-\d{10,20}$/.test(S.adsenseClient);
 
 export const SITE = {
   name: 'GadgetSorted',
@@ -10,17 +14,23 @@ export const SITE = {
   // Production URL comes from SITE_URL (set in astro.config.mjs default or Cloudflare env var).
   url: (import.meta.env.SITE ?? 'https://gadgetsorted.com').replace(/\/$/, ''),
   locale: 'en',
-  email: 'hello@gadgetsorted.com',
+  email: S.email || 'hello@gadgetsorted.com',
+  homeTitle: S.homeTitle,
+  homeDescription: S.homeDescription,
+  social: { x: S.x, facebook: S.facebook, instagram: S.instagram, youtube: S.youtube, tiktok: S.tiktok } as Record<string, string>,
+  ga4Id: S.ga4Id,
+  bingVerification: S.bingVerification,
+  adsTxt: S.adsTxt,
   logoText: 'GadgetSorted',
   twitter: '', // optional @handle
-  // Leave false until AdSense approves the site. Then set the client ID and slots.
+  // AdSense: turned on and configured in Admin → Ads.
   adsense: {
-    enabled: false,
-    client: 'ca-pub-XXXXXXXXXXXXXXXX', // TODO after approval
-    slots: { inArticle: '', sidebar: '', footer: '' },
+    enabled: adsOk,
+    client: S.adsenseClient,
+    slots: S.adSlots as { inArticle: string; sidebar: string; footer: string },
   },
-  // Search Console verification token (meta tag method), optional if you verify by DNS.
-  googleSiteVerification: '',
+  // Search Console verification token (meta tag method), set in Admin → Site & SEO settings.
+  googleSiteVerification: S.googleVerification,
   postsPerPage: 12,
 };
 

@@ -1,0 +1,58 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import SiteSettingsForm from '../../components/SiteSettingsForm.astro';
+---
+<AdminLayout title="Site & SEO settings" active="settings" subtitle="Saved to the site's code and live in about 2 minutes.">
+  <SiteSettingsForm section="site & SEO">
+    <div class="adm-grid g2">
+      <div class="stack">
+        <div class="card form">
+          <h2>🔍 Home page SEO</h2>
+          <label>Home page title <small>(Google shows about 60 characters)</small><input name="homeTitle" maxlength="70" data-count /></label>
+          <label>Home page description <small>(120–158 characters is ideal)</small><textarea name="homeDescription" rows="3" maxlength="200" data-count></textarea></label>
+        </div>
+        <div class="card form">
+          <h2>📬 Contact</h2>
+          <label>Public email <input name="email" type="email" /></label>
+        </div>
+        <div class="card form">
+          <h2>🔗 Social media</h2>
+          <p class="hint" style="margin:0">Shown in the footer and told to Google (helps your brand panel). Leave blank to hide.</p>
+          <label>X / Twitter <input name="x" type="url" placeholder="https://x.com/…" /></label>
+          <label>Facebook <input name="facebook" type="url" placeholder="https://facebook.com/…" /></label>
+          <label>Instagram <input name="instagram" type="url" placeholder="https://instagram.com/…" /></label>
+          <label>YouTube <input name="youtube" type="url" placeholder="https://youtube.com/@…" /></label>
+          <label>TikTok <input name="tiktok" type="url" placeholder="https://tiktok.com/@…" /></label>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card form">
+          <h2>Google Search Console</h2>
+          <label>Search Console property <small>(for the SEO page data)</small><input name="gscSite" placeholder="sc-domain:gadgetsorted.com" /></label>
+          <label>Verification code <small>(only needed if you verify with the HTML tag method; paste the tag or just the content="…" value)</small><input name="googleVerification" /></label>
+          <p class="hint" style="margin:0">Sitemap to submit: <b class="mono">https://gadgetsorted.com/sitemap-index.xml</b>, or press “Submit to Google” on the <a href="/newsroom/seo/">SEO page</a>.</p>
+        </div>
+        <div class="card form">
+          <h2>Google Analytics 4</h2>
+          <label>Measurement ID <small>(Admin → Data streams → your web stream)</small><input name="ga4Id" placeholder="G-XXXXXXXXXX" /></label>
+          <label>Property ID <small>(Admin → Property details; a number, used to show reports here)</small><input name="ga4PropertyId" inputmode="numeric" placeholder="456789123" /></label>
+        </div>
+        <div class="card form">
+          <h2>Bing Webmaster Tools</h2>
+          <label>Verification code <small>(msvalidate.01 content value)</small><input name="bingVerification" /></label>
+          <p class="hint" style="margin:0">Tip: Bing can import your site straight from Search Console, so no code is needed.</p>
+        </div>
+        <div class="card"><h2>📣 AdSense</h2><p class="muted" style="margin:0">Publisher ID, ad slots and ads.txt are on the <a href="/newsroom/ads/">Ads page</a>.</p></div>
+      </div>
+    </div>
+  </SiteSettingsForm>
+</AdminLayout>
+<script>
+  document.querySelectorAll<HTMLInputElement>('[data-count]').forEach((el) => {
+    const small = el.parentElement!.querySelector('small')!;
+    const base = small.textContent;
+    const upd = () => (small.textContent = `${base} · ${el.value.length} characters`);
+    el.addEventListener('input', upd);
+    el.closest('form')!.addEventListener('loaded', upd);
+  });
+</script>

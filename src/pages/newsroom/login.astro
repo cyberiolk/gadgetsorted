@@ -1,40 +1,93 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import '../../styles/newsroom.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/archivo/wdth.css';
+import '../../styles/global.css';
+import '../../styles/admin.css';
 ---
-<BaseLayout title="Newsroom sign in" description="Private area" noindex>
-  <section class="wrap nr-login">
-    <form class="nr-login-card" data-login>
-      <img src="/brand/icon.svg" alt="" width="48" height="48" />
-      <h1>Newsroom</h1>
-      <p class="muted">Enter your 8-digit code.</p>
-      <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" minlength="8"
-        autocomplete="current-password" required aria-label="8-digit code" placeholder="••••••••" autofocus />
-      <button type="submit">Unlock</button>
-      <p class="nr-login-msg" role="alert" data-msg></p>
-    </form>
-  </section>
-  <script is:inline>
-    (function () {
-      var form = document.querySelector('[data-login]');
-      var msg = document.querySelector('[data-msg]');
-      form.addEventListener('submit', async function (e) {
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Sign in · GadgetSorted admin</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="adm login">
+      <div class="login-card card">
+        <img src="/brand/icon.svg" alt="" width="52" height="52" />
+        <h1>GadgetSorted admin</h1>
+
+        <form class="form" data-step="password">
+          <p class="muted">Sign in to the newsroom.</p>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" required autofocus />
+          </label>
+          <button class="btn primary" type="submit">Continue</button>
+        </form>
+
+        <form class="form" data-step="code" hidden>
+          <p class="muted">Open <b>Google Authenticator</b> and enter the 6-digit code for GadgetSorted.</p>
+          <label>Authentication code
+            <input name="code" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required placeholder="123456" />
+          </label>
+          <button class="btn primary" type="submit">Verify</button>
+          <button class="btn sm" type="button" data-backup>Lost your phone? Use a backup code</button>
+          <button class="btn sm" type="button" data-restart>← Start again</button>
+        </form>
+
+        <p class="login-msg" role="alert" data-msg></p>
+      </div>
+    </div>
+    <style>
+      .login { display: grid; place-items: center; padding: 20px; }
+      .login-card { width: min(420px, 100%); text-align: center; padding: 30px 26px; }
+      .login-card > img { margin: 0 auto; display: block; }
+      .login-card h1 { font-size: 1.6rem; margin: 12px 0 4px; }
+      .login-card .form { text-align: left; margin-top: 10px; }
+      .login-card .btn { width: 100%; }
+      .login-msg { min-height: 1.4em; margin: 14px 0 0; font-weight: 700; color: var(--bad); }
+    </style>
+    <script>
+      const pw = document.querySelector<HTMLFormElement>('[data-step=password]')!;
+      const code = document.querySelector<HTMLFormElement>('[data-step=code]')!;
+      const msg = document.querySelector<HTMLElement>('[data-msg]')!;
+      const next = () => { const n = new URLSearchParams(location.search).get('next') || '/newsroom/'; return n.startsWith('/newsroom') && !n.startsWith('/newsroom/login') ? n : '/newsroom/'; };
+      const post = (path: string, body: unknown) => fetch('/newsroom/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Newsroom': '1' }, body: JSON.stringify(body) })
+        .then(async (r) => ({ ok: r.ok, d: await r.json().catch(() => ({})) }));
+      const showCode = () => { pw.hidden = true; code.hidden = false; code.code.value = ''; code.code.focus(); };
+      const showPw = () => { code.hidden = true; pw.hidden = false; pw.password.value = ''; pw.password.focus(); };
+
+      pw.addEventListener('submit', async (e) => {
         e.preventDefault();
-        var pin = form.pin.value.trim();
-        if (!/^\d{8}$/.test(pin)) { msg.textContent = 'The code is 8 digits.'; return; }
-        form.querySelector('button').disabled = true; msg.textContent = 'Checking…';
+        const b = pw.querySelector('button')!; b.disabled = true; msg.textContent = '';
         try {
-          var r = await fetch('/newsroom/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: pin }) });
-          if (r.ok) {
-            var next = new URLSearchParams(location.search).get('next') || '/newsroom/';
-            location.href = next.startsWith('/newsroom') ? next : '/newsroom/';
-            return;
-          }
-          var d = await r.json().catch(function () { return {}; });
-          msg.textContent = d.error || 'Could not sign in.';
-        } catch (err) { msg.textContent = 'Sign-in only works on the live site.'; }
-        form.pin.value = ''; form.querySelector('button').disabled = false; form.pin.focus();
+          const { ok, d } = await post('login', { password: pw.password.value });
+          if (ok && d.need2fa) showCode();
+          else if (ok) location.href = next();
+          else { msg.textContent = d.error || 'Could not sign in.'; pw.password.select(); }
+        } catch { msg.textContent = 'Sign-in only works on the live site.'; }
+        b.disabled = false;
       });
-    })();
-  </script>
-</BaseLayout>
+      code.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const b = code.querySelector('button')!; b.disabled = true; msg.textContent = '';
+        try {
+          const { ok, d } = await post('login/2fa', { code: code.code.value.trim() });
+          if (ok) { if (d.usedBackup) sessionStorage.setItem('gs-backup-used', '1'); location.href = next(); return; }
+          msg.textContent = d.error || 'That code did not work.';
+          if (d.restart) showPw(); else code.code.select();
+        } catch { msg.textContent = 'Something went wrong. Try again.'; }
+        b.disabled = false;
+      });
+      code.code.addEventListener('input', () => { if (/^\d{6}$/.test(code.code.value)) code.requestSubmit(); });
+      document.querySelector('[data-backup]')!.addEventListener('click', () => {
+        code.code.classList.remove('code-in'); code.code.placeholder = 'abcd-efgh'; code.code.inputMode = 'text'; code.code.focus();
+        msg.textContent = ''; (code.querySelector('p') as HTMLElement).textContent = 'Enter one of your backup codes. Each one works once.';
+      });
+      document.querySelector('[data-restart]')!.addEventListener('click', showPw);
+    </script>
+  </body>
+</html>

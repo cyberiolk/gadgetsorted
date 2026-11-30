@@ -35,6 +35,7 @@ You remember nothing between runs except these files. Keep them current, short a
 - `newsroom/mentor-notes.md`: Ragu's guidance. **Ragu's instructions override everything except safety and honesty.**
 - `newsroom/backlog.md`: ranked idea queue with status (idea → briefed → drafted → in review → published / killed).
 - `newsroom/decisions.md`: dated log of meeting decisions and why. Append only; roll entries older than 30 days into a summary.
+- `newsroom/sources.md`: Ragu's list of places Priya checks first (edited in the admin).
 - `newsroom/keywords.md`: target keyword → URL map. **One keyword per URL. Never create a second page for a keyword we already target**; update the existing page instead.
 - `newsroom/briefs/`: one brief per article in progress.
 - `newsroom/reports/`: meeting minutes, scout reports, weekly reports for Ragu.

@@ -1,6 +1,8 @@
 ---
 import { SITE, CATEGORIES, POST_TYPES } from '../site.config';
 const year = new Date().getFullYear();
+const LABELS: Record<string, string> = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok' };
+const socials = Object.entries(SITE.social).filter(([, u]) => u);
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -10,6 +12,9 @@ const year = new Date().getFullYear();
         <img class="logo-word" src="/brand/wordmark-dark@web.png" alt="GadgetSorted" width="168" height="24" />
       </a>
       <p class="footer-tag">{SITE.tagline}.</p>
+      {socials.length > 0 && (
+        <ul class="footer-social">{socials.map(([k, u]) => <li><a href={u} rel="me noopener" target="_blank">{LABELS[k]}</a></li>)}</ul>
+      )}
     </div>
     <div class="footer-grid">
       <div>

@@ -1,0 +1,34 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+<AdminLayout title="Messages" active="messages" subtitle="Sent through the contact form on gadgetsorted.com/contact.">
+  <div class="card"><div data-list><div class="skel" style="height:160px"></div></div></div>
+</AdminLayout>
+<script>
+  import { api, esc, toast, timeStr } from '../../scripts/admin';
+  const list = document.querySelector<HTMLElement>('[data-list]')!;
+  let msgs: any[] = [];
+  const render = () => {
+    list.innerHTML = msgs.length ? msgs.map((m) => `<div class="msg ${m.is_read ? '' : 'unread'}" data-id="${m.id}">
+      <div class="row between"><b class="from">${esc(m.name)}</b><span class="muted" style="font-size:.85rem">${timeStr(m.ts)}</span></div>
+      <a class="muted" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || 'Your message to GadgetSorted'))}">${esc(m.email)}</a>
+      ${m.subject ? `<div style="font-weight:700;margin-top:6px">${esc(m.subject)}</div>` : ''}
+      <div class="body">${esc(m.body)}</div>
+      <div class="row"><a class="btn sm primary" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || 'Your message to GadgetSorted'))}">↩ Reply</a>
+      <button class="btn sm" data-a="read">${m.is_read ? 'Mark unread' : 'Mark read'}</button><button class="btn sm danger" data-a="delete">Delete</button></div></div>`).join('')
+      : '<div class="empty">No messages yet. When readers use the contact form, they appear here.</div>';
+  };
+  api('messages').then((d) => { msgs = d.messages; render(); }).catch((e) => toast(e.message, true));
+  list.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-a]');
+    if (!b) return;
+    const id = Number(b.closest<HTMLElement>('[data-id]')!.dataset.id);
+    const m = msgs.find((x) => x.id === id);
+    if (b.dataset.a === 'delete' && !confirm('Delete this message?')) return;
+    try {
+      await api('messages', { action: b.dataset.a, id, unread: b.dataset.a === 'read' && m.is_read });
+      if (b.dataset.a === 'delete') msgs = msgs.filter((x) => x.id !== id); else m.is_read = m.is_read ? 0 : 1;
+      render();
+    } catch (err) { toast((err as Error).message, true); }
+  });
+</script>

@@ -20,9 +20,13 @@ const howto = posts.filter((p) => p.data.type === 'fix-guide').slice(0, 4);
 const latest = posts.filter((p) => p !== lead).slice(0, 14);
 
 const bestPrice = (p: Post) => p.data.products.flatMap((x) => x.prices).filter((x) => x.price > 0)[0];
-const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.tagline };
+const sameAs = Object.values(SITE.social).filter(Boolean);
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.homeDescription || SITE.tagline },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: `${SITE.url}/brand/icon.svg`, email: SITE.email, ...(sameAs.length ? { sameAs } : {}) },
+];
 ---
-<BaseLayout title={`${SITE.name}: Tech news, reviews, how-tos and deals`} description="Tech news, honest reviews, step-by-step fix guides and deals worth your money. Get your gadget sorted." jsonLd={jsonLd}>
+<BaseLayout title={SITE.homeTitle || `${SITE.name}: Tech news, reviews, how-tos and deals`} description={SITE.homeDescription} jsonLd={jsonLd}>
   <h1 class="sr-only">{SITE.name}</h1>
 
   {lead && (

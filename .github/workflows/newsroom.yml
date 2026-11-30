@@ -9,7 +9,7 @@ on:
       playbook:
         description: 'Which meeting to run'
         type: choice
-        options: [morning-meeting, evening-meeting, weekly-review, launch-batch]
+        options: [morning-meeting, evening-meeting, weekly-review, launch-batch, commission]
         default: morning-meeting
       extra:
         description: 'Optional one-off instruction for Max'
@@ -56,7 +56,7 @@ jobs:
         run: |
           # While the launch plan still has articles to write, scheduled runs keep the launch going.
           LEFT=$(grep -c '| todo |' newsroom/launch-plan.md 2>/dev/null || true)
-          if [ "${{ inputs.auto }}" = "true" ] && [ "${LEFT:-0}" -gt 0 ]; then P=launch-batch;
+          if [ "${{ inputs.auto }}" = "true" ] && [ "${LEFT:-0}" -gt 0 ] && [ "${{ inputs.playbook }}" != "commission" ]; then P=launch-batch;
           elif [ -n "${{ inputs.playbook }}" ]; then P="${{ inputs.playbook }}";
           elif [ "${LEFT:-0}" -gt 0 ]; then P=launch-batch;
           elif [ "${{ github.event.schedule }}" = "17 22 * * 6" ]; then P=weekly-review;
@@ -102,7 +102,7 @@ jobs:
           prompt: |
             Read newsroom/playbooks/${{ steps.pb.outputs.name }}.md and run it exactly, as Max the Editor-in-Chief.
             Today's date: run `date +%F` to get it.
-            ${{ inputs.extra && format('One-off instruction from Ragu for this run: {0}', inputs.extra) || '' }}
+            ${{ inputs.extra && format('{0} from Ragu for this run: {1}', steps.pb.outputs.name == 'commission' && 'Article request' || 'One-off instruction', inputs.extra) || '' }}
             ${{ steps.pb.outputs.name == 'launch-batch' && format('Launch settings: BATCH = {0} articles this run, TARGET = {1} articles in the plan.', inputs.batch_size || '5', inputs.target || '50') || '' }}
             Do not run git commands; the workflow commits for you.
             IMPORTANT, this is an unattended automated run:

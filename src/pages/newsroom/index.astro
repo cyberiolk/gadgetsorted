@@ -1,105 +1,108 @@
 ---
-// Private newsroom dashboard. Locked behind an 8-digit PIN by the Worker (worker/index.js).
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import MeetingReplay from '../../components/MeetingReplay.astro';
-import ApprovalsPanel from '../../components/ApprovalsPanel.astro';
-import NewsroomLive from '../../components/NewsroomLive.astro';
-import { loadMeetings, parseBacklog } from '../../newsroom-team';
-import backlogMd from '../../../newsroom/backlog.md?raw';
-import { getCollection } from 'astro:content';
-import '../../styles/newsroom.css';
-
-const meetings = loadMeetings();
-const latest = meetings[0];
-const backlog = parseBacklog(backlogMd);
-const columns = [
-  { key: 'idea', label: 'Ideas' },
-  { key: 'briefed', label: 'Briefed' },
-  { key: 'drafted', label: 'Drafting' },
-  { key: 'in-review', label: 'In review' },
-  { key: 'published', label: 'Published' },
-];
-const posts = await getCollection('posts', ({ data }) => !data.draft);
-const weekAgo = Date.now() - 7 * 86400000;
-const stats = [
-  { label: 'Articles live', value: posts.length, icon: '📰' },
-  { label: 'Published this week', value: posts.filter((p) => p.data.pubDate.valueOf() >= weekAgo).length, icon: '📈' },
-  { label: 'Ideas in pipeline', value: backlog.filter((b) => !['published', 'killed'].includes(b.status)).length, icon: '💡' },
-  { label: 'Meetings held', value: meetings.filter((m) => !m.example).length, icon: '🗓️' },
-];
+import AdminLayout from '../../layouts/AdminLayout.astro';
 ---
-<BaseLayout title="Newsroom" description="Behind the scenes of the GadgetSorted AI newsroom." noindex>
-  <div class="nx">
-    <header class="nx-hero">
-      <div class="nx-wrap nx-hero-inner">
-        <div>
-          <p class="nx-eyebrow">GadgetSorted · Behind the scenes</p>
-          <h1>Newsroom</h1>
-          <p class="nx-lede">Your AI editorial team, live: what they're debating, writing and publishing.</p>
-        </div>
-        <div class="nx-hero-side">
-          <a class="nx-btn nx-btn-ghost nx-btn-sm" href="/" target="_blank" rel="noopener">View site ↗</a>
-          <a class="nx-btn nx-btn-ghost nx-btn-sm" href="/newsroom/api/logout">Sign out</a>
-        </div>
-      </div>
-    </header>
-    <nav class="nx-tabs" aria-label="Newsroom sections">
-      <div class="nx-wrap nx-tabs-inner">
-        <a href="#live">Live</a>
-        <a href="#approvals">Approvals</a>
-        <a href="#meetings">Meetings</a>
-        <a href="#pipeline">Pipeline</a>
-        <a href="#stats">Stats</a>
-      </div>
-    </nav>
+<AdminLayout title="Dashboard" active="dashboard" subtitle="Traffic, search performance and what the newsroom is up to.">
+  <a slot="actions" class="btn primary" href="/newsroom/add/">➕ Add article</a>
+  <a slot="actions" class="btn" href="/newsroom/live/">🔴 Live room</a>
 
-    <main class="nx-wrap nx-main">
-      <NewsroomLive />
+  <div class="flash warn" data-notice hidden></div>
 
-      <div id="approvals" class="nx-anchor"><ApprovalsPanel /></div>
-
-      <section id="meetings" class="nx-section">
-        <div class="nx-section-head">
-          <h2>Latest meeting</h2>
-          {latest && <span class="nx-chip" data-real-badge>{latest.example ? 'Example' : 'Published'}</span>}
-        </div>
-        {latest && <div data-real-meeting><MeetingReplay meeting={latest} /></div>}
-        <h3 class="nx-sub-h">History</h3>
-        <ul class="nr-history" data-real-history>
-          {meetings.map((m) => (
-            <li>
-              <a href={`/newsroom/${m.id}/`}>
-                <span class="nr-h-date">{m.example ? 'Example' : m.date} · {m.session}</span>
-                <span class="nr-h-sum">{m.summary}</span>
-                <span class="nr-h-ship">{m.shipped.length} shipped</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="pipeline" class="nx-section">
-        <div class="nx-section-head"><h2>Pipeline</h2><span class="nx-chip">Swipe on mobile →</span></div>
-        <div class="nr-board" data-real-pipeline>
-          {columns.map((col) => {
-            const items = backlog.filter((b) => b.status === col.key);
-            return (
-              <div class={`nr-col nr-col-${col.key}`}>
-                <p class="nr-col-h">{col.label} <span>{items.length}</span></p>
-                {items.map((b) => <div class="nr-ticket"><span class="nr-ticket-type">{b.type}</span>{b.title}</div>)}
-                {items.length === 0 && <div class="nr-ticket nr-empty">Empty</div>}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section id="stats" class="nx-section">
-        <div class="nx-section-head"><h2>At a glance</h2></div>
-        <div class="nx-kpis">
-          {stats.map((s) => <div class="nx-kpi"><span class="nx-kpi-icon" aria-hidden="true">{s.icon}</span><strong>{s.value}</strong><span>{s.label}</span></div>)}
-        </div>
-      </section>
-    </main>
+  <div class="adm-grid g4" data-kpis>
+    {['Search clicks', 'Impressions', 'Visitors', 'Page views'].map((l) => (
+      <div class="card kpi"><span class="lbl">{l}</span><span class="val"><span class="skel" style="display:block;width:60%;height:34px"></span></span></div>
+    ))}
   </div>
-</BaseLayout>
+
+  <div class="adm-grid g3" style="margin-top:16px">
+    <div class="card">
+      <div class="card-head"><h2>🤖 Newsroom</h2><a class="btn sm" href="/newsroom/automation/">Automation</a></div>
+      <div data-newsroom><div class="skel" style="height:90px"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>📰 Content</h2><a class="btn sm" href="/newsroom/articles/">All articles</a></div>
+      <div data-content><div class="skel" style="height:90px"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>✉️ Inbox</h2><a class="btn sm" href="/newsroom/messages/">Messages</a></div>
+      <div data-inbox><div class="skel" style="height:90px"></div></div>
+    </div>
+  </div>
+
+  <div class="adm-grid g2" style="margin-top:16px">
+    <div class="card">
+      <div class="card-head"><h2>🔎 Top searches (28 days)</h2><a class="btn sm" href="/newsroom/seo/">SEO & traffic</a></div>
+      <div data-queries><div class="skel" style="height:140px"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>🔥 Most read (28 days)</h2></div>
+      <div data-pages><div class="skel" style="height:140px"></div></div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { api, esc, num, pct, delta, spark, ago } from '../../scripts/admin';
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+
+  if (sessionStorage.getItem('gs-backup-used')) {
+    sessionStorage.removeItem('gs-backup-used');
+    const n = $('[data-notice]'); n.hidden = false;
+    n.innerHTML = 'You signed in with a backup code. <a href="/newsroom/security/">Check how many you have left</a>.';
+  }
+
+  api('seo?days=28').then((d) => {
+    const g = d.gsc, a = d.ga;
+    const card = (lbl: string, val: string, dl: { cls: string; text: string }, sp = '') => `<div class="card kpi"><span class="lbl">${lbl}</span><span class="val">${val}</span><span class="delta ${dl.cls}">${dl.text || '&nbsp;'}</span>${sp}</div>`;
+    const na = (lbl: string, why: string) => `<div class="card kpi"><span class="lbl">${lbl}</span><span class="val muted">—</span><span class="delta">${esc(why)}</span></div>`;
+    $('[data-kpis]').innerHTML = [
+      g ? card('Search clicks', num(g.totals.clicks), delta(g.totals.clicks, g.previous?.clicks), spark(g.trend.map((t: any) => t.clicks))) : na('Search clicks', 'Connect Search Console'),
+      g ? card('Impressions', num(g.totals.impressions), delta(g.totals.impressions, g.previous?.impressions), spark(g.trend.map((t: any) => t.impressions))) : na('Impressions', 'Connect Search Console'),
+      a?.totals ? card(`Visitors${a.realtime != null ? ` <span class="chip ok">${a.realtime} now</span>` : ''}`, num(a.totals.activeUsers), delta(a.totals.activeUsers, a.previous?.activeUsers), spark(a.trend.map((t: any) => t.users))) : na('Visitors', 'Connect Google Analytics'),
+      a?.totals ? card('Page views', num(a.totals.screenPageViews), delta(a.totals.screenPageViews, a.previous?.screenPageViews), spark(a.trend.map((t: any) => t.views))) : na('Page views', 'Connect Google Analytics'),
+    ].join('');
+    if (!g && !a) {
+      const n = $('[data-notice]'); n.hidden = false;
+      n.innerHTML = 'Google Search Console and Analytics aren\'t connected yet. <a href="/newsroom/seo/">Set them up</a>.';
+    }
+    $('[data-queries]').innerHTML = g?.queries?.length
+      ? `<table class="tbl"><tr><th>Query</th><th class="n">Clicks</th><th class="n">Pos.</th></tr>${g.queries.slice(0, 8).map((q: any) => `<tr><td class="k">${esc(q.key)}</td><td class="n">${num(q.clicks)}</td><td class="n">${q.position.toFixed(1)}</td></tr>`).join('')}</table>`
+      : `<div class="empty">${g ? 'No search data yet. New sites take a few weeks to show up.' : esc(d.gscError || 'Not connected')}</div>`;
+    $('[data-pages]').innerHTML = a?.pages?.length
+      ? `<table class="tbl"><tr><th>Page</th><th class="n">Views</th></tr>${a.pages.filter((p: any) => !p.key.startsWith('/newsroom')).slice(0, 8).map((p: any) => `<tr><td class="k"><a href="${esc(p.key)}" target="_blank">${esc(p.key)}</a></td><td class="n">${num(p.views)}</td></tr>`).join('')}</table>`
+      : `<div class="empty">${a ? 'No visits yet.' : esc(d.gaError || 'Not connected')}</div>`;
+  }).catch((e) => { $('[data-kpis]').innerHTML = `<div class="card">${esc(e.message)}</div>`; });
+
+  api('automation').then((d) => {
+    const r = d.runs[0];
+    const running = d.runs.find((x: any) => x.status === 'in_progress' || x.status === 'queued');
+    const L = d.launch;
+    $('[data-newsroom]').innerHTML = `
+      <ul class="list">
+        <li class="row between"><span>Status</span>${d.paused ? '<span class="chip bad">Paused</span>' : running ? '<span class="chip ok">● Meeting running</span>' : '<span class="chip">Idle</span>'}</li>
+        <li class="row between"><span>Publishing</span><span class="chip ${d.autoPublish ? 'ok' : 'warn'}">${d.autoPublish ? 'Automatic' : 'Needs your approval'}</span></li>
+        ${r ? `<li class="row between"><span>Last run</span><a href="${esc(r.url)}" target="_blank" class="muted">${ago(r.started)} · ${esc((r.conclusion || r.status).replace('_', ' '))}</a></li>` : ''}
+        ${L ? `<li><div class="row between"><span>Launch articles</span><b>${L.done}/${L.total}</b></div><div class="bar"><i style="width:${L.total ? (L.done / L.total) * 100 : 0}%"></i></div></li>` : ''}
+      </ul>`;
+  }).catch((e) => ($('[data-newsroom]').innerHTML = `<div class="empty">${esc(e.message)}</div>`));
+
+  fetch('/newsroom/data/posts.json').then((r) => r.json()).then((d) => {
+    const live = d.posts.filter((p: any) => !p.draft);
+    const week = live.filter((p: any) => Date.now() - new Date(p.pubDate).valueOf() < 7 * 864e5).length;
+    const avg = live.length ? Math.round(live.reduce((a: number, p: any) => a + p.score, 0) / live.length) : 0;
+    const weak = live.filter((p: any) => p.score < 80).length;
+    $('[data-content]').innerHTML = `<ul class="list">
+      <li class="row between"><span>Articles live</span><b>${live.length}</b></li>
+      <li class="row between"><span>Published this week</span><b>${week}</b></li>
+      <li class="row between"><span>Average SEO score</span><b>${avg}/100</b></li>
+      <li class="row between"><span>Need SEO work</span>${weak ? `<a class="chip warn" href="/newsroom/articles/?filter=weak">${weak} article${weak === 1 ? '' : 's'}</a>` : '<span class="chip ok">None</span>'}</li></ul>`;
+  });
+
+  api('messages').then((d) => {
+    const unread = d.messages.filter((m: any) => !m.is_read);
+    $('[data-inbox]').innerHTML = d.messages.length
+      ? `<ul class="list">${d.messages.slice(0, 3).map((m: any) => `<li><b>${m.is_read ? '' : '● '}${esc(m.name)}</b> <span class="muted">· ${ago(m.ts)}</span><div class="muted" style="font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(m.subject || m.body)}</div></li>`).join('')}</ul>
+         <p class="muted" style="margin:10px 0 0">${unread.length} unread</p>`
+      : '<div class="empty">No messages yet. The contact form sends them here.</div>';
+  });
+  void pct;
+</script>

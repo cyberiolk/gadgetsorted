@@ -1,0 +1,7 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import ApprovalsPanel from '../../components/ApprovalsPanel.astro';
+---
+<AdminLayout title="Approvals" active="approvals" subtitle="Articles waiting for your OK (only used when auto-publish is off in Automation).">
+  <div class="nx"><ApprovalsPanel /></div>
+</AdminLayout>

@@ -1,0 +1,133 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+<AdminLayout title="SEO & traffic" active="seo" subtitle="Google Search Console and Google Analytics, plus an SEO check of every article.">
+  <div slot="actions" class="btn-group" data-days><button data-d="7">7 days</button><button data-d="28" class="on">28 days</button><button data-d="90">90 days</button></div>
+  <button slot="actions" class="btn sm" data-refresh>↻ Refresh</button>
+
+  <div data-setup></div>
+
+  <div class="adm-grid g4" data-kpis></div>
+
+  <div class="adm-grid g2" style="margin-top:16px">
+    <div class="card"><div class="card-head"><h2>Google Search</h2><div class="legend"><span><i></i>Clicks</span><span><i class="g"></i>Impressions</span></div></div><div data-gsc-chart></div></div>
+    <div class="card"><div class="card-head"><h2>Visitors</h2><div class="legend"><span><i></i>Visitors</span><span><i class="g"></i>Page views</span></div></div><div data-ga-chart></div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-head"><h2>💡 Quick wins</h2><span class="muted" style="font-size:.85rem">Searches where you're on page 1–2 but get few clicks. Improving these pages is the fastest way to grow.</span></div>
+    <div data-opps></div>
+  </div>
+
+  <div class="adm-grid g2" style="margin-top:16px">
+    <div class="card"><div class="card-head"><h2>🔎 Top searches</h2></div><div class="tbl-wrap" data-queries></div></div>
+    <div class="card"><div class="card-head"><h2>📄 Top pages in Google</h2></div><div class="tbl-wrap" data-gpages></div></div>
+  </div>
+  <div class="adm-grid g3" style="margin-top:16px">
+    <div class="card"><div class="card-head"><h2>🌏 Countries</h2></div><div data-countries></div></div>
+    <div class="card"><div class="card-head"><h2>🚦 Where visitors come from</h2></div><div data-channels></div></div>
+    <div class="card"><div class="card-head"><h2>📱 Devices (Search)</h2></div><div data-devices></div></div>
+  </div>
+
+  <div class="adm-grid g2" style="margin-top:16px">
+    <div class="card">
+      <div class="card-head"><h2>🗺 Sitemap</h2><button class="btn sm" data-submit>Submit to Google</button></div>
+      <p class="muted mono" style="margin-top:0">https://gadgetsorted.com/sitemap-index.xml</p>
+      <div data-sitemaps></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>🔬 Is this page on Google?</h2></div>
+      <form class="row" data-inspect><select name="path" class="grow" data-inspect-list aria-label="Page"><option value="/">Home page</option></select><button class="btn sm primary">Check</button></form>
+      <div data-inspect-out style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-head"><h2>✅ SEO check by article</h2><a class="btn sm" href="/newsroom/articles/?filter=weak">Fix weakest</a></div>
+    <div class="tbl-wrap" data-audit></div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { api, esc, num, pct, delta, lineChart, shortDate, toast, busy, dateStr, timeStr } from '../../scripts/admin';
+  const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
+  let days = 28;
+  const bars = (rows: { key: string; v: number; label?: string }[]) => {
+    const max = Math.max(1, ...rows.map((r) => r.v));
+    return rows.length ? `<ul class="list">${rows.map((r) => `<li style="padding:7px 0"><div class="row between"><span>${esc(r.key)}</span><b>${r.label ?? num(r.v)}</b></div><div class="bar"><i style="width:${(r.v / max) * 100}%"></i></div></li>`).join('')}</ul>` : '<div class="empty">No data yet</div>';
+  };
+  const note = (msg: string | null) => `<div class="empty">${esc(msg || 'No data yet')}</div>`;
+
+  async function load(refresh = false) {
+    $('[data-kpis]').innerHTML = Array(4).fill('<div class="card"><div class="skel" style="height:70px"></div></div>').join('');
+    let d: any;
+    try { d = await api(`seo?days=${days}${refresh ? '&refresh=1' : ''}`); } catch (e) { $('[data-kpis]').innerHTML = `<div class="card">${esc((e as Error).message)}</div>`; return; }
+    const g = d.gsc, a = d.ga, s = d.setup;
+
+    // setup guide
+    const todo: string[] = [];
+    if (!s.serviceAccount) todo.push('Add the Google service account key to Cloudflare as the secret <b>GOOGLE_SA_JSON</b> (the same JSON key file you made for Search Console).');
+    if (d.gscError) todo.push(`<b>Search Console:</b> ${esc(d.gscError)}`);
+    if (d.gaError) todo.push(`<b>Analytics:</b> ${esc(d.gaError)}`);
+    if (!s.ga4Id) todo.push('Add your GA4 <b>Measurement ID</b> (G-…) in <a href="/newsroom/settings/">Site & SEO settings</a> so the site sends visits to Analytics.');
+    $('[data-setup]').innerHTML = todo.length ? `<details class="card" ${g || a ? '' : 'open'} style="margin-bottom:16px"><summary>⚙️ Finish connecting Google (${todo.length})</summary><ol style="margin:12px 0 0;padding-left:20px;line-height:1.7">${todo.map((t) => `<li>${t}</li>`).join('')}</ol>${s.serviceAccount ? `<p class="muted" style="margin:10px 0 0">Service account: <span class="mono">${esc(s.serviceAccount)}</span></p>` : ''}</details>` : '';
+
+    const k = (lbl: string, val: string, dl = { cls: '', text: '' }) => `<div class="card kpi"><span class="lbl">${lbl}</span><span class="val">${val}</span><span class="delta ${dl.cls}">${dl.text || '&nbsp;'}</span></div>`;
+    $('[data-kpis]').innerHTML = [
+      g ? k('Clicks from Google', num(g.totals.clicks), delta(g.totals.clicks, g.previous?.clicks)) : k('Clicks from Google', '—'),
+      g ? k('Impressions', num(g.totals.impressions), delta(g.totals.impressions, g.previous?.impressions)) : k('Impressions', '—'),
+      g ? k('Avg. position', g.totals.position ? g.totals.position.toFixed(1) : '—', delta(g.totals.position, g.previous?.position, true)) : k('Avg. position', '—'),
+      a?.totals ? k(`Visitors${a.realtime != null ? ` <span class="chip ok">${a.realtime} now</span>` : ''}`, num(a.totals.activeUsers), delta(a.totals.activeUsers, a.previous?.activeUsers)) : k('Visitors', '—'),
+    ].join('');
+
+    $('[data-gsc-chart]').innerHTML = g ? lineChart(g.trend.map((t: any) => ({ label: shortDate(t.date), a: t.clicks, b: t.impressions }))) : note(d.gscError);
+    $('[data-ga-chart]').innerHTML = a ? lineChart(a.trend.map((t: any) => ({ label: shortDate(t.date), a: t.users, b: t.views }))) : note(d.gaError);
+
+    $('[data-opps]').innerHTML = g?.opportunities?.length
+      ? `<div class="tbl-wrap"><table class="tbl"><tr><th>Search</th><th class="n">Impr.</th><th class="n">Clicks</th><th class="n">CTR</th><th class="n">Position</th></tr>${g.opportunities.map((q: any) => `<tr><td class="k">${esc(q.key)}</td><td class="n">${num(q.impressions)}</td><td class="n">${num(q.clicks)}</td><td class="n">${pct(q.ctr)}</td><td class="n">${q.position.toFixed(1)}</td></tr>`).join('')}</table></div>`
+      : note(g ? 'Nothing yet. These appear once pages start ranking.' : d.gscError);
+
+    const qt = (rows: any[], linkify = false) => rows?.length ? `<table class="tbl"><tr><th>${linkify ? 'Page' : 'Search'}</th><th class="n">Clicks</th><th class="n">Impr.</th><th class="n">Pos.</th></tr>${rows.slice(0, 20).map((r) => `<tr><td class="k">${linkify ? `<a href="${esc(r.key)}" target="_blank">${esc(r.key)}</a>` : esc(r.key)}</td><td class="n">${num(r.clicks)}</td><td class="n">${num(r.impressions)}</td><td class="n">${r.position.toFixed(1)}</td></tr>`).join('')}</table>` : note(g ? 'No data yet' : d.gscError);
+    $('[data-queries]').innerHTML = qt(g?.queries);
+    $('[data-gpages]').innerHTML = qt(g?.pages, true);
+
+    $('[data-countries]').innerHTML = a?.countries ? bars(a.countries.map((c: any) => ({ key: c.key, v: c.users }))) : g ? bars(g.countries.map((c: any) => ({ key: c.key.toUpperCase(), v: c.clicks }))) : note(d.gaError);
+    $('[data-channels]').innerHTML = a ? bars(a.channels.map((c: any) => ({ key: c.key, v: c.sessions }))) : note(d.gaError);
+    $('[data-devices]').innerHTML = g ? bars(g.devices.map((c: any) => ({ key: c.key[0] + c.key.slice(1).toLowerCase(), v: c.clicks, label: `${num(c.clicks)} clicks` }))) : note(d.gscError);
+
+    $('[data-sitemaps]').innerHTML = g?.sitemaps?.length
+      ? `<ul class="list">${g.sitemaps.map((m: any) => `<li><div class="mono">${esc(m.path)}</div><div class="muted" style="font-size:.85rem">Submitted ${m.lastSubmitted ? dateStr(m.lastSubmitted) : '—'} · read by Google ${m.lastDownloaded ? timeStr(m.lastDownloaded) : 'not yet'} · ${m.submitted ?? '?'} URLs ${m.errors ? `<span class="chip bad">${m.errors} errors</span>` : '<span class="chip ok">OK</span>'}</div></li>`).join('')}</ul>`
+      : note(g ? 'No sitemap submitted yet. Press Submit to Google.' : d.gscError);
+    const by = (d.fetchedAt ? `Updated ${timeStr(d.fetchedAt)}${d.cached ? ' (cached)' : ''}` : '');
+    $('[data-refresh]').title = by;
+  }
+
+  fetch('/newsroom/data/posts.json').then((r) => r.json()).then((d) => {
+    const posts = d.posts.filter((p: any) => !p.draft).sort((a: any, b: any) => a.score - b.score);
+    $('[data-inspect-list]').innerHTML += posts.map((p: any) => `<option value="${esc(p.url)}">${esc(p.title)}</option>`).join('');
+    $('[data-audit]').innerHTML = posts.length ? `<table class="tbl"><tr><th>Article</th><th class="n">Score</th><th>To improve</th></tr>${posts.map((p: any) => {
+      const bad = p.checks.filter((c: any) => !c.ok);
+      return `<tr><td class="k"><a href="/newsroom/articles/edit/?slug=${encodeURIComponent(p.slug)}">${esc(p.title)}</a></td><td class="n"><span class="score ${p.score >= 85 ? '' : p.score >= 70 ? 'mid' : 'low'}">${p.score}</span></td><td style="font-size:.84rem">${bad.length ? bad.map((c: any) => esc(c.label)).join('<br>') : '<span class="chip ok">All good</span>'}</td></tr>`;
+    }).join('')}</table>` : note('No articles yet');
+  });
+
+  document.querySelector('[data-days]')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-d]');
+    if (!b) return;
+    days = Number(b.dataset.d);
+    document.querySelectorAll('[data-d]').forEach((x) => x.classList.toggle('on', x === b));
+    load();
+  });
+  $('[data-refresh]').addEventListener('click', (e) => busy(e.currentTarget as HTMLButtonElement, () => load(true)));
+  $('[data-submit]').addEventListener('click', (e) => busy(e.currentTarget as HTMLButtonElement, async () => { const r = await api('seo', { action: 'submit-sitemap' }); toast(r.message); }));
+  document.querySelector<HTMLFormElement>('[data-inspect]')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.currentTarget as HTMLFormElement;
+    busy(f.querySelector('button'), async () => {
+      const r = await api('seo', { action: 'inspect', path: f.path.value });
+      const ok = r.verdict === 'PASS';
+      $('[data-inspect-out]').innerHTML = `<div class="flash ${ok ? 'ok' : 'warn'}" style="margin:0"><b>${ok ? '✓ On Google' : 'Not on Google yet'}</b> · ${esc(r.coverage || '')}<br><span class="muted" style="font-size:.85rem">Last crawled: ${r.lastCrawl ? timeStr(r.lastCrawl) : 'never'}${r.link ? ` · <a href="${esc(r.link)}" target="_blank">Open in Search Console${ok ? '' : ' to request indexing'}</a>` : ''}</span></div>`;
+    });
+  });
+  load();
+</script>

@@ -1,0 +1,37 @@
+---
+import AdminLayout from '../../../../layouts/AdminLayout.astro';
+---
+<AdminLayout title="Edit article" active="articles" subtitle="Edit the article file directly. The top block (between ---) holds the title, description, image and other settings.">
+  <a slot="actions" class="btn" href="/newsroom/articles/">← All articles</a>
+  <div class="card">
+    <div class="row between" style="margin-bottom:12px">
+      <div><b data-title>Loading…</b><div class="muted mono" data-path></div></div>
+      <div class="row"><a class="btn sm" data-view target="_blank">View live ↗</a><button class="btn primary" data-save disabled>💾 Save</button></div>
+    </div>
+    <div class="flash warn" style="font-size:.9rem">Careful: a broken top block (missing quotes or ---) stops the site from rebuilding until it's fixed. Use “Ask team to improve” on the article list for bigger changes.</div>
+    <textarea class="code" data-text spellcheck="true" aria-label="Article file"></textarea>
+  </div>
+</AdminLayout>
+<script>
+  import { api, toast, busy } from '../../../../scripts/admin';
+  const slug = new URLSearchParams(location.search).get('slug') || '';
+  const ta = document.querySelector<HTMLTextAreaElement>('[data-text]')!;
+  const save = document.querySelector<HTMLButtonElement>('[data-save]')!;
+  let sha = '';
+  let dirty = false;
+  document.querySelector('[data-path]')!.textContent = `src/content/posts/${slug}.mdx`;
+  api(`article?slug=${encodeURIComponent(slug)}`).then((d) => {
+    sha = d.sha; ta.value = d.text; save.disabled = false;
+    const title = d.text.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] || slug;
+    const cat = d.text.match(/^category:\s*["']?([a-z-]+)/m)?.[1];
+    document.querySelector('[data-title]')!.textContent = title;
+    if (cat) (document.querySelector('[data-view]') as HTMLAnchorElement).href = `/${cat}/${slug}/`;
+  }).catch((e) => toast(e.message, true));
+  ta.addEventListener('input', () => (dirty = true));
+  addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+  save.addEventListener('click', () => busy(save, async () => {
+    const r = await api('article', { action: 'save', slug, text: ta.value, sha });
+    sha = r.sha; dirty = false; toast(r.message);
+  }));
+  addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save.click(); } });
+</script>
