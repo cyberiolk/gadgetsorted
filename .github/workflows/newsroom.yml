@@ -1,25 +1,31 @@
 name: Newsroom
 
-# Times are UTC. Sydney summer time (AEDT, UTC+11):
-#   07:17 AEDT morning meeting  = 20:17 UTC previous day
-#   17:17 AEDT evening meeting  = 06:17 UTC
-#   Sun 09:17 AEDT weekly review = Sat 22:17 UTC
-# When daylight saving ends in April, everything simply runs an hour later in Sydney time.
+# Meetings are started on a timer by the Cloudflare Worker (see "triggers" in wrangler.jsonc),
+# because GitHub's own schedule is unreliable on small repos. Sydney summer time (AEDT, UTC+11):
+#   07:17 AEDT morning meeting, 17:17 AEDT evening meeting, Sun 09:17 AEDT weekly review.
 on:
-  schedule:
-    - cron: '17 20 * * *'
-    - cron: '17 6 * * *'
-    - cron: '17 22 * * 6'
   workflow_dispatch:
     inputs:
       playbook:
         description: 'Which meeting to run'
         type: choice
-        options: [morning-meeting, evening-meeting, weekly-review]
+        options: [morning-meeting, evening-meeting, weekly-review, launch-batch]
         default: morning-meeting
       extra:
         description: 'Optional one-off instruction for Max'
         required: false
+      batch_size:
+        description: 'Launch batch: articles per run'
+        required: false
+        default: '5'
+      target:
+        description: 'Launch batch: total articles in the plan'
+        required: false
+        default: '50'
+      auto:
+        description: 'Set by the timer: run a launch batch instead while the launch plan is unfinished'
+        required: false
+        default: ''
 
 concurrency:
   group: newsroom
@@ -29,6 +35,7 @@ permissions:
   contents: write
   pull-requests: write
   id-token: write
+  actions: write
 
 env:
   DRAFTS_BRANCH: newsroom/drafts
@@ -38,20 +45,24 @@ jobs:
     if: vars.NEWSROOM_PAUSED != 'true'
     # Set repo variable RUNNER=self-hosted to use your own machine (free, unlimited).
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
       - name: Pick playbook
         id: pb
         run: |
-          if [ -n "${{ inputs.playbook }}" ]; then P="${{ inputs.playbook }}";
+          # While the launch plan still has articles to write, scheduled runs keep the launch going.
+          LEFT=$(grep -c '| todo |' newsroom/launch-plan.md 2>/dev/null || true)
+          if [ "${{ inputs.auto }}" = "true" ] && [ "${LEFT:-0}" -gt 0 ]; then P=launch-batch;
+          elif [ -n "${{ inputs.playbook }}" ]; then P="${{ inputs.playbook }}";
+          elif [ "${LEFT:-0}" -gt 0 ]; then P=launch-batch;
           elif [ "${{ github.event.schedule }}" = "17 22 * * 6" ]; then P=weekly-review;
           elif [ "${{ github.event.schedule }}" = "17 6 * * *" ]; then P=evening-meeting;
           else P=morning-meeting; fi
           echo "name=$P" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
 
       - name: Switch to drafts branch (or publish straight to main)
         run: |
@@ -92,13 +103,14 @@ jobs:
             Read newsroom/playbooks/${{ steps.pb.outputs.name }}.md and run it exactly, as Max the Editor-in-Chief.
             Today's date: run `date +%F` to get it.
             ${{ inputs.extra && format('One-off instruction from Ragu for this run: {0}', inputs.extra) || '' }}
+            ${{ steps.pb.outputs.name == 'launch-batch' && format('Launch settings: BATCH = {0} articles this run, TARGET = {1} articles in the plan.', inputs.batch_size || '5', inputs.target || '50') || '' }}
             Do not run git commands; the workflow commits for you.
             IMPORTANT, this is an unattended automated run:
             - Run every subagent in the FOREGROUND and wait for its result. Never use run_in_background or background tasks, because the run ends when your turn ends and background work is lost.
             - Do not end your turn until the whole playbook is finished, including the wrap-up files (minutes, meeting JSON, PR_BODY.md) and a passing `npm run check:content` and `npm run build`.
             - There is no human to answer questions. Make reasonable decisions and record them in decisions.md.
           claude_args: |
-            --max-turns 120
+            --max-turns ${{ steps.pb.outputs.name == 'launch-batch' && '250' || '120' }}
             --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Agent,Task,TodoWrite,Bash(npm run:*),Bash(date:*),Bash(ls:*)"
 
       - name: Final quality gate
@@ -107,6 +119,7 @@ jobs:
           npm run build
 
       - name: Commit and publish
+        id: publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -114,8 +127,12 @@ jobs:
           # so point the remote back at this workflow's GITHUB_TOKEN before pushing.
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git config --local --unset-all http.https://github.com/.extraheader || true
+          echo "new=0" >> "$GITHUB_OUTPUT"
+          # Remove the layout demo posts once there are 10+ real articles.
+          if [ -d src/content/posts/demo ] && [ "$(ls src/content/posts/*.mdx 2>/dev/null | wc -l)" -ge 10 ]; then git rm -rq src/content/posts/demo; fi
           git add -A src/content newsroom public/images photos
           if git diff --cached --quiet; then echo "Nothing new this run."; exit 0; fi
+          echo "new=$(git diff --cached --name-only --diff-filter=A -- 'src/content/posts/*.mdx' | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
           git commit -m "Newsroom: ${{ steps.pb.outputs.name }} $(date -u +%F)"
           if [ "${{ vars.AUTO_PUBLISH }}" = "true" ]; then
             git pull --rebase origin main || { echo "Could not merge with latest main"; exit 1; }
@@ -129,3 +146,16 @@ jobs:
           else
             gh pr create --base main --head "$DRAFTS_BRANCH" --title "📰 Newsroom drafts for review" --body-file "$BODY"
           fi
+
+      - name: Continue the launch (next batch)
+        if: steps.pb.outputs.name == 'launch-batch' && vars.NEWSROOM_PAUSED != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LEFT=$(grep -c '| todo |' newsroom/launch-plan.md 2>/dev/null || true)
+          NEW="${{ steps.publish.outputs.new || '0' }}"
+          echo "Articles left in the plan: ${LEFT:-0}. New this run: $NEW"
+          if [ "${LEFT:-0}" -eq 0 ]; then echo "Launch plan complete."; exit 0; fi
+          if [ "$NEW" -eq 0 ]; then echo "No new articles this run, so stopping the chain to avoid a loop. Run npm run launch again to retry."; exit 0; fi
+          gh workflow run newsroom.yml --ref main -f playbook=launch-batch -f batch_size="${{ inputs.batch_size || '5' }}" -f target="${{ inputs.target || '50' }}"
+          echo "Started the next batch."

@@ -1,7 +1,7 @@
 // Start a meeting (GitHub workflow_dispatch) and report live run status + steps.
 import { gh, json, requireJsonPost, WORKFLOW } from '../../lib/newsroom-server.js';
 
-const PLAYBOOKS = new Set(['morning-meeting', 'evening-meeting', 'weekly-review']);
+const PLAYBOOKS = new Set(['morning-meeting', 'evening-meeting', 'weekly-review', 'launch-batch']);
 
 export async function start(request, env) {
   if (!requireJsonPost(request)) return json({ error: 'Bad request' }, 400);
@@ -41,5 +41,22 @@ export async function status(env) {
     });
   } catch (e) {
     return json({ error: e.message }, 502);
+  }
+}
+
+// Called by the Cloudflare cron timer. Picks the meeting for this time slot and starts it.
+const CRON_PLAYBOOK = { '17 20 * * *': 'morning-meeting', '17 6 * * *': 'evening-meeting', '17 22 * * 6': 'weekly-review' };
+
+export async function scheduled(cron, env) {
+  const playbook = CRON_PLAYBOOK[cron];
+  if (!playbook) return;
+  try {
+    await gh(env).call(`/actions/workflows/${WORKFLOW}/dispatches`, {
+      method: 'POST',
+      body: JSON.stringify({ ref: 'main', inputs: { playbook, auto: 'true' } }),
+    });
+    console.log(`Timer started ${playbook}`);
+  } catch (e) {
+    console.error(`Timer could not start ${playbook}: ${e.message}`);
   }
 }

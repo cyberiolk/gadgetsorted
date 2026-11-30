@@ -6,13 +6,18 @@ import { login, logout } from './newsroom/auth.js';
 import { pending } from './newsroom/pending.js';
 import { approve } from './newsroom/approve.js';
 import { ingest, read } from './newsroom/live.js';
-import { start, status } from './newsroom/run.js';
+import { start, status, scheduled } from './newsroom/run.js';
 import { overview } from './newsroom/overview.js';
 import { getSettings, setSettings } from './newsroom/settings.js';
 
 const OPEN = new Set(['/newsroom/login/', '/newsroom/login', '/newsroom/api/login', '/newsroom/api/logout']);
 
 export default {
+  // Cloudflare cron timer → starts the right meeting on GitHub (see "triggers" in wrangler.jsonc).
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(scheduled(controller.cron, env));
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/{2,}/g, '/');

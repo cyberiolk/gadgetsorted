@@ -18,5 +18,7 @@
   // Keep variables you set in the Cloudflare dashboard when the site redeploys.
   "d1_databases": [{ "binding": "DB", "database_name": "gadgetsorted-newsroom", "database_id": "b86e8b92-e1de-4e30-bff0-477f9f21974d" }],
   "keep_vars": true,
+  // Meeting timer (UTC): 07:17 and 17:17 Sydney summer time daily, plus the Sunday 09:17 weekly review.
+  "triggers": { "crons": ["17 20 * * *", "17 6 * * *", "17 22 * * 6"] },
   "observability": { "enabled": true }
 }
