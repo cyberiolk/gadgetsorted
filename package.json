@@ -19,7 +19,8 @@
     "topic": "node scripts/topic.mjs",
     "launch": "bash scripts/launch.sh",
     "launch:stop": "gh variable set NEWSROOM_PAUSED --body true && echo Paused.",
-    "launch:resume": "gh variable set NEWSROOM_PAUSED --body false && echo Resumed."
+    "launch:resume": "gh variable set NEWSROOM_PAUSED --body false && echo Resumed.",
+    "google-setup": "node scripts/google-setup.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

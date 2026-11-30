@@ -7,3 +7,4 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="article-dek">This page doesn't exist or has moved. Try the <a href="/fix-guides/">fix guides</a>, <a href="/comparisons/">price comparisons</a> or the <a href="/">home page</a>.</p>
   </section>
 </BaseLayout>
+<script is:inline>window.gtag && gtag('event', 'page_not_found', { page_path: location.pathname, page_referrer: document.referrer });</script>

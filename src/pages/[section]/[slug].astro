@@ -66,8 +66,9 @@ if (d.type === 'review' && typeof d.score === 'number' && d.products[0]) jsonLd.
 if (d.products.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: d.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name })) });
 ---
 <BaseLayout title={d.title} description={d.description} image={d.heroImage} type="article" jsonLd={jsonLd}
-  publishedTime={d.pubDate} modifiedTime={lastUpdated(post)} noindex={d.type === 'deal' && !dealLive}>
-  <article class={`article article-${d.type}`}>
+  publishedTime={d.pubDate} modifiedTime={lastUpdated(post)} noindex={d.type === 'deal' && !dealLive}
+  analytics={{ content_group: d.type, article_type: d.type, article_category: d.category, article_slug: slugOf(post) }}>
+  <article class={`article article-${d.type}`} data-article={slugOf(post)}>
     <header class="article-head wrap">
       <Kicker post={post} />
       <h1 class="article-title">{d.title}</h1>
@@ -151,7 +152,7 @@ if (d.products.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 
   </article>
 
   {more.length > 0 && (
-    <section class="wrap rail more-rail">
+    <section class="wrap rail more-rail" data-track-list="related">
       <div class="band-head"><h2 class="band-h">Keep reading</h2></div>
       <div class="card-grid">{more.map((p) => <Story post={p} variant="card" />)}</div>
     </section>

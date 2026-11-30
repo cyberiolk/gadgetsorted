@@ -14,10 +14,11 @@ interface Props {
   noindex?: boolean;
   jsonLd?: object | object[];
   publishedTime?: Date;
+  analytics?: Record<string, string>;
   modifiedTime?: Date;
 }
 
-const { title, description, image, type = 'website', noindex = false, jsonLd, publishedTime, modifiedTime } = Astro.props;
+const { title, description, image, type = 'website', noindex = false, jsonLd, publishedTime, modifiedTime, analytics = {} } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const fullTitle = title.startsWith(SITE.name) ? title : `${title} | ${SITE.name}`;
 const ogImage = new URL(image ?? '/og-default.png', SITE.url).toString();
@@ -55,13 +56,21 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
     {SITE.ga4Id && !isAdmin && (
       <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
-        <script is:inline define:vars={{ id: SITE.ga4Id }}>
+        <script is:inline define:vars={{ id: SITE.ga4Id, params: { content_group: 'page', ...analytics } }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
+          // Ragu's own visits are not counted: opening the admin (or ?notrack) marks this browser.
+          try {
+            var q = new URLSearchParams(location.search);
+            if (q.has('notrack')) localStorage.setItem('gs-notrack', '1');
+            if (q.has('track')) localStorage.removeItem('gs-notrack');
+            if (localStorage.getItem('gs-notrack')) window['ga-disable-' + id] = true;
+          } catch (e) {}
           gtag('js', new Date());
-          gtag('config', id);
+          gtag('config', id, params);
         </script>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
       </>
     )}
 
@@ -78,5 +87,6 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer />
+    {SITE.ga4Id && !isAdmin && <script>import '../scripts/track';</script>}
   </body>
 </html>

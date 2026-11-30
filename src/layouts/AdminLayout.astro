@@ -36,7 +36,7 @@ const TABS: [string, string, string, string][] = [
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+    <script is:inline>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; localStorage.setItem('gs-notrack', '1'); } catch (e) {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#0b0b0b" />

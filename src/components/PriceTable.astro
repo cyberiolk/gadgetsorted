@@ -29,12 +29,12 @@ const stale = checkedAt ? (Date.now() - checkedAt.valueOf()) / 86400000 > 14 : t
                   <td>
                     {best ? (
                       <>
-                        <a class="pt-best" href={best.url} rel="sponsored nofollow noopener" target="_blank">
+                        <a class="pt-best" href={best.url} rel="sponsored nofollow noopener" target="_blank" data-track="affiliate" data-retailer={best.retailer} data-product={p.name} data-region={r} data-price={best.price}>
                           <span class="pt-price">{formatPrice(best.price, r)}</span>
                           <span class="pt-store">{best.retailer} ↗</span>
                         </a>
                         {best.wasPrice && <s class="small muted">{formatPrice(best.wasPrice, r)}</s>}
-                        {o.length > 1 && <span class="pt-more small">{o.slice(1, 4).map((x: any) => <a href={x.url} rel="sponsored nofollow noopener" target="_blank">{x.retailer} {formatPrice(x.price, r)}</a>)}</span>}
+                        {o.length > 1 && <span class="pt-more small">{o.slice(1, 4).map((x: any) => <a href={x.url} rel="sponsored nofollow noopener" target="_blank" data-track="affiliate" data-retailer={x.retailer} data-product={p.name} data-region={r} data-price={x.price}>{x.retailer} {formatPrice(x.price, r)}</a>)}</span>}
                       </>
                     ) : <span class="muted">N/A</span>}
                   </td>
