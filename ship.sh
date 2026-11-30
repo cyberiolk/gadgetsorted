@@ -6,10 +6,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 MSG="${1:-Update site}"
 git pull --rebase --autostash origin main
+npm install --silent
 npm run check:content
 npm run build
 git add -A
-if git diff --cached --quiet; then echo "Nothing to publish."; exit 0; fi
-git commit -m "$MSG"
+git diff --cached --quiet || git commit -m "$MSG"
+if [ -z "$(git log origin/main..HEAD --oneline)" ]; then echo "Nothing to publish."; exit 0; fi
 git push origin main
 echo "✅ Pushed. Live at https://gadgetsorted.com in about a minute."
