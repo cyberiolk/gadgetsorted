@@ -9,3 +9,8 @@
 - /internet/nbn-promo-price-vs-ongoing-price/ (Grace FAIL twice, then fixes applied; final wording edit not re-run)
 ## Next
 - #11 internet slower than plan, #12 iPhone storage full, #13 change DNS on Windows 11.
+
+## Second evening run (same day)
+- Max: the evening meeting already ran, so no new debate or new article. Sent the promo-vs-ongoing explainer back to Grace.
+- Grace: PASS. Re-fetched Tangerine, Aussie Broadband, Spectrum and AT&T; all figures and arithmetic match. Nits: AT&T wording could be more precise; hero licence confirmed at profile level only.
+- Status: article now published (pending Ragu's PR review).

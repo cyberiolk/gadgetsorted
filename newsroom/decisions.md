@@ -24,3 +24,7 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - GO: Promo vs ongoing broadband price (explainer). Priya pitched, Daniel backed (method-led, no competitor does it), Leo verified AU promo/ongoing prices on Tangerine and Aussie Broadband; US pages show promo only, so the US part stays general.
 - KILL: Windows 11 work Wi-Fi 802.1X (blog-only sources, risky registry fix, Microsoft hasn't confirmed). KILL: Pixel after Android 17 (no evidence). Priya conceded both.
 - Grace failed the draft twice on unverified wording (what a Critical Information Summary contains, an unsourced "best prices for new customers" line). Max applied her final wording fix directly; Grace had no further objections but did not re-run after that last edit.
+
+## 2026-11-30 pm (second run)
+- Evening meeting had already run today, so no new debate or new article. Used the run to close the loop: Grace re-checked the promo-vs-ongoing explainer after Max's last wording edit and gave PASS (all four provider pages re-fetched).
+- Open note: hero licence confirmed at Unsplash profile level only; Ragu to glance.

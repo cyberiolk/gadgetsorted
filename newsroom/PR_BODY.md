@@ -1,4 +1,3 @@
-- **New explainer:** "Promo vs ongoing broadband price: what you'll really pay" (/internet/). Teaches a 12/24-month average-cost method, with dated examples from Tangerine and Aussie Broadband (checked 2026-11-30) and a general US callout.
-- **Why:** evergreen, and competitors are mostly affiliate comparison pages. Two older articles now link to it.
-- **Killed:** Windows 11 work Wi-Fi after update (blog-only sources, risky registry fix) and Pixel/Android 17 (no evidence).
-- **Please judge:** Grace failed the draft twice on unverified wording; I applied her last fix myself and she hasn't re-checked it. Tangerine's and Aussie's prices change often. US ISP pages only showed promo prices, so no US ongoing prices appear. The hero photo is from a company Unsplash account.
+- **Re-check only:** the evening meeting had already run today, so no new article. Grace re-checked the promo vs ongoing broadband explainer after my last wording edit and gave it a PASS (all four provider pages re-fetched, maths verified).
+- **Status:** backlog and keyword map now show it as published.
+- **Please judge:** the hero photo's free licence was confirmed at the photographer's Unsplash profile level only, because the photo page itself wouldn't load. Prices from Tangerine and Aussie Broadband change often.
