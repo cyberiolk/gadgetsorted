@@ -12,3 +12,5 @@ _One primary keyword per URL. Check here before briefing anything new._
 | got a data breach notice what to do | /software/got-a-data-breach-notice-what-to-do/ | both | published |
 | internet slower than plan speed test | /internet/internet-slower-than-plan-speed-test/ | both | published |
 | iphone storage almost full what to delete | /phones/iphone-storage-almost-full-what-to-delete/ | both | published |
+| update windows 11 to 26h2 | /software/windows-11-24h2-end-of-updates-move-to-26h2/ | both | published |
+| secure boot certificate expired windows 11 | /software/secure-boot-certificates-expired-what-to-check/ | both | published |

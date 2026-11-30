@@ -1,0 +1,137 @@
+---
+title: "Secure Boot Certificates Have Expired: What to Check on Your PC"
+description: "Microsoft's 2011 Secure Boot certificates have expired. See what still works, how to check your status in Windows Security, and what not to do."
+pubDate: 2026-11-30
+type: explainer
+category: software
+region: both
+tags: [secure-boot, windows-11, windows-security, bitlocker, firmware]
+appliesTo: ["Windows 11"]
+targetKeyword: "secure boot certificate expired windows 11"
+faq:
+  - q: "Will my PC stop booting because the certificate expired?"
+    a: "Microsoft says no. Its support page says devices that haven't received the 2023 certificates will continue to start and operate normally, and standard Windows updates will keep installing. What they miss is new security protections for the early boot process."
+  - q: "Should I turn off Secure Boot?"
+    a: "No. Microsoft's guidance is that Secure Boot should not be disabled to work around certificate expiration. It adds that turning it off significantly reduces protection against boot-level malware."
+  - q: "What does 'Not yet updated' mean in Windows Security?"
+    a: "It means your device still has an older certificate and the update should arrive through Windows Update. Microsoft's advice is to keep the PC connected to the internet and install the latest Windows updates. Microsoft doesn't describe this status as a malfunction."
+  - q: "Do I need a BIOS or UEFI update?"
+    a: "Some devices do. Microsoft says some may need an OEM firmware update and that updates may only be available for devices still within their support period. Check your PC maker's support page and follow their instructions. We don't give flashing steps here."
+  - q: "Do I need my BitLocker recovery key?"
+    a: "Microsoft doesn't say you must have it for this. It's our precaution: before any firmware or Windows security change, make sure you can find your recovery key, so a surprise recovery prompt doesn't lock you out."
+sources:
+  - title: "Microsoft Support: Secure Boot certificate expiration and what it means (dates and impact)"
+    url: "https://support.microsoft.com/en-us/topic/7ff40d33-95dc-4c3c-8725-a9b95457578e"
+  - title: "Microsoft Support: KB5079373"
+    url: "https://support.microsoft.com/help/5079373"
+  - title: "Microsoft Support: Secure Boot status in Windows Security"
+    url: "https://support.microsoft.com/en-us/topic/5ce39986-7dd2-4852-8c21-ef30dd04f046"
+  - title: "Microsoft Support: Finding your BitLocker recovery key in Windows"
+    url: "https://support.microsoft.com/en-us/windows/finding-your-bitlocker-recovery-key-in-windows-6b71ad27-0b89-ea08-f143-056f5ab347d6"
+heroImage: "https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&w=1600&q=80"
+heroAlt: "A golden padlock sitting on top of a computer keyboard"
+heroSource: unsplash
+heroCredit: "Towfiqu barbhuiya / Unsplash"
+heroCreditUrl: "https://unsplash.com/@towfiqu999999?utm_source=gadgetsorted&utm_medium=referral"
+heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
+draft: false
+---
+
+Yes, the old Secure Boot certificates have already expired, but your PC should keep booting and installing normal Windows updates. Microsoft says a device that hasn't received the newer 2023 certificates "will continue to start and operate normally". What it misses is new security protections for the early boot process. Most personal PCs get the new certificates automatically through Windows Update.
+
+*Checked 2026-11-30.*
+
+## What expired and when
+
+Microsoft's support page lists three 2011 certificates and their expiry dates:
+
+| Certificate | Expiry date |
+|---|---|
+| Microsoft Corporation KEK CA 2011 | 24 June 2026 |
+| Microsoft UEFI CA 2011 | 27 June 2026 |
+| Microsoft Windows Production PCA 2011 | 19 October 2026 |
+
+Many headlines still talk about these as an upcoming deadline. They have all passed now, which is why you may be seeing a status message in Windows Security.
+
+## What Secure Boot is, in plain terms
+
+Secure Boot is a startup check built into your PC's firmware (the BIOS/UEFI). Before Windows loads, it checks that the boot software is trusted, using certificates. That helps block malware that tries to load before Windows and its security tools start.
+
+Microsoft is replacing the 2011 certificates with 2023 ones. The new certificates are what let your PC receive future early-boot protections.
+
+## What it means for you
+
+**What keeps working:** per Microsoft, an unupdated device still starts normally, and standard Windows updates still install.
+
+**What you miss:** the device "will no longer be able to receive new security protections for the early boot process". Microsoft lists Boot Manager updates, Secure Boot database and revocation list updates, and mitigations for boot-level vulnerabilities. Its KB5079373 page adds that protection weakens over time as new threats appear.
+
+So this isn't an emergency, but it's worth getting sorted.
+
+<Callout type="warning" title="Don't turn Secure Boot off">
+Microsoft's guidance is blunt: "Secure Boot should not be disabled to work around certificate expiration." It says disabling it significantly reduces protection against boot-level malware. A warning label is not a reason to switch it off.
+</Callout>
+
+## How to check your status
+
+Per Microsoft's status page, open Windows Security and go to **Device security > Secure Boot**. You'll see one of three labels:
+
+- **Fully updated** (green tick). All required certificate updates are installed. Microsoft says no action is needed.
+- **Not yet updated:** your device still runs an older certificate and Windows Update should apply the new one. Make sure it is online and fully updated. A yellow badge can appear if a hardware or firmware limit blocks the update.
+- **Requires action** (red stop icon). A boot-related security update can't be delivered to your current boot configuration.
+
+<Callout type="warning" title="A green tick alone isn't proof">
+Microsoft's page says a green checkmark alone does not confirm the certificates are updated. Look for the **Fully updated** message as well.
+</Callout>
+
+<Callout type="info" title="Same in Australia and the US">
+Nothing here depends on where you live. The certificates, labels and Microsoft's guidance are the same in both countries.
+</Callout>
+
+## What each status means and what to do
+
+**Fully updated:** nothing to do.
+
+**Not yet updated:** keep the PC connected to the internet and install the latest Windows updates, restarting if prompted. This is not a malfunction. Your PC still boots and updates normally, it just hasn't received the new certificates yet.
+
+**Requires action:** this is the one to take seriously. Windows Security may also show a detailed message. Microsoft gives different advice for each one, and its page doesn't tie these messages to a badge colour:
+
+- **All updates applied:** no action needed.
+- **Older boot trust configuration that should be updated:** install the latest Windows updates and restart if prompted.
+- **Known issue:** updates are paused while Microsoft works on a fix, and they resume automatically. No action needed.
+- **Not enough data to classify your device:** Microsoft points to aka.ms/getsecureboot.
+- **Hardware or firmware limitation:** contact your device manufacturer.
+- **The device can no longer receive required updates for the Windows boot experience:** Microsoft points to aka.ms/getsecureboot. This is the closest match we can see to **Requires action**, but Microsoft's page doesn't confirm that link.
+
+If Windows Update itself is failing, see our guide to [Windows update error 0x800f0993](/software/windows-11-update-error-0x800f0993/) first, since the certificate update can't arrive if updates won't install. If you're still on an older Windows build, our guide to [moving off Windows 11 24H2 to 26H2](/software/windows-11-24h2-end-of-updates-move-to-26h2/) explains the update path.
+
+## If your PC needs a firmware update
+
+Microsoft says some devices may need an OEM firmware update to apply the new certificates correctly. It also warns that updates "may only be available for devices that are still within their support period". So an older PC might not get one.
+
+Go to your PC maker's support page, search for your exact model, and follow their instructions. We're deliberately not giving firmware flashing, registry or command-line steps. They carry real risk, and the right method depends on your hardware.
+
+## Our precaution: find your BitLocker recovery key
+
+This is our suggestion, not a Microsoft requirement. Before a firmware or Windows security change, make sure you can find your BitLocker recovery key. If your PC ever asks for it and you can't supply it, you can lose access to your files.
+
+Per Microsoft's help page, from another device:
+
+- **Personal Microsoft account:** go to aka.ms/myrecoverykey, sign in, and match the key ID shown on your PC.
+- **Work or school account:** go to aka.ms/aadrecoverykey, sign in, select **Devices**, expand your device and choose **View BitLocker Keys**.
+
+## When to get help
+
+- Your PC won't boot, or keeps looping into BitLocker recovery.
+- Windows Security stays on **Requires action** and your maker offers no update.
+- It's a work or school PC. Ask your IT team and don't change anything yourself.
+- You dual-boot or run Linux. We haven't covered those setups, so check your maker's and your distribution's guidance first.
+
+## Common mistakes
+
+- Disabling Secure Boot to make the warning go away.
+- Downloading a BIOS from a random site instead of your maker's support page.
+- Copying registry edits from forum posts.
+- Panicking at **Not yet updated**. Microsoft doesn't describe it as a malfunction, and your PC still boots and updates.
+- Ignoring a notice from your IT department on a managed PC.
+
+If a warning email about any of this lands in your inbox, treat it with suspicion. Microsoft's guidance is delivered through Windows Update and Windows Security, not links in emails. Our guide on [what to do after a data breach notice](/software/got-a-data-breach-notice-what-to-do/) covers how to check whether a message is genuine.

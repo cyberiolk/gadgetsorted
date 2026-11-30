@@ -34,3 +34,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: Windows DNS standalone page (duplicates Wi-Fi guide; Daniel opposed, Priya conceded; section update instead), Windows update error-code roundup (overlaps 0x800f0993 table), Windows 11 26H2 how-to (crowded, stale-prone). Leo not needed: no prices.
 - Both articles failed Grace once on hero credit/alt text; passed after one fix round (iPhone alt text corrected by Max, one line).
 - Open note: US broadband callout is conceptual; ACCC/FCC pages unreadable.
+
+## 2026-11-30 am (third morning run)
+- GO: Windows 11 24H2 updates ended: move to 26H2 (fix-guide), and Secure Boot certificates expired (explainer). Daniel backed 26H2 as top pick (no step-by-step competitor); Grace reframed Secure Boot from "expiring" to "already expired" (June/Oct 2026 dates) and banned any "disable Secure Boot" advice.
+- KILL: USB Code 10 (decaying, unsourced fixes), iPhone update won't install (duplicate advice), optional preview update (thin). Priya conceded the last two. Leo not needed (no prices).
+- Both articles failed Grace once (invalid difficulty value, unsupported winver claim; unverified hero image, invented badge-to-message mapping, false Windows 10 line). Passed after fixes; Max deleted one false sentence directly.
+- Open note: OEM firmware pages not opened; Secure Boot Windows 10 coverage not claimed.

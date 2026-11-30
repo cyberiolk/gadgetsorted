@@ -1,5 +1,5 @@
-- **Two new How To guides:** "Internet slower than your plan?" (speed test, result table, steps easiest to hardest, ISP evidence) and "iPhone storage almost full?" (backup first, safest deletions first). Both price-free.
-- **Why:** both are evergreen long-tail topics in our Internet and Phones clusters. No news hook this week.
-- **Killed:** standalone Windows DNS page, update error-code roundup and 26H2 guide, since they duplicate our own articles or are crowded.
-- **Fact-check:** both passed Grace after one fix round (hero photo credits had to be re-verified). Back-links added to three older articles.
-- **Your judgement:** the AU/US speed callouts stay general because NBN Co's main pages and the ACCC/FCC pages were unreadable. The iPhone guide leaves out Messages steps (Apple's page wouldn't load). The hero photos were confirmed on Unsplash photo pages.
+- **New:** Windows 11 24H2 updates have ended: how to move to 26H2 (How To), and Secure Boot certificates expired: what to check (Explainer). Both use Microsoft pages only, with no prices.
+- **Why:** Daniel found no clear step-by-step 26H2 guide. Secure Boot certificates expired in June and October 2026, and Microsoft says most PCs update on their own.
+- **Quality:** Grace failed both on the first pass and both pass now. Max removed one false sentence from the Secure Boot piece directly.
+- **Killed:** USB Code 10, iPhone update won't install, optional preview update.
+- **For your judgement:** OEM firmware pages weren't opened, so the Secure Boot article names no manufacturers. Please glance at the two hero photos (Unsplash).
