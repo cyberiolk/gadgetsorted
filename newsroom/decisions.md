@@ -19,3 +19,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - GO: Got a data breach notice? checklist (fix-guide). Grace narrowed it: evergreen, no named companies (Coles had no confirmed data theft; Chase unconfirmed), official sources only.
 - KILL: Coles news, SafePay ransomware explainer, iPhone Ultra, iPhone battery. Priya conceded all four.
 - Both articles failed once with Grace (unsupported wording) and passed after one fix round. No single worldwide cyberattack found; we did not claim one.
+
+## 2026-11-30 pm
+- GO: Promo vs ongoing broadband price (explainer). Priya pitched, Daniel backed (method-led, no competitor does it), Leo verified AU promo/ongoing prices on Tangerine and Aussie Broadband; US pages show promo only, so the US part stays general.
+- KILL: Windows 11 work Wi-Fi 802.1X (blog-only sources, risky registry fix, Microsoft hasn't confirmed). KILL: Pixel after Android 17 (no evidence). Priya conceded both.
+- Grace failed the draft twice on unverified wording (what a Critical Information Summary contains, an unsourced "best prices for new customers" line). Max applied her final wording fix directly; Grace had no further objections but did not re-run after that last edit.

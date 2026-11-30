@@ -1,5 +1,4 @@
-- **New: iPhone Duo eSIM-only guide** (How To). The Duo is eSIM-only per Apple's AU and US pages. Covers moving your number with Apple, Telstra, Vodafone, Verizon and AT&T steps. Prices are Apple-only (A$3,499 / US$1,999 for 256GB); no retailer prices or release dates, because retailers blocked us.
-- **New: data breach notice checklist** (How To). Answers your cyberattack ask with an evergreen guide, no named companies. No single worldwide attack was verifiable, and Coles had no confirmed data theft.
-- Both passed the fact-check after one fix round. Please judge: Optus and T-Mobile steps are missing (their sites blocked us), and ACSC/OAIC/Scamwatch could not be read, so the article says so. Please open those from a browser.
-- The breach guide has only one internal link and the Duo guide's links are loose, as we have no other phone or security posts yet.
-- Killed: Coles news, SafePay explainer, iPhone Ultra, iPhone battery. Hero photos are Unsplash with credit; check the laptop-desk one suits you.
+- **New explainer:** "Promo vs ongoing broadband price: what you'll really pay" (/internet/). Teaches a 12/24-month average-cost method, with dated examples from Tangerine and Aussie Broadband (checked 2026-11-30) and a general US callout.
+- **Why:** evergreen, and competitors are mostly affiliate comparison pages. Two older articles now link to it.
+- **Killed:** Windows 11 work Wi-Fi after update (blog-only sources, risky registry fix) and Pixel/Android 17 (no evidence).
+- **Please judge:** Grace failed the draft twice on unverified wording; I applied her last fix myself and she hasn't re-checked it. Tangerine's and Aussie's prices change often. US ISP pages only showed promo prices, so no US ongoing prices appear. The hero photo is from a company Unsplash account.

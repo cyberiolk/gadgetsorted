@@ -7,5 +7,6 @@ _One primary keyword per URL. Check here before briefing anything new._
 | wifi connected but no internet windows 11 | /internet/windows-11-wifi-connected-no-internet/ | both | published |
 | windows 11 update error 0x800f0993 | /software/windows-11-update-error-0x800f0993/ | both | published |
 | do i need wifi 7 mesh router | /internet/do-you-need-wifi-7-mesh-router/ | both | published |
+| nbn promo price vs ongoing price | /internet/nbn-promo-price-vs-ongoing-price/ | both | in-review |
 | iphone duo esim only | /phones/iphone-duo-esim-only-how-to-switch/ | both | published |
 | got a data breach notice what to do | /software/got-a-data-breach-notice-what-to-do/ | both | published |

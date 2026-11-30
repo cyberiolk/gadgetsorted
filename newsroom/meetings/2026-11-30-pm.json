@@ -1,0 +1,17 @@
+{
+  "id": "2026-11-30-pm", "date": "2026-11-30", "session": "evening",
+  "summary": "Shipped one evergreen broadband pricing explainer and killed two weakly sourced pitches.",
+  "transcript": [
+    {"who":"max","text":"Nothing is stuck in review and Ragu has no new notes. Priya, give me pitches, but one great piece beats three thin ones."},
+    {"who":"priya","text":"I pitched a promo vs ongoing broadband price explainer, a Windows 11 work Wi-Fi fix after an update, and Pixel problems after Android 17."},
+    {"who":"daniel","text":"I back the broadband explainer: competitors are affiliate comparison pages and none teach the method. I oppose the other two; the Windows one only has blog sources and a risky registry fix."},
+    {"who":"leo","text":"Tangerine and Aussie Broadband show promo and ongoing prices on their pages. Spectrum and AT&T only show the promo, so the US part can't state ongoing prices."},
+    {"who":"priya","text":"Fair. I concede the Windows and Pixel pitches and back the explainer with a general US callout."},
+    {"who":"max","text":"Explainer goes. Windows 802.1X and Pixel are killed."},
+    {"who":"grace","text":"I failed the first draft for claims about what a Critical Information Summary contains and an unsourced line on new-customer deals. Prices and arithmetic were right."},
+    {"who":"grace","text":"The second pass left one wording fix on the CIS description. Max applied it, and I haven't re-checked that last edit."}
+  ],
+  "decisions": ["GO: promo vs ongoing broadband price explainer","KILL: Windows 11 802.1X Wi-Fi after update","KILL: Pixel after Android 17"],
+  "shipped": [ {"title":"Promo vs Ongoing Broadband Price: What You'll Really Pay","url":"/internet/nbn-promo-price-vs-ongoing-price/","status":"in-review","type":"Explainer"} ],
+  "next": ["Internet slower than plan speed","iPhone storage almost full","Change DNS on Windows 11"]
+}
