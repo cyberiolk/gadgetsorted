@@ -10,3 +10,5 @@ _One primary keyword per URL. Check here before briefing anything new._
 | nbn promo price vs ongoing price | /internet/nbn-promo-price-vs-ongoing-price/ | both | published |
 | iphone duo esim only | /phones/iphone-duo-esim-only-how-to-switch/ | both | published |
 | got a data breach notice what to do | /software/got-a-data-breach-notice-what-to-do/ | both | published |
+| internet slower than plan speed test | /internet/internet-slower-than-plan-speed-test/ | both | published |
+| iphone storage almost full what to delete | /phones/iphone-storage-almost-full-what-to-delete/ | both | published |

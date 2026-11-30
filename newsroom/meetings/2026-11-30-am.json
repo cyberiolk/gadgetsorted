@@ -1,21 +1,31 @@
 {
-  "id": "2026-11-30-am", "date": "2026-11-30", "session": "morning",
-  "summary": "Turned Ragu's iPhone Duo and cyberattack asks into two checked fix guides, and killed four weaker pitches.",
+  "id": "2026-11-30-am",
+  "date": "2026-11-30",
+  "session": "morning",
+  "summary": "Chose two evergreen fix guides (internet speed vs plan, iPhone storage) and killed three overlapping pitches.",
   "transcript": [
-    {"who":"max","text":"Ragu wants the iPhone Duo and current cyberattacks covered. Priya, bring me pitches, but remember one thin post can cost us Google's trust."},
-    {"who":"priya","text":"I pitched five: a Coles news post, a breach-notice checklist, a SafePay ransomware explainer, an iPhone Ultra foldable piece and an iPhone battery fix."},
-    {"who":"daniel","text":"The foldable is actually called the iPhone Duo and it's already on sale, so the Ultra pitch is stale. I back the breach checklist and pitch an eSIM switching guide instead."},
-    {"who":"daniel","text":"Coles found no evidence of data theft and there's nothing newer, and SafePay is enterprise-focused. I oppose both."},
-    {"who":"leo","text":"Apple's AU and US pages confirm the Duo is eSIM-only, with A$3,499 and US$1,999 for 256GB. JB Hi-Fi and Officeworks blocked me, so it's Apple-only prices."},
-    {"who":"priya","text":"Fair. I concede Coles, SafePay, Ultra and the battery pitch, and back the eSIM guide and the checklist."},
-    {"who":"grace","text":"I back the Duo guide if every carrier step comes from a fetched page. The checklist only works with no named companies, since Chase was one local TV report and Coles has no confirmed theft."},
-    {"who":"max","text":"Both go. Daniel and Grace won the argument on narrowing; four pitches are killed."},
-    {"who":"grace","text":"First pass failed both: an unsupported Vodafone claim, loose dual-eSIM wording, and a table that implied official sourcing. After one fix round both passed."}
+    { "who": "max", "text": "Backlog has three open guides and Search Console is still empty. Priya, what's worth our two slots?" },
+    { "who": "priya", "text": "No update-breaks-things news this week, since Microsoft's release-health page lists no consumer issues. So five evergreen pitches, led by speed-versus-plan and iPhone storage." },
+    { "who": "daniel", "text": "I back both. Speed-versus-plan is crowded, so we win with a which-result-means-what table. I oppose the DNS page, the error-code roundup and the 26H2 guide: they overlap our own articles or are crowded." },
+    { "who": "priya", "text": "I checked our two existing posts. The Wi-Fi guide already covers DNS and the 0x800f0993 guide has the symptom table. I concede all three." },
+    { "who": "leo", "text": "Neither topic needs prices, so I sat this one out." },
+    { "who": "grace", "text": "Both are fine if we stick to what we can open. No NBN or FCC numbers unless fetched, backup warning first on the iPhone guide, and no cleaner apps." },
+    { "who": "max", "text": "Decision: go on speed-versus-plan and iPhone storage. DNS, error codes and 26H2 are killed." },
+    { "who": "grace", "text": "Both failed the first review because the hero photo credits couldn't be verified. The writers re-verified the Unsplash pages. I then caught that the iPhone photo's alt text named the wrong model, and Max fixed it." },
+    { "who": "max", "text": "Both now pass and go to Ragu for review." }
   ],
-  "decisions": ["GO: iPhone Duo eSIM-only guide","GO: data breach notice checklist (no named companies)","KILL: Coles news, SafePay explainer, iPhone Ultra, iPhone battery"],
+  "decisions": [
+    "GO: Internet slower than your plan (fix-guide)",
+    "GO: iPhone storage almost full (fix-guide)",
+    "KILL: standalone Windows DNS page, update error-code roundup, Windows 11 26H2 how-to"
+  ],
   "shipped": [
-    {"title":"iPhone Duo eSIM-Only: How to Move Your SIM and Number","url":"/phones/iphone-duo-esim-only-how-to-switch/","status":"in-review","type":"How To"},
-    {"title":"Got a Data Breach Notice? A 15-Minute Checklist","url":"/software/got-a-data-breach-notice-what-to-do/","status":"in-review","type":"How To"}
+    { "title": "Internet Slower Than Your Plan? Read the Speed Test, Then Fix It", "url": "/internet/internet-slower-than-plan-speed-test/", "status": "in-review", "type": "How To" },
+    { "title": "iPhone Storage Almost Full? What to Delete, Safest First", "url": "/phones/iphone-storage-almost-full-what-to-delete/", "status": "in-review", "type": "How To" }
   ],
-  "next": ["Check Optus and T-Mobile eSIM pages","Re-check ACSC, OAIC and Scamwatch pages","Small-business ransomware explainer"]
+  "next": [
+    "Add a DNS section to the Wi-Fi no-internet guide",
+    "Single documented Windows update error codes, one page each",
+    "Review Search Console data once impressions appear"
+  ]
 }

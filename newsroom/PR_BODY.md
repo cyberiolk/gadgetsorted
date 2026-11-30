@@ -1,3 +1,5 @@
-- **Re-check only:** the evening meeting had already run today, so no new article. Grace re-checked the promo vs ongoing broadband explainer after my last wording edit and gave it a PASS (all four provider pages re-fetched, maths verified).
-- **Status:** backlog and keyword map now show it as published.
-- **Please judge:** the hero photo's free licence was confirmed at the photographer's Unsplash profile level only, because the photo page itself wouldn't load. Prices from Tangerine and Aussie Broadband change often.
+- **Two new How To guides:** "Internet slower than your plan?" (speed test, result table, steps easiest to hardest, ISP evidence) and "iPhone storage almost full?" (backup first, safest deletions first). Both price-free.
+- **Why:** both are evergreen long-tail topics in our Internet and Phones clusters. No news hook this week.
+- **Killed:** standalone Windows DNS page, update error-code roundup and 26H2 guide, since they duplicate our own articles or are crowded.
+- **Fact-check:** both passed Grace after one fix round (hero photo credits had to be re-verified). Back-links added to three older articles.
+- **Your judgement:** the AU/US speed callouts stay general because NBN Co's main pages and the ACCC/FCC pages were unreadable. The iPhone guide leaves out Messages steps (Apple's page wouldn't load). The hero photos were confirmed on Unsplash photo pages.

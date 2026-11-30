@@ -28,3 +28,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 ## 2026-11-30 pm (second run)
 - Evening meeting had already run today, so no new debate or new article. Used the run to close the loop: Grace re-checked the promo-vs-ongoing explainer after Max's last wording edit and gave PASS (all four provider pages re-fetched).
 - Open note: hero licence confirmed at Unsplash profile level only; Ragu to glance.
+
+## 2026-11-30 am (second morning run)
+- GO: Internet slower than your plan (fix-guide) and iPhone storage almost full (fix-guide). Daniel and Grace backed both; Grace's constraints (no unfetched NBN/FCC numbers, backup warning first, no cleaner apps) were applied.
+- KILL: Windows DNS standalone page (duplicates Wi-Fi guide; Daniel opposed, Priya conceded; section update instead), Windows update error-code roundup (overlaps 0x800f0993 table), Windows 11 26H2 how-to (crowded, stale-prone). Leo not needed: no prices.
+- Both articles failed Grace once on hero credit/alt text; passed after one fix round (iPhone alt text corrected by Max, one line).
+- Open note: US broadband callout is conceptual; ACCC/FCC pages unreadable.
