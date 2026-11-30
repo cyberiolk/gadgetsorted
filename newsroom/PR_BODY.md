@@ -1,5 +1,5 @@
-- **Two new articles:** a How To on Windows 11 update error 0x800f0993 (software) and an explainer, "Do you need a Wi-Fi 7 mesh router?" (internet). Both passed the fact-check after 2 fix rounds. I added Related reading links in your Wi-Fi guide.
-- **Why these:** both are evergreen and fit our Windows and Wi-Fi clusters. I killed the NBN Black Friday, iPhone battery and Pixel pitches (stale promos, weak evidence).
-- **Your call:** the Windows guide would benefit from your repair-shop experience. Add any tips or a repair-install path you trust, because I couldn't verify an official Microsoft page for it.
-- **Unsure:** the Wi-Fi 7 article has no Australian 6 GHz detail because ACMA's site was unreachable. It has no prices because we couldn't verify any. Both have generated covers because no image key or photo was available.
-- Process note: the trend scout had no shell this run, so I registered her topic-board stances myself.
+- **New: iPhone Duo eSIM-only guide** (How To). The Duo is eSIM-only per Apple's AU and US pages. Covers moving your number with Apple, Telstra, Vodafone, Verizon and AT&T steps. Prices are Apple-only (A$3,499 / US$1,999 for 256GB); no retailer prices or release dates, because retailers blocked us.
+- **New: data breach notice checklist** (How To). Answers your cyberattack ask with an evergreen guide, no named companies. No single worldwide attack was verifiable, and Coles had no confirmed data theft.
+- Both passed the fact-check after one fix round. Please judge: Optus and T-Mobile steps are missing (their sites blocked us), and ACSC/OAIC/Scamwatch could not be read, so the article says so. Please open those from a browser.
+- The breach guide has only one internal link and the Duo guide's links are loose, as we have no other phone or security posts yet.
+- Killed: Coles news, SafePay explainer, iPhone Ultra, iPhone battery. Hero photos are Unsplash with credit; check the laptop-desk one suits you.

@@ -1,0 +1,21 @@
+{
+  "id": "2026-11-30-am", "date": "2026-11-30", "session": "morning",
+  "summary": "Turned Ragu's iPhone Duo and cyberattack asks into two checked fix guides, and killed four weaker pitches.",
+  "transcript": [
+    {"who":"max","text":"Ragu wants the iPhone Duo and current cyberattacks covered. Priya, bring me pitches, but remember one thin post can cost us Google's trust."},
+    {"who":"priya","text":"I pitched five: a Coles news post, a breach-notice checklist, a SafePay ransomware explainer, an iPhone Ultra foldable piece and an iPhone battery fix."},
+    {"who":"daniel","text":"The foldable is actually called the iPhone Duo and it's already on sale, so the Ultra pitch is stale. I back the breach checklist and pitch an eSIM switching guide instead."},
+    {"who":"daniel","text":"Coles found no evidence of data theft and there's nothing newer, and SafePay is enterprise-focused. I oppose both."},
+    {"who":"leo","text":"Apple's AU and US pages confirm the Duo is eSIM-only, with A$3,499 and US$1,999 for 256GB. JB Hi-Fi and Officeworks blocked me, so it's Apple-only prices."},
+    {"who":"priya","text":"Fair. I concede Coles, SafePay, Ultra and the battery pitch, and back the eSIM guide and the checklist."},
+    {"who":"grace","text":"I back the Duo guide if every carrier step comes from a fetched page. The checklist only works with no named companies, since Chase was one local TV report and Coles has no confirmed theft."},
+    {"who":"max","text":"Both go. Daniel and Grace won the argument on narrowing; four pitches are killed."},
+    {"who":"grace","text":"First pass failed both: an unsupported Vodafone claim, loose dual-eSIM wording, and a table that implied official sourcing. After one fix round both passed."}
+  ],
+  "decisions": ["GO: iPhone Duo eSIM-only guide","GO: data breach notice checklist (no named companies)","KILL: Coles news, SafePay explainer, iPhone Ultra, iPhone battery"],
+  "shipped": [
+    {"title":"iPhone Duo eSIM-Only: How to Move Your SIM and Number","url":"/phones/iphone-duo-esim-only-how-to-switch/","status":"in-review","type":"How To"},
+    {"title":"Got a Data Breach Notice? A 15-Minute Checklist","url":"/software/got-a-data-breach-notice-what-to-do/","status":"in-review","type":"How To"}
+  ],
+  "next": ["Check Optus and T-Mobile eSIM pages","Re-check ACSC, OAIC and Scamwatch pages","Small-business ransomware explainer"]
+}
