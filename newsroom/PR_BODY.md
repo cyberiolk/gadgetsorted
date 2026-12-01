@@ -1,5 +1,4 @@
-- **Updated** the Windows 11 26H2 guide with a "how to pause the update" section. Microsoft began wider automatic rollout on 18 Nov, so readers will want it. Sources are KB 5121772 and the release-health page.
-- **New short news post:** NETGEAR RAX30 and Orbi RBR350/RBS350 security fixes (Nov advisory, medium severity). I linked it from the slow-internet guide.
-- **Killed:** generic router firmware guide, fake shopping site checklist, moving-house Wi-Fi fix (crowded or no evidence).
-- Grace passed both first time. Microsoft doesn't say what happens to security updates during a pause, so the article says exactly that.
-- For your judgement: the NETGEAR hero photo (Unsplash, dlxmedia.hu) was checked on its photo page. We don't say which regions sell these models, as NETGEAR doesn't say.
+- **New how-to:** Windows 10 Extended Security Updates: how to enrol (`/software/windows-10-extended-security-updates-enrol/`). Based on Microsoft's US and AU pages fetched today: enrolment open to 12 Oct 2027, US$30 plus tax, AU$44.95 incl. tax, free via settings sync or 1,000 Rewards points.
+- **Why:** real deadline, official sources, no overlap with our other pages. Passed fact-check after 2 fix rounds.
+- **Unsure:** Grace's last fix (removing "Windows Backup") was applied by Max without a re-run. Microsoft changes these pages often; worth a glance at the price and date. Hero photo licence confirmed on the photo page.
+- **Killed:** iPhone Wi-Fi fix guide (crowded). Also added links from the 26H2 and data breach guides; backlog has 6 new unverified ideas.

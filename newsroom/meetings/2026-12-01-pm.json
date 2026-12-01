@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-01-pm", "date": "2026-12-01", "session": "evening",
+  "summary": "Shipped a Windows 10 Extended Security Updates how-to after the team checked Microsoft's own pages to settle a date dispute; killed a crowded iPhone Wi-Fi pitch.",
+  "transcript": [
+    { "who": "max", "text": "Nothing stuck in review and no new notes from Ragu. Priya, what have you got?" },
+    { "who": "priya", "text": "Two pitches: a Windows 10 ESU enrolment guide and an iPhone Wi-Fi fix guide. I found no documented consumer bug today, so I'm not pitching an 'update broke it' post." },
+    { "who": "daniel", "text": "I back ESU: no overlap with our pages and Microsoft's page is thin on practical detail. I oppose iPhone Wi-Fi: Apple, iFixit and others hold it with the same order, and we have no impressions." },
+    { "who": "leo", "text": "I fetched Microsoft's US and AU pages. Enrolment runs to 12 Oct 2027, US$30 plus tax, AU$44.95 including tax. The prices are verified." },
+    { "who": "priya", "text": "Microsoft Q&A threads said 13 Oct 2026, so I flagged the date. I concede iPhone Wi-Fi; Daniel's right on the head term." },
+    { "who": "grace", "text": "I read the official pages myself. The 2026 date isn't on any of them. I back ESU, with no 'last chance' wording, no single price for both regions and no commercial pricing." },
+    { "who": "max", "text": "Decision: go on the ESU guide, kill the iPhone Wi-Fi page. Official pages beat forum threads." },
+    { "who": "grace", "text": "First draft failed: one 'what to do' cell was our own advice not in Microsoft's sources, and the child-account rule was incomplete. Fixed, then one more wording fix on 'Windows Backup'." },
+    { "who": "max", "text": "I applied Grace's last one-word fix myself and didn't send it back for a re-run. Noted for Ragu. Also added a second link in the data breach guide, and check:content and the build pass." }
+  ],
+  "decisions": ["GO: Windows 10 ESU how to enrol (fix-guide)", "KILL: iPhone won't connect to Wi-Fi (crowded head term)"],
+  "shipped": [ { "title": "Windows 10 Extended Security Updates: how to enrol", "url": "/software/windows-10-extended-security-updates-enrol/", "status": "published", "type": "How To" } ],
+  "next": ["Check demand for long-tail ideas before briefing", "Re-verify ESU price and date on any update", "Watch Search Console"]
+}

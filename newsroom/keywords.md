@@ -15,3 +15,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | update windows 11 to 26h2 | /software/windows-11-24h2-end-of-updates-move-to-26h2/ | both | published |
 | secure boot certificate expired windows 11 | /software/secure-boot-certificates-expired-what-to-check/ | both | published |
 | netgear rax30 firmware 1.0.15.110 | /internet/netgear-rax30-orbi-security-fixes/ | both | published |
+| windows 10 extended security updates enrol | /software/windows-10-extended-security-updates-enrol/ | both | published |

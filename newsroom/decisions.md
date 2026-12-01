@@ -46,3 +46,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - GO: NETGEAR RAX30 and Orbi RBR350/RBS350 security fixes (news, half an article). Priya re-pitched it after Daniel opposed the generic firmware guide; Grace backed with constraints (medium severity, no attack claims, power-loss warning, no AU/US availability claims).
 - KILL: generic router firmware guide (Priya conceded; crowded), fake shopping site checklist (Priya conceded; crowded, financial-advice edge), moving house/ISP Wi-Fi (Priya conceded; no evidence). Leo not needed (no prices).
 - Both items PASSED Grace first time. Open note: Priya and Daniel had no shell for some rounds; Max registered stances on the topic board.
+
+## 2026-12-01 pm
+- GO: Windows 10 Extended Security Updates: how to enrol (fix-guide). Daniel backed (no cannibalisation); Leo and Grace fetched Microsoft's US/AU pages and confirmed enrolment open to 12 Oct 2027, US$30 plus tax, AU$44.95 incl. tax. Priya's 13 Oct 2026 date came from Q&A threads, not official pages, so it was dropped.
+- KILL: iPhone won't connect to Wi-Fi (crowded head term, no impressions; Priya conceded). Long-tail variant only after demand is checked.
+- Article failed Grace twice on small wording (own advice not in sources, missing child-account rule, "Windows Backup"). Max applied her final one-word fix directly; no re-run after it.
+- Added a second outbound link in the data breach guide (clears check:content warning). Backlog now has 6 open ideas (#25-#30), unverified.
+- Process note: Priya, Daniel and Grace had no shell for some rounds; Max registered stances on the topic board.
