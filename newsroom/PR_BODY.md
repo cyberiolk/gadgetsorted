@@ -1,4 +1,5 @@
-- **New how-to:** Windows 10 Extended Security Updates: how to enrol (`/software/windows-10-extended-security-updates-enrol/`). Based on Microsoft's US and AU pages fetched today: enrolment open to 12 Oct 2027, US$30 plus tax, AU$44.95 incl. tax, free via settings sync or 1,000 Rewards points.
-- **Why:** real deadline, official sources, no overlap with our other pages. Passed fact-check after 2 fix rounds.
-- **Unsure:** Grace's last fix (removing "Windows Backup") was applied by Max without a re-run. Microsoft changes these pages often; worth a glance at the price and date. Hero photo licence confirmed on the photo page.
-- **Killed:** iPhone Wi-Fi fix guide (crowded). Also added links from the 26H2 and data breach guides; backlog has 6 new unverified ideas.
+- **New:** iPhone battery health explainer and Android storage-full guide (both Phones). Both passed Grace after one fix round. Older iPhone storage guide now links to both.
+- **Why:** evergreen, no competitor cites Apple's own cycle figures (80% at 500 cycles for iPhone 14 and earlier, 1,000 for iPhone 15 and later); the Android guide mirrors our proven iPhone storage format.
+- **Killed:** BitLocker key page (Microsoft's page owns results), Wi-Fi drops (overlaps existing page), 26H2 rollout note (Microsoft's page doesn't show the claimed date).
+- **Your judgement:** the hero photos (Andreas Haslinger, Jonas Leupe, Unsplash licence confirmed on photo pages). Android alt text was a last-minute fix by me; Grace verified it against the image.
+- Some agents had no shell this run, so I logged their topic-board stances for them.

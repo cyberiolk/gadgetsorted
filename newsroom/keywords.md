@@ -16,3 +16,5 @@ _One primary keyword per URL. Check here before briefing anything new._
 | secure boot certificate expired windows 11 | /software/secure-boot-certificates-expired-what-to-check/ | both | published |
 | netgear rax30 firmware 1.0.15.110 | /internet/netgear-rax30-orbi-security-fixes/ | both | published |
 | windows 10 extended security updates enrol | /software/windows-10-extended-security-updates-enrol/ | both | published |
+| iphone battery health normal percentage | /phones/iphone-battery-health-normal-percentage/ | both | published |
+| android phone storage full what to delete | /phones/android-storage-full-what-to-delete/ | both | published |

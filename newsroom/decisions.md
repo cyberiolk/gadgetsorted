@@ -53,3 +53,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Article failed Grace twice on small wording (own advice not in sources, missing child-account rule, "Windows Backup"). Max applied her final one-word fix directly; no re-run after it.
 - Added a second outbound link in the data breach guide (clears check:content warning). Backlog now has 6 open ideas (#25-#30), unverified.
 - Process note: Priya, Daniel and Grace had no shell for some rounds; Max registered stances on the topic board.
+
+## 2026-12-02 am
+- GO: iPhone battery health: what's a normal percentage (explainer) and Android phone storage full (fix-guide). Daniel backed both (battery top pick: no Apple doc on page one); Grace's constraints applied (no fees, no replace-at-X% rule, safest-first Android steps, no cleaner apps).
+- KILL: BitLocker recovery key (Microsoft's page owns the SERP; Priya conceded), Windows 11 Wi-Fi keeps disconnecting (overlaps no-internet page; Priya conceded), 26H2 automatic-rollout note (Microsoft's release-health page shows no 18 Nov rollout; Priya's evidence failed). Leo not needed (no prices).
+- Both articles failed Grace once (battery: brief's "no iPhone 16+ figure" came from the older Apple page; 106348 says iPhone 15 and later is 1,000 cycles; hero credits unverified. Android: hero alt, unsourced claims, Android 14 caveat). Passed on re-check; Max applied Grace's final alt-text line directly.
+- Process note: Priya, Daniel and Grace had no shell in some rounds; Max registered stances on the topic board.

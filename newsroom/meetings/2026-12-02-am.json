@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-02-am", "date": "2026-12-02", "session": "morning",
+  "summary": "Two evergreen phone guides shipped (iPhone battery health, Android storage); three pitches killed on evidence.",
+  "transcript": [
+    {"who":"max","text":"Quality over volume. Priya, what have you got? Nothing weak, please."},
+    {"who":"priya","text":"No confirmed consumer issue on Microsoft, Apple or Google pages today, so I pitched five evergreen ideas backed by official docs: BitLocker key, iPhone battery health, Android storage, Wi-Fi drops and a 26H2 rollout note."},
+    {"who":"daniel","text":"I'm opposing BitLocker: Microsoft's own page owns the results and the answer is four places. Wi-Fi drops overlaps our no-internet page. iPhone battery health is my top pick, because no Apple doc ranks and the results disagree on cycles."},
+    {"who":"leo","text":"No prices in any of these, so nothing for me to verify today."},
+    {"who":"priya","text":"I concede BitLocker and Wi-Fi drops. I also checked Microsoft's release-health page and it shows no 18 November auto-rollout, so I'm dropping that note too. Apple 101575 does confirm 500 and 1,000 cycles."},
+    {"who":"grace","text":"I back both survivors. Battery: no fees, no replace-at-X% rule. Android: safest steps first, warn before Clear storage, no cleaner apps or invented Samsung menus."},
+    {"who":"max","text":"Go on battery health and Android storage. Daniel won on BitLocker and Wi-Fi; Priya's rollout date didn't check out. Three kills."},
+    {"who":"grace","text":"Both drafts failed first time. The battery article said Apple gives no figure for iPhone 16 and later, but Apple's newer page says iPhone 15 and later is 1,000 cycles. Hero credits were unverified too."},
+    {"who":"grace","text":"Re-check: battery PASS. Android had one alt-text mismatch with the photo; I gave the exact line. Everything else verified against Google's pages."},
+    {"who":"max","text":"I applied Grace's alt line, linked both from the iPhone storage guide, and the build is clean. Good meeting."}
+  ],
+  "decisions": ["GO: iPhone battery health explainer", "GO: Android storage full fix-guide", "KILL: BitLocker recovery key page", "KILL: Windows 11 Wi-Fi keeps disconnecting", "KILL: 26H2 automatic rollout note (unconfirmed)"],
+  "shipped": [
+    {"title":"iPhone battery health: what's normal and when to replace","url":"/phones/iphone-battery-health-normal-percentage/","status":"in-review","type":"Explainer"},
+    {"title":"Android phone storage full: what to delete safely","url":"/phones/android-storage-full-what-to-delete/","status":"in-review","type":"How To"}
+  ],
+  "next": ["Check Search Console for impressions before BitLocker or Wi-Fi-drops long-tails", "Possible: extender vs mesh vs powerline (needs AU/US prices)"]
+}
