@@ -2,6 +2,7 @@
 title: "Windows 11 24H2 Updates Have Ended: How to Move to 26H2"
 description: "Windows 11 24H2 Home and Pro has reached end of updates. Check your version, back up, then move to 26H2 with Windows Update or a safe fallback."
 pubDate: 2026-12-01
+updatedDate: 2026-12-01
 type: fix-guide
 category: software
 region: both
@@ -22,11 +23,17 @@ faq:
     a: "An in-place feature update is designed to keep your files and apps, but no update can promise that. Back up first, and keep the PC on power for the whole process."
   - q: "26H2 isn't showing in Windows Update. What now?"
     a: "Microsoft says 26H2 is rolling out gradually and some devices may get a safeguard hold. Install every pending update, turn on the 'Get the latest updates as soon as they're available' toggle, check the PC meets the requirements, and retry. If it still doesn't appear, use Microsoft's Installation Assistant."
+  - q: "Can I pause the 26H2 update?"
+    a: "Yes, for up to 35 days at a time, according to Microsoft's KB 5121772. Go to Settings > Windows Update, then select Pick a date under Pause updates. It only delays the update. 24H2 Home and Pro no longer gets security updates, so use the time to prepare and update before the pause ends."
 sources:
   - title: "Microsoft Learn: Windows 11 release information"
     url: "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
   - title: "Microsoft Learn: Windows message center"
     url: "https://learn.microsoft.com/en-us/windows/release-health/windows-message-center"
+  - title: "Microsoft Support: KB 5121772 (pause updates)"
+    url: "https://support.microsoft.com/help/5121772"
+  - title: "Microsoft Learn: Windows 11, version 26H2 known issues and notifications"
+    url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26H2"
   - title: "Microsoft: Download Windows 11"
     url: "https://www.microsoft.com/software-download/windows11"
   - title: "Microsoft Support: Windows Update FAQ"
@@ -102,7 +109,7 @@ Turning off the PC or pulling the power part-way through can leave Windows unabl
 
 Why this works: it's Microsoft's own delivery route, and Windows can hold the update back if it detects an incompatibility.
 
-The Windows Update FAQ also says Windows can start a feature update automatically as your version nears its end of servicing. Don't count on that. Check yourself.
+The Windows Update FAQ also says Windows can start a feature update automatically as your version nears its end of servicing. Don't count on that. Check yourself. If you'd rather wait, see [how to pause the update](#want-to-wait-how-to-pause-the-26h2-update).
 
 ## Step 2: If 26H2 doesn't appear
 
@@ -113,6 +120,30 @@ The Windows Update FAQ also says Windows can start a feature update automaticall
 5. **Can't reach Windows Update at all?** Read [Wi-Fi connected but no internet on Windows 11](/internet/windows-11-wifi-connected-no-internet/), fix the connection, then come back.
 
 If 25H2 is offered and 26H2 isn't, taking 25H2 now gets you protected. You can move to 26H2 later.
+
+## Want to wait? How to pause the 26H2 update
+
+You can pause Windows updates for up to 35 days at a time. Go to **Settings > Windows Update**, then select **Pick a date** under **Pause updates**, as Microsoft's KB 5121772 describes. It only delays the update. It doesn't make 24H2 safe.
+
+Microsoft's 26H2 release-health page, current as of 18 November 2026, says: "Starting November 18, we are taking the next step in version 26H2's phased rollout." It adds that Microsoft is "gradually expanding automatic delivery, beginning with devices running Windows 11, versions 24H2 and 25H2, that are not managed by IT departments." So a personal 24H2 PC may be offered 26H2 without you checking.
+
+1. Open **Settings > Windows Update**.
+2. Under **Pause updates**, select **Pick a date**.
+3. Choose a date within the 35-day limit and confirm.
+
+KB 5121772 says that when the pause ends, "Windows checks for updates and installs the latest ones." Mark that date in your calendar and update before it arrives.
+
+<Callout type="warning" title="A pause leaves 24H2 unpatched">
+24H2 Home and Pro already gets no security fixes, so a pause is a short countdown, not a solution. Pick the shortest date that covers your busy week, then update. Microsoft's KB doesn't say how security updates are handled during a pause, so don't assume you're covered.
+</Callout>
+
+When the pause ends, back up your files first and keep laptops plugged in, as in the "Before you start" list above.
+
+On a work or school PC, your organisation manages updates. The pause option may be missing or controlled for you. Ask your IT team and don't try workarounds.
+
+**When to see a pro:** the Pause updates option is missing or greyed out on a personal PC, the update keeps failing (start with [update error 0x800f0993](/software/windows-11-update-error-0x800f0993/)), or you can't make a backup.
+
+Checked on 2026-12-01 against Microsoft's KB 5121772.
 
 ## Step 3: Windows 11 Installation Assistant (fallback)
 

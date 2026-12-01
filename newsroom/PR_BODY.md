@@ -1,5 +1,5 @@
-- **New:** Windows 11 24H2 updates have ended: how to move to 26H2 (How To), and Secure Boot certificates expired: what to check (Explainer). Both use Microsoft pages only, with no prices.
-- **Why:** Daniel found no clear step-by-step 26H2 guide. Secure Boot certificates expired in June and October 2026, and Microsoft says most PCs update on their own.
-- **Quality:** Grace failed both on the first pass and both pass now. Max removed one false sentence from the Secure Boot piece directly.
-- **Killed:** USB Code 10, iPhone update won't install, optional preview update.
-- **For your judgement:** OEM firmware pages weren't opened, so the Secure Boot article names no manufacturers. Please glance at the two hero photos (Unsplash).
+- **Updated** the Windows 11 26H2 guide with a "how to pause the update" section. Microsoft began wider automatic rollout on 18 Nov, so readers will want it. Sources are KB 5121772 and the release-health page.
+- **New short news post:** NETGEAR RAX30 and Orbi RBR350/RBS350 security fixes (Nov advisory, medium severity). I linked it from the slow-internet guide.
+- **Killed:** generic router firmware guide, fake shopping site checklist, moving-house Wi-Fi fix (crowded or no evidence).
+- Grace passed both first time. Microsoft doesn't say what happens to security updates during a pause, so the article says exactly that.
+- For your judgement: the NETGEAR hero photo (Unsplash, dlxmedia.hu) was checked on its photo page. We don't say which regions sell these models, as NETGEAR doesn't say.

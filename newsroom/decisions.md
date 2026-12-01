@@ -40,3 +40,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: USB Code 10 (decaying, unsourced fixes), iPhone update won't install (duplicate advice), optional preview update (thin). Priya conceded the last two. Leo not needed (no prices).
 - Both articles failed Grace once (invalid difficulty value, unsupported winver claim; unverified hero image, invented badge-to-message mapping, false Windows 10 line). Passed after fixes; Max deleted one false sentence directly.
 - Open note: OEM firmware pages not opened; Secure Boot Windows 10 coverage not claimed.
+
+## 2026-12-01 am
+- GO: Windows 11 26H2 pause/delay section added to the existing 26H2 guide (update, not a new page). Daniel and Grace backed; Grace's constraints applied (35-day pause only, no Group Policy, release-health rollout line quoted).
+- GO: NETGEAR RAX30 and Orbi RBR350/RBS350 security fixes (news, half an article). Priya re-pitched it after Daniel opposed the generic firmware guide; Grace backed with constraints (medium severity, no attack claims, power-loss warning, no AU/US availability claims).
+- KILL: generic router firmware guide (Priya conceded; crowded), fake shopping site checklist (Priya conceded; crowded, financial-advice edge), moving house/ISP Wi-Fi (Priya conceded; no evidence). Leo not needed (no prices).
+- Both items PASSED Grace first time. Open note: Priya and Daniel had no shell for some rounds; Max registered stances on the topic board.

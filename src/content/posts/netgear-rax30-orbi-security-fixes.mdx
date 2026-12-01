@@ -1,0 +1,57 @@
+---
+title: "NETGEAR RAX30 and Orbi RBR350/RBS350 get security fixes"
+description: "NETGEAR has issued firmware fixes for the RAX30 and Orbi RBR350/RBS350. Here is how to check your version and update safely."
+pubDate: 2026-12-01
+type: news
+category: internet
+region: both
+tags: [netgear, router, security, firmware, orbi]
+targetKeyword: "netgear rax30 firmware 1.0.15.110"
+faq:
+  - q: "Is the NETGEAR RAX30 flaw critical?"
+    a: "No. NETGEAR's advisory rates CVE-2026-123180 as Medium. It says the attacker must already be authenticated to your Wi-Fi network. The advisory doesn't state that it's being exploited in the wild."
+  - q: "Which firmware fixes the Orbi RBR350 and RBS350?"
+    a: "Version 4.4.3.4, for both the router and the satellite, according to NETGEAR's November 2026 advisory (CVE-2026-123178). Update both units."
+sources:
+  - title: "NETGEAR: November 2026 NETGEAR Security Advisory"
+    url: "https://kb.netgear.com/000070971/November-2026-NETGEAR-Security-Advisory"
+  - title: "NETGEAR Support: How do I update the firmware on my NETGEAR router with a web browser?"
+    url: "https://kb.netgear.com/23442/How-do-I-update-the-firmware-on-my-NETGEAR-router-with-a-web-browser"
+heroImage: "https://images.unsplash.com/photo-1745847768408-b7b83796cae6?auto=format&fit=crop&w=1600&q=80"
+heroAlt: "A close-up of a wireless router"
+heroSource: unsplash
+heroCredit: "dlxmedia.hu / Unsplash"
+heroCreditUrl: "https://unsplash.com/@dlxmedia?utm_source=gadgetsorted&utm_medium=referral"
+heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
+---
+
+**If you own a NETGEAR RAX30 or an Orbi RBR350/RBS350, check your firmware, update it, and turn on auto-update.** The fixed versions are v1.0.15.110 for the RAX30 and v4.4.3.4 for the Orbi RBR350 and RBS350. NETGEAR rates both flaws Medium, as of 1 Dec, per the advisory updated 11 Nov 2026.
+
+## Check and update your firmware
+
+For the RAX30, NETGEAR's web-browser guide says to connect a computer to the router with an Ethernet cable, open routerlogin.net and sign in as admin. Then go to **ADVANCED > Administration** (or **Settings > Administration**), choose **Firmware Update** or **Router Update**, and click **Check**. Labels vary by model, so yours may differ.
+
+That guide doesn't mention Orbi. For the RBR350 and RBS350, see NETGEAR's support page for your model.
+
+<Callout type="warning" title="Don't interrupt the update">
+Don't unplug the router or lose power during the update, and wait for it to finish restarting. On an Orbi system, update both the router and the satellite. See NETGEAR support if the update fails.
+</Callout>
+
+## What was fixed
+
+| Device | CVE | Issue | Severity | Fixed in |
+|---|---|---|---|---|
+| RAX30 | CVE-2026-123180 | Missing authentication | Medium | v1.0.15.110 |
+| Orbi RBR350 / RBS350 | CVE-2026-123178 | Insufficient input validation | Medium | v4.4.3.4 |
+
+In plain English, the RAX30 flaw needs an attacker who has already joined your Wi-Fi network. NETGEAR says it could expose information and allow configuration changes. The Orbi flaw needs an authenticated administrator on the local network. NETGEAR's advisory doesn't state that either is being exploited in the wild.
+
+## Turn on auto-update
+
+NETGEAR strongly recommends automatic updates, and says devices with them on may already be patched. Don't assume. Open your router's admin page and confirm the version number matches the fixed one above. NETGEAR's advisory doesn't give a menu path for the auto-update setting, so check your model's support page.
+
+## Worth knowing
+
+The advisory doesn't say which regions these models are sold in, and it doesn't split advice by country. The steps are the same in Australia and the US.
+
+If the router acts oddly after the restart, see [Wi-Fi connected but no internet on Windows 11](/internet/windows-11-wifi-connected-no-internet/) or our guide to when your connection is [slower than your plan](/internet/internet-slower-than-plan-speed-test/). If you're weighing up replacing an older unit, read whether you need a [mesh router](/internet/do-you-need-wifi-7-mesh-router/).

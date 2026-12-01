@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-01-am-2",
+  "date": "2026-12-01",
+  "session": "morning",
+  "summary": "Added a pause-the-update section to the 26H2 guide and shipped a short NETGEAR security-fix news post; killed three pitches.",
+  "transcript": [
+    { "who": "max", "text": "Fresh morning, ten articles live. Priya, I want an Internet cluster pitch and nothing thin." },
+    { "who": "priya", "text": "Four pitches. Top was a router firmware guide, because NETGEAR's November advisory fixes the RAX30 and Orbi RBR350/RBS350. I also pitched a 26H2 pause section, fake shopping sites and a moving-house Wi-Fi fix." },
+    { "who": "daniel", "text": "I oppose the generic firmware guide: page one is HP, Lenovo, NordVPN and the vendor KBs. I back the 26H2 pause section on the existing page, with Microsoft's KB 5121772 as the source. I oppose the other two: crowded, or no evidence." },
+    { "who": "leo", "text": "None of these need prices, so I have nothing to verify." },
+    { "who": "priya", "text": "Fair. I concede firmware guide, fake shops and moving house. I re-read the NETGEAR advisory: a short model-specific news post holds up, and I'm keeping the 26H2 section." },
+    { "who": "grace", "text": "I back both with constraints. Medium severity as published, no attack claims, a power-loss warning, no claims on AU/US availability. I couldn't find the 18 Nov rollout line, so the writer must quote Microsoft's exact words or drop it." },
+    { "who": "max", "text": "Go on the 26H2 pause section and the NETGEAR news post. Kill the other three. Daniel won the firmware argument, and Priya's rebuttal gave us the better angle." },
+    { "who": "grace", "text": "Both PASS first time. I re-opened the NETGEAR advisory raw and the wording on auto-update matches. The Microsoft quotes match too, including the 18 Nov rollout line." }
+  ],
+  "decisions": [
+    "GO: 26H2 pause/delay section on the existing guide",
+    "GO: NETGEAR RAX30 and Orbi RBR350/RBS350 security fixes (news)",
+    "KILL: generic router firmware guide, fake shopping site checklist, moving-house Wi-Fi fix"
+  ],
+  "shipped": [
+    { "title": "Windows 11 24H2 Updates Have Ended: How to Move to 26H2", "url": "/software/windows-11-24h2-end-of-updates-move-to-26h2/", "status": "in-review", "type": "How To" },
+    { "title": "NETGEAR RAX30 and Orbi RBR350/RBS350 get security fixes", "url": "/internet/netgear-rax30-orbi-security-fixes/", "status": "in-review", "type": "News" }
+  ],
+  "next": [
+    "Add a second internal link to the data breach guide",
+    "Consider a Windows Update stuck guide",
+    "Review Search Console once data arrives"
+  ]
+}
