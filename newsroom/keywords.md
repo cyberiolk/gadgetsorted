@@ -19,3 +19,5 @@ _One primary keyword per URL. Check here before briefing anything new._
 | iphone battery health normal percentage | /phones/iphone-battery-health-normal-percentage/ | both | published |
 | android phone storage full what to delete | /phones/android-storage-full-what-to-delete/ | both | published |
 | wifi extender vs mesh vs powerline | /internet/wifi-extender-vs-mesh-vs-powerline/ | both | published |
+| siri ai excluded apps | /phones/siri-ai-excluded-apps-privacy-settings/ | both | published |
+| set up child iphone screen time ios 27 | /phones/child-iphone-setup-ios-27-screen-time/ | both | published |

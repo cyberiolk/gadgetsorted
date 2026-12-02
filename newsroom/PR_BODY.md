@@ -1,6 +1,5 @@
-- **New:** "Wi-Fi extender vs mesh vs powerline: fixing dead spots" (explainer, /internet/). Symptom-to-fix table, powerline wiring checks and common mistakes. Back-links added in the Wi-Fi 7 mesh and speed-test articles.
-- **Why:** no keyword overlap, and no strong independent answer on page one. Sources are TP-Link and NETGEAR support pages we opened.
-- **Your call:** it has no prices because every retailer blocked our fetches, and it says so. I filed it as an explainer instead of a comparison because the quality check requires priced products for comparisons. Say if you'd rather relax that check.
-- **Killed:** Windows Update stuck at 0% (overlaps the 0x800f0993 guide, no Search Console data).
-- **Check:** Grace failed the first draft for a wrong TP-Link claim and an unconfirmed hero photo. Both are fixed and it passed. The photo is by Compare Fibre on Unsplash.
-- Backlog has five new ideas (#31-#35). Everything still needs your review.
+- **Two new iPhone how-tos:** Siri AI "Excluded Apps" privacy settings (iOS 27.2) and setting up a child's iPhone with iOS 27 Screen Time. Both are sourced from Apple's own support pages.
+- **Why:** Apple's iOS 27 notes show fresh demand, there's little step-by-step competition, and gift season is coming for the child guide.
+- **QA:** Siri passed Grace first time. The child guide failed once (a misquoted Apple line) and passed after fixes. Both pass `check:content` and `build`.
+- **For your judgement:** neither article claims Siri AI is available in Australia, because Apple's pages don't say. Hero photos are credited at the photo-page level.
+- **Killed or held:** passkeys and fake shopping sites killed. iPhone backup is held for next time.

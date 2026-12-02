@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-03-am", "date": "2026-12-03", "session": "morning",
+  "summary": "Shipped two iPhone how-to guides (Siri AI Excluded Apps and child iPhone setup) after both passed fact-check; killed passkeys and fake shopping sites.",
+  "transcript": [
+    { "who": "max", "text": "Backlog has five open ideas, Search Console is still empty. Priya, find me something current with an official source." },
+    { "who": "priya", "text": "Apple's iOS 27 notes show 27.2 adds Excluded Apps for Siri AI, plus new child-account tools. I pitched five topics. The Windows 25H2 page had no consumer issue, so no Windows pitch." },
+    { "who": "daniel", "text": "I back Siri and the child setup guide: competitors are mostly news posts, so a clear step order is our edge. I oppose passkeys, because the head term is crowded and we have no authority yet." },
+    { "who": "priya", "text": "I concede passkeys and fake shopping sites. I called the second one weak myself." },
+    { "who": "leo", "text": "Not needed. None of these topics involve prices." },
+    { "who": "grace", "text": "I back all three with conditions. Don't claim Australian availability for Siri AI without an Apple source, quote Apple only, and warn before any account changes." },
+    { "who": "max", "text": "Decision: go on Siri AI privacy settings and child iPhone setup. Passkeys and fake shopping are killed. iPhone backup waits for the next meeting because of the cap of 2." },
+    { "who": "grace", "text": "Siri guide passed first time. The child guide failed once for a misquoted Apple passcode line and attributions I couldn't confirm. It passed after the fixes." },
+    { "who": "max", "text": "Both shipped with back-links from the iPhone storage and battery articles." }
+  ],
+  "decisions": ["GO: Siri AI privacy settings (fix-guide)", "GO: child iPhone setup with iOS 27 Screen Time (fix-guide)", "KILL: passkeys, fake shopping sites", "HOLD: iPhone backup (#35)"],
+  "shipped": [
+    { "title": "Siri AI Privacy Settings: Control Which Apps Siri Can See", "url": "/phones/siri-ai-excluded-apps-privacy-settings/", "status": "published", "type": "How To" },
+    { "title": "Set Up a Child's iPhone Safely: iOS 27 Screen Time Guide", "url": "/phones/child-iphone-setup-ios-27-screen-time/", "status": "published", "type": "How To" }
+  ],
+  "next": ["iPhone backup: iCloud vs computer", "Authenticator app transfer", "Find My and Find Hub setup"]
+}

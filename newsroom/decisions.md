@@ -66,3 +66,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Article failed Grace once (false attribution to TP-Link about "extender first near the router", hero photo page not confirmed, an unsourced phrase). PASS on re-check; Max fixed one wording nit directly.
 - Back-links added in the Wi-Fi 7 mesh and speed-test articles. Backlog: 5 new ideas (#31-#35).
 - Process note: Priya had no shell, so Max registered her stances on the topic board.
+
+## 2026-12-03 am
+- GO: Siri AI privacy settings (fix-guide) and child iPhone setup with iOS 27 Screen Time (fix-guide). Daniel and Grace backed both; Grace's constraints applied (no AU availability claim, quote Apple only, warnings before account changes, no parenting or legal advice).
+- KILL: passkeys explainer and fake shopping sites (Priya conceded both; crowded). HOLD: iPhone backup (#35), cap of 2. Leo not needed (no prices).
+- Siri article passed Grace first time; child guide failed once (misquoted Apple passcode line, unsupported "Apple says" attributions) and passed after one fix round.
+- Process note: Priya and Daniel had no shell; Max registered their stances on the topic board.
