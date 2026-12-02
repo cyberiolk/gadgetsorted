@@ -1,5 +1,6 @@
-- **New:** iPhone battery health explainer and Android storage-full guide (both Phones). Both passed Grace after one fix round. Older iPhone storage guide now links to both.
-- **Why:** evergreen, no competitor cites Apple's own cycle figures (80% at 500 cycles for iPhone 14 and earlier, 1,000 for iPhone 15 and later); the Android guide mirrors our proven iPhone storage format.
-- **Killed:** BitLocker key page (Microsoft's page owns results), Wi-Fi drops (overlaps existing page), 26H2 rollout note (Microsoft's page doesn't show the claimed date).
-- **Your judgement:** the hero photos (Andreas Haslinger, Jonas Leupe, Unsplash licence confirmed on photo pages). Android alt text was a last-minute fix by me; Grace verified it against the image.
-- Some agents had no shell this run, so I logged their topic-board stances for them.
+- **New:** "Wi-Fi extender vs mesh vs powerline: fixing dead spots" (explainer, /internet/). Symptom-to-fix table, powerline wiring checks and common mistakes. Back-links added in the Wi-Fi 7 mesh and speed-test articles.
+- **Why:** no keyword overlap, and no strong independent answer on page one. Sources are TP-Link and NETGEAR support pages we opened.
+- **Your call:** it has no prices because every retailer blocked our fetches, and it says so. I filed it as an explainer instead of a comparison because the quality check requires priced products for comparisons. Say if you'd rather relax that check.
+- **Killed:** Windows Update stuck at 0% (overlaps the 0x800f0993 guide, no Search Console data).
+- **Check:** Grace failed the first draft for a wrong TP-Link claim and an unconfirmed hero photo. Both are fixed and it passed. The photo is by Compare Fibre on Unsplash.
+- Backlog has five new ideas (#31-#35). Everything still needs your review.

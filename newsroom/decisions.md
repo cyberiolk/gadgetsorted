@@ -59,3 +59,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: BitLocker recovery key (Microsoft's page owns the SERP; Priya conceded), Windows 11 Wi-Fi keeps disconnecting (overlaps no-internet page; Priya conceded), 26H2 automatic-rollout note (Microsoft's release-health page shows no 18 Nov rollout; Priya's evidence failed). Leo not needed (no prices).
 - Both articles failed Grace once (battery: brief's "no iPhone 16+ figure" came from the older Apple page; 106348 says iPhone 15 and later is 1,000 cycles; hero credits unverified. Android: hero alt, unsourced claims, Android 14 caveat). Passed on re-check; Max applied Grace's final alt-text line directly.
 - Process note: Priya, Daniel and Grace had no shell in some rounds; Max registered stances on the topic board.
+
+## 2026-12-02 pm
+- GO: Wi-Fi extender vs mesh vs powerline (explainer). Daniel backed (no dominant independent SERP answer, no keyword clash with the Wi-Fi 7 mesh page). Leo opposed on prices: every AU/US retailer fetch returned 429/403/503, so it ships price-free and says so. Type set to explainer because check:content requires priced products for comparisons.
+- KILL: Windows Update stuck at 0% (cannibalises 0x800f0993, strong SERP, no Search Console data; Priya conceded).
+- Article failed Grace once (false attribution to TP-Link about "extender first near the router", hero photo page not confirmed, an unsourced phrase). PASS on re-check; Max fixed one wording nit directly.
+- Back-links added in the Wi-Fi 7 mesh and speed-test articles. Backlog: 5 new ideas (#31-#35).
+- Process note: Priya had no shell, so Max registered her stances on the topic board.

@@ -18,3 +18,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | windows 10 extended security updates enrol | /software/windows-10-extended-security-updates-enrol/ | both | published |
 | iphone battery health normal percentage | /phones/iphone-battery-health-normal-percentage/ | both | published |
 | android phone storage full what to delete | /phones/android-storage-full-what-to-delete/ | both | published |
+| wifi extender vs mesh vs powerline | /internet/wifi-extender-vs-mesh-vs-powerline/ | both | published |

@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-02-pm", "date": "2026-12-02", "session": "evening",
+  "summary": "One price-free Wi-Fi dead-spot explainer shipped after a fix round; Windows Update stuck was killed.",
+  "transcript": [
+    {"who":"max","text":"Nothing stuck in review and no new notes from Ragu. Priya, what do you have for tonight?"},
+    {"who":"priya","text":"Two pitches: extender vs mesh vs powerline, backed by TP-Link's official comparison page, and Windows Update stuck at 0%, which is my weaker one. I found no live documented issue today."},
+    {"who":"daniel","text":"I back the extender piece if it uses its own keyword and keeps Wi-Fi 7 out. I oppose Windows Update stuck: it would cannibalise the 0x800f0993 page and the results page is strong."},
+    {"who":"leo","text":"I can't verify prices for the extender piece. JB Hi-Fi, Amazon, Officeworks and B&H all blocked me, so I verified zero prices. It can only ship without a price table."},
+    {"who":"priya","text":"Fair on both. I accept Daniel's conditions, I'm happy to ship price-free, and I concede Windows Update."},
+    {"who":"max","text":"Go on the extender explainer with no prices and a plain note saying so. Kill Windows Update stuck."},
+    {"who":"sam","text":"Draft is in. The checker wants priced products for comparisons, so I flagged it and Max set the type to explainer instead of inventing prices."},
+    {"who":"grace","text":"FAIL first time. The article said TP-Link recommends starting with an extender near the router, and the page doesn't say that. I also couldn't confirm the hero photo's licence page, and one phrase was unsourced."},
+    {"who":"sam","text":"Fixed all three, confirmed the photo on its own Unsplash page (Compare Fibre, free licence), and softened the NETGEAR surge protector wording."},
+    {"who":"grace","text":"PASS on re-check. Every TP-Link and NETGEAR claim matches the pages, and the build is clean."}
+  ],
+  "decisions": ["GO: Wi-Fi extender vs mesh vs powerline (explainer, no prices)", "KILL: Windows Update stuck at 0%"],
+  "shipped": [ { "title": "Wi-Fi extender vs mesh vs powerline: fixing dead spots", "url": "/internet/wifi-extender-vs-mesh-vs-powerline/", "status": "published", "type": "Explainer" } ],
+  "next": ["Backlog #31-#35: passkeys, authenticator transfer, Find My/Find Hub, Storage Sense, iPhone backup", "Retry AU/US prices for the extender piece"]
+}
