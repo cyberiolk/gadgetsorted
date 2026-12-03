@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-04-am", "date": "2026-12-04", "session": "morning",
+  "summary": "Shipped a Microsoft boot-loop known-issue news post and a Find My / Find Hub setup guide; killed two crowded topics and held Android backup.",
+  "transcript": [
+    { "who": "max", "text": "Backlog is healthy and Search Console is still empty, so we pick on evidence. Priya, what's new today?" },
+    { "who": "priya", "text": "Microsoft confirmed a known issue on 2 December: old Photoshop Elements or disc-burning drivers (PxHlpa64.sys) can stop Windows 11 starting. That's my top pitch. I also brought Android backup, Find My and two Windows storage and backup ideas." },
+    { "who": "daniel", "text": "Boot-loop is the pick: page one is only forum threads. I oppose Windows storage, because Microsoft's own pages own that SERP, and the Windows file backup idea, since no source was opened and it overlaps our ESU guide." },
+    { "who": "priya", "text": "Fair on both. I haven't opened anything that changes the picture, so I concede those two." },
+    { "who": "leo", "text": "No prices in any of these, so I'm not needed today." },
+    { "who": "grace", "text": "I back the boot-loop news if it's date-stamped, prevention first and uses Microsoft's commands verbatim, with no advice to turn off VBS or BitLocker. I back Find My. I oppose Android backup for now: Samsung menus differ and resets risk data." },
+    { "who": "max", "text": "Going with the boot-loop news and Find My. Storage Sense and Windows file backup are killed, and Android backup is on hold." },
+    { "who": "grace", "text": "First review failed both: the news hero licence wasn't confirmed, and the Find My guide had swapped source titles, an unsourced police line and no 'when to get help' section." },
+    { "who": "priya", "text": "The writer fixed all of it, and both passed on the re-check. Microsoft's fix is due 'in the coming days', so the news post needs watching." }
+  ],
+  "decisions": ["GO: Windows 11 PxHlpa64.sys boot-loop news", "GO: Set up Find My and Find Hub guide", "KILL: Windows Storage Sense, Windows file backup", "HOLD: Android backup"],
+  "shipped": [
+    { "title": "Windows 11 PxHlpa64.sys Problem: Check Your PC and Recover", "url": "/software/windows-11-pxhlpa64-driver-boot-loop/", "status": "in-review", "type": "News" },
+    { "title": "Set Up Find My iPhone and Android Find Hub Before You Lose It", "url": "/phones/set-up-find-my-find-hub-lost-phone/", "status": "in-review", "type": "How To" }
+  ],
+  "next": ["Re-check Microsoft status for the PxHlpa64 post", "Android backup as a Pixel-only checklist", "Boxing Day deals around 20 Dec"]
+}

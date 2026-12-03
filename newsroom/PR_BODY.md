@@ -1,5 +1,4 @@
-- **New:** "Move your authenticator app to a new phone" (/software/). Warns not to wipe the old phone first. Uses Microsoft and Google help pages. Passed fact-check first time.
-- **New:** "iPhone backup: iCloud or computer?" (/phones/). Apple-sourced comparison. Passed after one fix round (an unsourced claim and an unconfirmed photo licence).
-- Back-links added in four older articles (Duo eSIM, data breach, iPhone storage, battery health).
-- **Unsure:** Microsoft's Android restore steps were unreadable, so the article says so and points to Microsoft. No prices in either (Apple plan prices not fetched). The hero photos are worth a glance.
-- Backlog now has Find My/Find Hub, Storage Sense, plus new ideas for Android backup and Windows file backup.
+- **News:** Windows 11 PxHlpa64.sys boot-loop known issue (Microsoft confirmed 2 Dec; old Photoshop Elements and disc-burning drivers). Passed fact-check after one fix round.
+- **How To:** set up Find My (iPhone) and Find Hub (Android) before losing a phone. Passed after one fix round. Apple's erase and remove steps were unreadable, so the guide points readers to Apple's page.
+- **Why:** the boot-loop item is time-sensitive and has no good answer in search yet. Find My is a safe evergreen gap. Windows storage and file backup were killed as crowded or unsourced.
+- **Your call:** the news hero is a MacBook on a Windows story. Swap it if you'd rather. Microsoft's fix is due soon, so the news post should be updated or retired then.

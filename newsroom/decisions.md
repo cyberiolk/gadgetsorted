@@ -79,3 +79,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Authenticator passed Grace first time (Microsoft and Google pages opened; Microsoft Android restore steps unreadable, article says so). Backup failed once (unsourced Mac-update FAQ claim, hero licence unconfirmed) and passed after one fix round. No prices in either.
 - Back-links added in the Duo eSIM, data-breach, iPhone storage and battery-health articles. Backlog: new ideas #38 (Android backup) and #39 (Windows file backup).
 - Process note: Priya and Daniel had no shell; Max registered their stances on the topic board.
+
+## 2026-12-04 am
+- GO: Windows 11 PxHlpa64.sys boot-loop known issue (news, half) and Find My / Find Hub setup (fix-guide). Daniel backed boot-loop as top pick (only forum results on SERP); Grace backed both with constraints (dated, prevention first, Microsoft's commands verbatim, no disabling VBS/BitLocker).
+- KILL: Windows 11 Storage Sense and Windows file backup (Priya conceded; Microsoft pages own SERP, no source opened, ESU overlap). HOLD: Android backup (Grace opposed: Samsung menus, reset risk). Leo not needed (no prices).
+- Both articles failed Grace once (hero licence unconfirmed; swapped source titles, unsourced police line, Apple erase wording, no when-to-get-help) and passed on re-check.
+- Action: re-check Microsoft's status for the PxHlpa64 article; update or retire when the fix ships.
+- Process note: Priya, Daniel and Grace had no shell in some rounds; Max registered stances on the topic board.

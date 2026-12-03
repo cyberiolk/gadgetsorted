@@ -23,3 +23,5 @@ _One primary keyword per URL. Check here before briefing anything new._
 | set up child iphone screen time ios 27 | /phones/child-iphone-setup-ios-27-screen-time/ | both | published |
 | transfer authenticator app to new phone | /software/transfer-authenticator-app-to-new-phone/ | both | published |
 | iphone backup icloud vs computer | /phones/iphone-backup-icloud-vs-computer/ | both | published |
+| set up find my iphone find hub android | /phones/set-up-find-my-find-hub-lost-phone/ | both | published |
+| windows 11 pxhlpa64.sys not starting | /software/windows-11-pxhlpa64-driver-boot-loop/ | both | published |

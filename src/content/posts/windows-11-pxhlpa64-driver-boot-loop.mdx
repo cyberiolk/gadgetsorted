@@ -1,0 +1,103 @@
+---
+title: "Windows 11 PxHlpa64.sys Problem: Check Your PC and Recover"
+description: "Old Roxio, Corel, Sonic or Photoshop Elements 9 software can stop Windows 11 starting after KB5127936. Check your driver and how to recover."
+pubDate: 2026-12-04
+updatedDate: 2026-12-04
+type: news
+category: software
+region: both
+tags: [windows-11, windows-update, kb5127936, bitlocker, recovery]
+appliesTo: ["Windows 11"]
+targetKeyword: "windows 11 pxhlpa64.sys not starting"
+faq:
+  - q: "How do I check my PxHlpa64.sys version?"
+    a: "Go to C:\\Windows\\System32\\drivers, right-click PxHlpa64.sys, select Properties, then the Details tab. Microsoft says version 3.1.16 or earlier is affected, and 3.1.17 or later is not."
+  - q: "Is this fixed yet?"
+    a: "As of 4 December 2026, Microsoft's Windows 11 26H2 release-health page lists it as Confirmed, not Resolved. Check that page for the latest status."
+  - q: "Do I need to uninstall KB5127936?"
+    a: "Microsoft's guidance doesn't tell you to. It says to update or remove the old software, then run Windows Update."
+sources:
+  - title: "Microsoft Learn: Windows 11, version 26H2 known issues and notifications"
+    url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
+  - title: "Microsoft Support: KB5127936"
+    url: "https://support.microsoft.com/help/5127936"
+  - title: "Microsoft Support: Windows Recovery Environment"
+    url: "https://support.microsoft.com/windows/experience/backup-recovery/windows-recovery-environment"
+heroImage: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1600&q=80"
+heroAlt: "An open MacBook Air on a wooden desk"
+heroSource: unsplash
+heroCredit: "Howard Bouchevereau / Unsplash"
+heroCreditUrl: "https://unsplash.com/@howardbouchevereau?utm_source=gadgetsorted&utm_medium=referral"
+heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
+---
+
+Some Windows 11 PCs with old disc-burning software might not start after the KB5127936 update. As of 4 December 2026, Microsoft lists this as Confirmed. Check your driver version first, then update or remove the old software before you install updates.
+
+## Who is affected
+
+Microsoft's release-health page says the problem needs all of these:
+
+- Adobe Photoshop Elements 9 or older, or older Roxio, Corel or Sonic disc-burning software
+- A PxHlpa64.sys driver at version 3.1.16 or earlier (3.1.17 and later are not affected)
+- Virtualization-based security (VBS) turned on
+- Windows updates released on or after 28 October 2026 (KB5127936)
+- Windows 11 24H2, 25H2, 26H1 or 26H2
+
+Microsoft says a resolution is "planned to be released in the coming days." Those are Microsoft's words, and we can't give you a date.
+
+## Check and prevent first
+
+1. Open **C:\Windows\System32\drivers**, right-click **PxHlpa64.sys** and select **Properties > Details**.
+2. If the version is 3.1.16 or earlier, update the software that installed it. Microsoft says that should install a compatible driver.
+3. No longer use the software? Uninstall it in **Settings > Apps > Installed apps**, then restart.
+4. Go to **Settings > Windows Update**, select **Check for updates** and install what's offered.
+
+Not on 26H2 yet? Our guide to [moving to Windows 11 26H2](/software/windows-11-24h2-end-of-updates-move-to-26h2/) covers the steps. Check the driver before you update.
+
+## What you might see
+
+| What happens | What it likely means | What to do |
+|---|---|---|
+| Windows starts normally, and you have none of the old software | Not affected as Microsoft describes it | Nothing |
+| Windows starts, old software installed | At risk | Do the checks above |
+| Restarts repeatedly, stops at the Windows logo, or opens Automatic Repair or the recovery screen | Matches Microsoft's description | Recovery steps below |
+
+## If Windows won't start
+
+<Callout type="warning" title="Before you start">
+If your PC uses BitLocker Device Encryption, you might be asked for the recovery key. Find it first, from another device. The drive Windows lives on may also have a different letter in recovery (D: or E: instead of C:), so don't assume.
+</Callout>
+
+Based on Microsoft's documentation, here's the order:
+
+1. Open the [Windows Recovery Environment](https://support.microsoft.com/windows/experience/backup-recovery/windows-recovery-environment). Microsoft's recovery page says interrupting startup twice with the power button brings up Automatic Repair on the third start, then choose **Advanced options**.
+2. Select **Troubleshoot > Advanced options > Command Prompt**.
+3. Find the right drive by running this. It only displays commands and changes nothing:
+
+```
+for %d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do @if exist %d:\Windows\System32\drivers\PxHlpa64.sys echo ren %d:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
+```
+
+4. Copy the line it prints for your Windows drive and run it. Microsoft's example:
+
+```
+ren D:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
+```
+
+`ren` means rename. Nothing is deleted. Windows just stops loading the driver at startup.
+
+5. Type `exit`, press Enter, then select **Continue**.
+
+Once Windows starts, check the version of PxHlpa64.sys.old and update or remove the software, as in the section above.
+
+## When to stop and get help
+
+- It asks for a BitLocker key you can't find.
+- The first command shows nothing. Microsoft says the workaround doesn't apply then, and to contact Microsoft Support.
+- A command errors, or Windows still won't start after **Continue**.
+- It's a work or school PC. Ask your IT team.
+- You aren't comfortable in Command Prompt.
+
+Also see [what to check now the Secure Boot certificates have expired](/software/secure-boot-certificates-expired-what-to-check/).
+
+Status checked 4 December 2026 against Microsoft's release-health page.
