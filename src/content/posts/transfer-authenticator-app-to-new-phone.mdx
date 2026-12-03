@@ -1,0 +1,163 @@
+---
+title: "Transfer Your Authenticator App to a New Phone Without Lockouts"
+description: "Moving to a new phone? Check your authenticator app's backup or transfer option, move your codes, test every login, then wipe the old phone."
+pubDate: 2026-12-03
+type: fix-guide
+category: software
+region: both
+tags: [authenticator, two-factor, microsoft-authenticator, google-authenticator, new-phone, account-security]
+difficulty: Medium
+timeRequired: "30-90 minutes"
+appliesTo: ["Microsoft Authenticator (iOS and Android)", "Google Authenticator (Android)"]
+toolsNeeded: ["Old phone (working)", "New phone", "Wi-Fi", "Account passwords"]
+targetKeyword: "transfer authenticator app to new phone"
+faq:
+  - q: "Can I transfer Microsoft Authenticator to a new phone?"
+    a: "Yes, if backup was on before you moved. Microsoft's pages say the backup restores one-time password codes, but only to the same device type, and work or school accounts only restore the account name, so you sign in again. Keep the old phone until you've tested your sign-ins."
+  - q: "Will my codes come across when I restore my phone from a backup?"
+    a: "Don't assume so. Microsoft's pages say its Authenticator backup needs its own setting turned on (on iPhone, the Authenticator toggle under Saved to iCloud). Check each app before you wipe the old phone, then test the codes on the new one."
+  - q: "What if I lost my old phone and never turned on backup?"
+    a: "You'll need to recover each account through its own site. Google's page says that if codes weren't synced, you visit each site where you set up Authenticator, remove the codes, and relink your new device. That can be slow, so start with your email and main accounts."
+  - q: "Can I move codes from iPhone to Android, or the reverse?"
+    a: "Not with Microsoft Authenticator's backup. Microsoft says a backup made on iOS can't be restored on Android. The safe route is to re-register each account on the new phone while the old one still works."
+  - q: "How do I know it worked?"
+    a: "Sign in to each account on a fresh browser or device and use the code from the new phone. Don't wipe the old phone until every important account has passed that test."
+sources:
+  - title: "Microsoft Support: Back up your accounts in Microsoft Authenticator"
+    url: "https://support.microsoft.com/account-billing/back-up-your-accounts-in-microsoft-authenticator-bb939936-7a8d-4e88-bc43-49bc1a700a40"
+  - title: "Microsoft Support: Restore account credentials from Microsoft Authenticator"
+    url: "https://support.microsoft.com/en-au/account-billing/restore-account-credentials-from-microsoft-authenticator-ce53096e-1e1c-4840-9e32-1618bc33cd43"
+  - title: "Microsoft Learn: Transfer Microsoft Authenticator to a new phone"
+    url: "https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-transfer-authenticator-new-phone"
+  - title: "Google Account Help: Get verification codes with Google Authenticator"
+    url: "https://support.google.com/accounts/answer/1066447?hl=en&co=GENIE.Platform%3DAndroid"
+heroImage: "https://images.unsplash.com/photo-1784969301355-502222cb4703?auto=format&fit=crop&w=1600&q=80"
+heroAlt: "Two hands each holding a smartphone, both screens showing the same content"
+heroSource: unsplash
+heroCredit: "Amanz / Unsplash"
+heroCreditUrl: "https://unsplash.com/@amanz?utm_source=gadgetsorted&utm_medium=referral"
+heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
+---
+
+Don't wipe, reset or trade in your old phone yet. First check whether your authenticator app has a backup or transfer option (Microsoft Authenticator uses cloud backup, Google Authenticator syncs through your Google Account), move the codes, then test every login on the new phone. If a code doesn't work on the new phone, the old phone is your way back in.
+
+<Callout type="warning" title="Lockout risk">
+Keep the old phone working until every account has been tested on the new one. Microsoft's own guidance says to complete the transfer before you erase, trade in or recycle your old phone, and to keep it until you can sign in to the accounts you use most. Restoring a general phone backup is not the same as moving your codes, so don't rely on it.
+</Callout>
+
+## Which app are you using?
+
+| App | Backup or transfer? | What to do | Source |
+|---|---|---|---|
+| Microsoft Authenticator (personal and third-party accounts) | Yes, cloud backup, same device type only | Turn on backup on the old phone, restore on the new one | Microsoft Support |
+| Microsoft Authenticator (work or school accounts) | Only the account name is restored | Sign in and register again on the new phone | Microsoft Support, Microsoft Learn |
+| Google Authenticator signed in to a Google Account | Yes, codes sync | Sign in with the same Google Account on the new phone | Google Account Help |
+| Google Authenticator without an account | Yes, manual export and import | Export from the old phone, scan on the new one | Google Account Help |
+| Any other app | We haven't opened its vendor page | Check its own support page, or re-register each account | n/a |
+
+We only cover the apps whose official pages we opened. If you use a different app, check its vendor's help page before you do anything.
+
+## 1. Microsoft Authenticator, old phone still works
+
+Microsoft's pages say this backup covers the 30-second one-time password codes for personal Microsoft accounts and third-party accounts such as LinkedIn and Facebook. They say passwordless sign-in credentials are not backed up, and that work or school accounts keep only the account name.
+
+Backups work only on the same device type. Microsoft says a backup made on iOS can't be restored on Android.
+
+**Turn on backup on an iPhone:**
+
+1. Turn on iCloud Drive, iCloud Keychain and iCloud Backup.
+2. Go to **Apple Account > iCloud > Saved to iCloud**, search for **Authenticator** and turn on its toggle.
+
+**Turn on backup on Android:**
+
+1. Open Microsoft Authenticator, open the menu and tap **Settings**.
+2. Turn on **Cloud Backup**.
+3. Select a Microsoft personal account to store the backup, then tap **OK**.
+
+<Callout type="info" title="Android change coming">
+Microsoft's backup page says that from January 2027 a Microsoft personal account will no longer be used to enable backup on Android, and that it will run through Google One instead. If you're reading this after that date, check the page for the current steps.
+</Callout>
+
+**Restore on the new phone (iPhone):** install Authenticator and open it. Microsoft says your backed-up codes and account names should appear. If an account says "Sign in to restore your account", tap **Sign in** on the **Accounts** screen, enter your password and confirm your email address or phone number. If your codes don't appear, Microsoft's page also describes a **Restore from backup** link, where you sign in with the personal Microsoft account used for the backup.
+
+**Restore on the new phone (Android):** the Microsoft restore page has an Android tab, but we couldn't read its steps, so we won't guess at them. Open the page and follow the Android tab.
+
+Microsoft recommends opening the app at least once on the old phone before you switch. Its iOS troubleshooting steps ask for version 6.8.33 or later. The Microsoft pages show no update date, so check that the menus match what you see.
+
+### Work or school accounts
+
+Microsoft Learn (page updated July 2026) says you only get the account name back. Open the account on the new phone and sign in again, and you might see "Sign in to add your account." If your organisation enforces passkeys, set up a passkey for the new phone before you remove the old device. If your IT admin doesn't allow self-service setup, contact them. Microsoft's page also notes that Entra ID admins can block third-party codes from being backed up.
+
+## 2. Google Authenticator, old phone still works
+
+Google's page says that if you're signed in to a Google Account in the app, your codes sync once you sign in on the new phone. Syncing needs version 6.0 or later on Android, or 4.0 or later on iOS.
+
+1. Install Google Authenticator on the new phone and tap **Get Started**.
+2. Sign in to the same Google Account. Your codes should sync.
+
+If you use the app without an account, Google describes a manual transfer on Android:
+
+1. On the new phone, install the app, tap **Get Started** and sign in to your Google Account.
+2. On the old phone, open the menu, go to **Transfer codes**, then **Export codes**, and verify with your screen lock when asked.
+3. Select the accounts to move and tap **Next**. You might get more than one QR code.
+4. On the new phone, open the menu, go to **Transfer codes**, then **Import codes**, and scan the QR code or codes.
+
+Google's page doesn't give iPhone export steps, so on an iPhone, use sync or re-register each account (next section).
+
+<Callout type="warning" title="Careful with deleting">
+Google says deleting a synced code also deletes it from every synced device. Don't clean up codes on the old phone until the new phone has been tested.
+</Callout>
+
+## 3. Re-register account by account
+
+This works for any app, including the ones we don't cover. For each service, sign in, add the new phone as an authenticator device in its security settings, then remove the old one once the new code works.
+
+Do the accounts that unlock other accounts first:
+
+1. Your email accounts, because password resets go there.
+2. Your Apple Account or Google Account.
+3. Your password manager.
+4. Banking and anything with money in it.
+5. Work, social and shopping accounts.
+
+Menu names differ from site to site, so follow each service's own help page.
+
+## 4. Old phone already gone or broken
+
+This is harder, and we'd rather say so plainly. A restore only works if backup or sync was turned on before the phone went. Microsoft's troubleshooting table lists "backup was enabled on the old phone" as a condition, and says the restore needs the same recovery account and the same device type.
+
+If you have no backup, you'll need to recover each account through its own site. Google's page says that if codes weren't synced, you visit every site where you set up Authenticator, remove the codes and relink your new device. If you can't sign in to a site at all, use that site's account recovery. Expect it to take longer than the steps above. We can't say how long, because it depends on the service.
+
+If the phone was lost or stolen, Google says to erase it remotely first (Google's guidance for Android, Apple's iCloud guidance for iPhone). If you can't, and your codes were synced, remove the device from your Google Account.
+
+If Microsoft's restore fails because you can't get into your iCloud account, Microsoft's page says to contact Apple Support. For any other restore failure, it says to add the accounts again.
+
+## 5. Test before you wipe
+
+Work through this list on the new phone, with the old phone still on and nearby:
+
+- [ ] Open the app and check every account you expect is listed.
+- [ ] Sign out and back in on your main email account using the new phone's code.
+- [ ] Do the same for your Apple Account or Google Account, your password manager and your bank.
+- [ ] Check for any account that shows a "sign in" or "action required" prompt, and finish it.
+- [ ] Work or school accounts: sign in again and confirm a code or approval comes through.
+- [ ] Accounts that use SMS codes: they depend on your SIM, not the app. If your number is moving too, see [switching to an eSIM-only iPhone](/phones/iphone-duo-esim-only-how-to-switch/).
+
+Only when every box is ticked should you wipe or trade in the old phone.
+
+## Common mistakes
+
+- **Wiping the old phone first.** It's the only place the codes are, until the new phone proves otherwise.
+- **Assuming a phone backup carries the codes.** Microsoft's iPhone backup needs its own **Authenticator** toggle turned on.
+- **Restoring across platforms.** Microsoft says iOS backups don't restore on Android.
+- **Trading in the phone early.** Microsoft says to finish the transfer before you trade in or recycle the old phone. Test first.
+- **Forgetting SMS accounts.** A new SIM or eSIM changes how those codes arrive.
+- **Saving QR codes as screenshots.** This is our judgement, not a vendor's rule: a QR code is effectively the secret behind your codes, so don't leave copies in your photo library.
+
+## When to stop and get help
+
+If you're locked out of a work or school account, contact your IT admin or help desk. If you're locked out of a bank, contact the bank using the number on your card or its official site. If you think someone else got into your accounts, see our guide on what to do after a [data breach notice](/software/got-a-data-breach-notice-what-to-do/), and change passwords from a device you trust.
+
+<Callout type="tip" title="Last checked">
+Steps are based on the Microsoft and Google support pages as opened on 2026-12-03. We haven't run these apps on a phone ourselves. Menu names change, so if your screen differs, trust the vendor's current page.
+</Callout>

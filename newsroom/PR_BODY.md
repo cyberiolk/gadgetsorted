@@ -1,5 +1,5 @@
-- **Two new iPhone how-tos:** Siri AI "Excluded Apps" privacy settings (iOS 27.2) and setting up a child's iPhone with iOS 27 Screen Time. Both are sourced from Apple's own support pages.
-- **Why:** Apple's iOS 27 notes show fresh demand, there's little step-by-step competition, and gift season is coming for the child guide.
-- **QA:** Siri passed Grace first time. The child guide failed once (a misquoted Apple line) and passed after fixes. Both pass `check:content` and `build`.
-- **For your judgement:** neither article claims Siri AI is available in Australia, because Apple's pages don't say. Hero photos are credited at the photo-page level.
-- **Killed or held:** passkeys and fake shopping sites killed. iPhone backup is held for next time.
+- **New:** "Move your authenticator app to a new phone" (/software/). Warns not to wipe the old phone first. Uses Microsoft and Google help pages. Passed fact-check first time.
+- **New:** "iPhone backup: iCloud or computer?" (/phones/). Apple-sourced comparison. Passed after one fix round (an unsourced claim and an unconfirmed photo licence).
+- Back-links added in four older articles (Duo eSIM, data breach, iPhone storage, battery health).
+- **Unsure:** Microsoft's Android restore steps were unreadable, so the article says so and points to Microsoft. No prices in either (Apple plan prices not fetched). The hero photos are worth a glance.
+- Backlog now has Find My/Find Hub, Storage Sense, plus new ideas for Android backup and Windows file backup.

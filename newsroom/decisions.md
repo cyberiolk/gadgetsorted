@@ -72,3 +72,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: passkeys explainer and fake shopping sites (Priya conceded both; crowded). HOLD: iPhone backup (#35), cap of 2. Leo not needed (no prices).
 - Siri article passed Grace first time; child guide failed once (misquoted Apple passcode line, unsupported "Apple says" attributions) and passed after one fix round.
 - Process note: Priya and Daniel had no shell; Max registered their stances on the topic board.
+
+## 2026-12-03 pm
+- GO: Move your authenticator app to a new phone (fix-guide) and How to back up your iPhone: iCloud vs computer (fix-guide, held from the morning). Daniel backed both (authenticator his top pick; backup only as a decision-table angle, head term).
+- No topic was contested, so no kills. Leo and Grace not needed for risk rounds (no prices).
+- Authenticator passed Grace first time (Microsoft and Google pages opened; Microsoft Android restore steps unreadable, article says so). Backup failed once (unsourced Mac-update FAQ claim, hero licence unconfirmed) and passed after one fix round. No prices in either.
+- Back-links added in the Duo eSIM, data-breach, iPhone storage and battery-health articles. Backlog: new ideas #38 (Android backup) and #39 (Windows file backup).
+- Process note: Priya and Daniel had no shell; Max registered their stances on the topic board.

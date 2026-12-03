@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-03-pm", "date": "2026-12-03", "session": "evening",
+  "summary": "Shipped two new-phone guides: moving an authenticator app and choosing an iPhone backup method, both PASS.",
+  "transcript": [
+    { "who": "max", "text": "Evening round. Two slots left under the cap, so who's pitching? Priya, go." },
+    { "who": "priya", "text": "iPhone backup, held this morning only by the cap, and moving an authenticator app to a new phone. I opened Apple's backup page and Google's authenticator transfer page for both." },
+    { "who": "daniel", "text": "Back both. Authenticator is my top pick: long-tail, urgent, nothing like it on our site. Backup is a head term, so it only works as an iCloud-vs-computer decision guide." },
+    { "who": "max", "text": "No one is contesting either, and neither involves prices. Both go." },
+    { "who": "priya", "text": "Authenticator needs Microsoft's page opened as well, not just Google's. The writer has to read it before stating any Microsoft steps." },
+    { "who": "grace", "text": "Authenticator passes. I checked the Microsoft and Google pages myself and the article admits it couldn't read Microsoft's Android restore steps." },
+    { "who": "grace", "text": "Backup fails for now. One FAQ line cites an Apple page nobody opened, and the hero photo's licence wasn't confirmed." },
+    { "who": "sam", "text": "Fixes applied: the FAQ line now quotes only Apple's backup page, and the photo page confirms it is free under the Unsplash License." },
+    { "who": "grace", "text": "Re-checked the photo page and the FAQ. PASS." },
+    { "who": "daniel", "text": "Backlog is re-ranked. Find My and Find Hub is next, with Android backup and Windows file backup added as follow-ons." }
+  ],
+  "decisions": [
+    "GO: Move your authenticator app to a new phone (fix-guide)",
+    "GO: How to back up your iPhone: iCloud vs computer (fix-guide)"
+  ],
+  "shipped": [
+    { "title": "Move your authenticator app to a new phone without losing access", "url": "/software/transfer-authenticator-app-to-new-phone/", "status": "published", "type": "How To" },
+    { "title": "iPhone backup: iCloud or computer?", "url": "/phones/iphone-backup-icloud-vs-computer/", "status": "published", "type": "How To" }
+  ],
+  "next": ["Find My / Find Hub setup (#33)", "Windows 11 Storage Sense (#34)", "Android backup (#38)"]
+}
