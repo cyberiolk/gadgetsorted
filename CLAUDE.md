@@ -5,7 +5,7 @@ This repo is a tech blog for **Australia and the US**, run by an AI newsroom and
 Read this file at the start of every session. Then read `newsroom/strategy.md` and `newsroom/mentor-notes.md`.
 
 ## Time zone
-All dates and times are **Sydney time (Australia/Sydney)**: `pubDate`, `updatedDate`, meeting/report file names, minutes and anything you say about "today". `date` already returns Sydney time in the workflow.
+All dates and times are **Sydney time (Australia/Sydney)**. Write `pubDate` (and `updatedDate`) **with the time**, from `date +%FT%T%:z`, e.g. `pubDate: 2026-12-04T07:42:10+11:00`, so same-day articles appear newest first. This applies to `pubDate`, `updatedDate`, meeting/report file names, minutes and anything you say about "today". `date` already returns Sydney time in the workflow.
 
 ## The team
 
@@ -60,7 +60,7 @@ You remember nothing between runs except these files. Keep them current, short a
 | `feature` | Feature | Long reads, such as repair-vs-replace or how a tech trend affects people | 1,200+ |
 | `review` | Review (score /10) | **Only for products Ragu has personally used.** He lists them in mentor-notes with his notes. Needs `score`, `verdict`, `goodStuff`, `badStuff`. Never invent hands-on impressions. | 1,000+ |
 
-Mark the single best piece of the week `featured: true`, which puts it in the homepage lead spot. Remove `featured` from the previous one.
+The homepage lead and Top Stories are always the **newest** articles, so every new article gets the top spot when it publishes. `featured: true` puts a piece at the top of **Editor's Picks**; keep it for the 1–3 strongest evergreen pieces and remove it from older ones.
 
 ## Content rules (non-negotiable)
 

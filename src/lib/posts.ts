@@ -21,6 +21,11 @@ export async function getPublished() {
   return all.sort((a, b) => lastUpdated(b).valueOf() - lastUpdated(a).valueOf());
 }
 
+/** Newest published first. Same-day posts are ordered by publish time, then by last update. */
+export function byNewest(a: Post, b: Post) {
+  return b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || lastUpdated(b).valueOf() - lastUpdated(a).valueOf();
+}
+
 export function lastUpdated(post: Post) {
   return post.data.updatedDate ?? post.data.pubDate;
 }

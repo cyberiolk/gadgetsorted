@@ -3,21 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Story from '../components/Story.astro';
 import Score from '../components/Score.astro';
 import AdSlot from '../components/AdSlot.astro';
-import { getPublished, isDealLive, postUrl, formatPrice, type Post } from '../lib/posts';
+import { getPublished, isDealLive, postUrl, formatPrice, byNewest, type Post } from '../lib/posts';
 import { SITE } from '../site.config';
 
-const posts = await getPublished();
+// Home page = newest first (by publish date/time), so it changes every time the newsroom publishes.
+const posts = (await getPublished()).sort(byNewest);
 const used = new Set<Post>();
 const take = (list: Post[], n: number) => { const out = list.filter((p) => !used.has(p)).slice(0, n); out.forEach((p) => used.add(p)); return out; };
+const withImage = (p: Post) => !!p.data.heroImage;
 
-const lead = take(posts.filter((p) => p.data.featured), 1)[0] ?? take(posts, 1)[0];
+// Lead: the newest article with a photo. Top Stories: the next newest. Editor's Picks: articles marked
+// `featured` plus other strong pieces not already shown above, so nothing repeats in the top section.
+const lead = take(posts.filter((p) => p.data.type !== 'news' && withImage(p)), 1)[0] ?? take(posts, 1)[0];
 const top = take(posts.filter((p) => p.data.type !== 'news'), 4);
-const picks = posts.filter((p) => p.data.featured && p !== lead).concat(posts.filter((p) => !p.data.featured)).filter((p) => p !== lead).slice(0, 5);
+const picks = take([...posts.filter((p) => p.data.featured), ...posts.filter((p) => ['buying-guide', 'comparison', 'feature', 'explainer'].includes(p.data.type)), ...posts], 5);
 const reviews = posts.filter((p) => p.data.type === 'review').slice(0, 4);
 const features = posts.filter((p) => p.data.type === 'feature' || p.data.type === 'explainer').slice(0, 2);
 const deals = posts.filter((p) => p.data.type === 'deal' && isDealLive(p)).slice(0, 4);
 const howto = posts.filter((p) => p.data.type === 'fix-guide').slice(0, 4);
-const latest = posts.filter((p) => p !== lead).slice(0, 14);
+const latest = posts.filter((p) => !used.has(p)).slice(0, 14);
 
 const bestPrice = (p: Post) => p.data.products.flatMap((x) => x.prices).filter((x) => x.price > 0)[0];
 const sameAs = Object.values(SITE.social).filter(Boolean);
