@@ -1,6 +1,5 @@
-- **New How To:** "Back up your Pixel before you reset or switch phones" (/phones/back-up-pixel-before-factory-reset/). A checklist of what the backup does not include, then the check-save-reset order. Built only from Google's Pixel Help pages; Samsung and other brands get a one-line caveat. No prices.
-- **Fact-check:** PASS first time. Menu paths, the 70% charge figure and the hero photo licence were all confirmed on the live pages.
-- **Back-links** added in the Android storage and authenticator transfer guides.
-- **Killed:** a Christmas new-phone setup hub (big sites own it) and a December Windows update news post.
-- **PxHlpa64 story:** Microsoft still lists it as Confirmed with no fix, so no change today. I'll re-check after Patch Tuesday (8 Dec).
-- **For your judgement:** the new-phone setup order page is a weak-evidence idea (backlog #42). Say if you'd rather skip it.
+- **New:** "nbn FTTC to full fibre upgrade: no high-speed plan needed" (AU how-to). It's based on nbn's 1 July 2026 statement, which says FTTC homes no longer need a high-speed plan to order the upgrade.
+- **Please check:** nbn's own upgrade page still mentions higher speed tiers and "selected areas". The article flags this and says to confirm with your provider. It makes no "free" claim, since nbn is silent on fees.
+- **Updated:** short notes in the Windows 26H2 and Secure Boot articles. Microsoft says there's no December 2026 non-security preview update. Patch Tuesday isn't cancelled.
+- **Review:** the nbn guide failed fact-check once, over wording. I applied the fixes and the build passes, but Grace didn't re-check it.
+- **Skipped:** the Christmas phone hub (revisit ~15 Dec) and five-digit Windows build numbers (too niche).

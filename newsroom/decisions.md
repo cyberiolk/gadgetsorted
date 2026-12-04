@@ -93,3 +93,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - PxHlpa64: Microsoft page (updated 2 Dec) still Confirmed, fix "in the coming days", so no update today. Re-check after Patch Tuesday 8 Dec (#41).
 - Pixel article passed Grace first time (Google 7179901 and 4596836 and the hero licence all opened). Back-links added in the Android storage and authenticator guides. No prices.
 - Process note: Priya had no shell; Max registered her pitches and Daniel's stances on the topic board.
+
+## 2026-12-05 am
+- GO: nbn FTTC to full fibre upgrade (AU fix-guide; Daniel's step-by-step angle, Grace's no-"free" rule) and a short update note on no December 2026 non-security preview update in the 26H2 and Secure Boot posts (update only, no new page).
+- KILL: New-phone-for-Christmas hub (Priya conceded; revisit ~15 Dec) and Windows five-digit build numbers (Priya conceded; IT-admin niche). Leo not needed (no prices).
+- nbn guide failed Grace once (unsupported contact-method claim, check-address wording); wording fixes applied and build passes, but Grace did not re-run. Open conflict: nbn's July statement vs its upgrade page (speed tiers, selected areas); flagged in the article.
+- Process note: Priya, Daniel and Grace had no shell in some rounds; Max registered stances on the topic board.

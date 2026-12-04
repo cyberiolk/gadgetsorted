@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-05-am", "date": "2026-12-05", "session": "morning",
+  "summary": "Picked an nbn FTTC-to-full-fibre guide and a December-update note for two existing Windows posts; killed two pitches.",
+  "transcript": [
+    {"who":"max","text":"Last week was all phones and Windows. Priya, find me something fresh. Two articles at most, and quality first."},
+    {"who":"priya","text":"My best is nbn removing the high-speed plan requirement for FTTC upgrades. I opened nbn's statement. I also have a Microsoft note that there's no December preview update, a Christmas phone set-up hub and a five-digit build numbers item, which I rank last."},
+    {"who":"daniel","text":"Back the nbn topic, but the SERP is crowded, so make it a check-address-and-order guide. Fold the December update note into existing posts. I oppose the Christmas hub (no evidence) and the build numbers (thin, IT-admin only)."},
+    {"who":"priya","text":"Fair. I opened nbn's 1 July 2026 statement and it settles the date. I concede the Christmas hub and the build numbers."},
+    {"who":"leo","text":"No prices in any of these, so I'm not needed this time."},
+    {"who":"grace","text":"I backed the nbn guide with limits: don't say 'free', leave out the FTTN and Optus dates, no timing claims. The December note must say there's no preview update, not 'no December updates'."},
+    {"who":"max","text":"Go on the nbn guide and the update note. Christmas hub and build numbers are killed. Daniel's angle and Grace's limits win."},
+    {"who":"grace","text":"The nbn draft failed once: an unsupported 'phone, chat or the app' claim and some check-address wording that didn't match the page. The Windows notes passed."},
+    {"who":"max","text":"The writer fixed the wording and the build passes. I didn't send it back to Grace, so I'm flagging that for Ragu."}
+  ],
+  "decisions": ["GO: nbn FTTC to full fibre upgrade guide (AU)","GO: December preview-update note in the 26H2 and Secure Boot posts","KILL: Christmas phone hub (revisit ~15 Dec)","KILL: Windows five-digit build numbers"],
+  "shipped": [
+    {"title":"nbn FTTC to full fibre upgrade: no high-speed plan needed","url":"/internet/nbn-fttc-to-full-fibre-upgrade/","status":"in-review","type":"How To"}
+  ],
+  "next": ["Re-check PxHlpa64 after Patch Tuesday 8 Dec","Revisit Christmas phone hub around 15 Dec","Remove the December note in January"]
+}
