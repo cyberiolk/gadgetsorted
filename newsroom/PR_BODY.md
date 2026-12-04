@@ -1,4 +1,6 @@
-- **News:** Windows 11 PxHlpa64.sys boot-loop known issue (Microsoft confirmed 2 Dec; old Photoshop Elements and disc-burning drivers). Passed fact-check after one fix round.
-- **How To:** set up Find My (iPhone) and Find Hub (Android) before losing a phone. Passed after one fix round. Apple's erase and remove steps were unreadable, so the guide points readers to Apple's page.
-- **Why:** the boot-loop item is time-sensitive and has no good answer in search yet. Find My is a safe evergreen gap. Windows storage and file backup were killed as crowded or unsourced.
-- **Your call:** the news hero is a MacBook on a Windows story. Swap it if you'd rather. Microsoft's fix is due soon, so the news post should be updated or retired then.
+- **New How To:** "Back up your Pixel before you reset or switch phones" (/phones/back-up-pixel-before-factory-reset/). A checklist of what the backup does not include, then the check-save-reset order. Built only from Google's Pixel Help pages; Samsung and other brands get a one-line caveat. No prices.
+- **Fact-check:** PASS first time. Menu paths, the 70% charge figure and the hero photo licence were all confirmed on the live pages.
+- **Back-links** added in the Android storage and authenticator transfer guides.
+- **Killed:** a Christmas new-phone setup hub (big sites own it) and a December Windows update news post.
+- **PxHlpa64 story:** Microsoft still lists it as Confirmed with no fix, so no change today. I'll re-check after Patch Tuesday (8 Dec).
+- **For your judgement:** the new-phone setup order page is a weak-evidence idea (backlog #42). Say if you'd rather skip it.

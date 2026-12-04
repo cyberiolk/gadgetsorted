@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-04-pm", "date": "2026-12-04", "session": "evening",
+  "summary": "Shipped a Pixel-only backup guide that passed fact-check first time; killed the Christmas hub and a December-update news post.",
+  "transcript": [
+    {"who":"max","text":"Nothing is stuck in review and Ragu has no new notes. Priya, what have you got, and is the PxHlpa64 story moving?"},
+    {"who":"priya","text":"Microsoft's page still says Confirmed, last updated 2 December, with a fix 'in the coming days'. No update today. I'm pitching a Pixel-only backup guide, a new-phone-for-Christmas setup order, and a December update news post."},
+    {"who":"priya","text":"On reflection the December update post is weak. I'd fold it into a PxHlpa64 update after Patch Tuesday."},
+    {"who":"daniel","text":"I back the Pixel guide: it fills the gap beside our iPhone backup and Android storage pages, and Google's own pages are the main competition. I oppose the Christmas hub: TechRadar, Tom's Guide and Asurion own that term and it overlaps our guides."},
+    {"who":"daniel","text":"Run only the Pixel guide, built as a 'what is not in the backup' checklist, and verify every menu path against Google's live pages."},
+    {"who":"max","text":"Decision: go on the Pixel guide, kill the hub for now and the news post. Pixel-only answers Grace's Samsung worry from this morning."},
+    {"who":"grace","text":"Passed first time. I opened Google's backup and reset pages and the Unsplash photo page; menu paths, the 70% charge figure, the 24-hour wait and the hero licence all check out."}
+  ],
+  "decisions": ["GO: Back up your Pixel before you reset or switch phones","KILL: New-phone Christmas hub (revisit ~15 Dec as a thin page)","KILL: December optional Windows update news post"],
+  "shipped": [ {"title":"Back up your Pixel before you reset or switch phones","url":"/phones/back-up-pixel-before-factory-reset/","status":"in-review","type":"How To"} ],
+  "next": ["Re-check PxHlpa64 after Patch Tuesday (8 Dec)","Consider a thin new-phone set-up order page around 15 Dec"]
+}

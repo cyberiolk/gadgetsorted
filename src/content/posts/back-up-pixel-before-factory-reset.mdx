@@ -1,0 +1,135 @@
+---
+title: "Back Up Your Pixel Before a Factory Reset: What Is Not Saved"
+description: "Check your Pixel backup before a factory reset: where to look, what Google does not back up, and what to save yourself first."
+pubDate: 2026-12-04T17:19:40+11:00
+type: fix-guide
+category: phones
+region: both
+tags: [pixel, backup, factory-reset, android, trade-in]
+difficulty: Easy
+timeRequired: "20-40 minutes"
+appliesTo: ["Google Pixel phones (steps follow Google Pixel Help pages as opened on 4 Dec 2026; Pixel 9 and later has an extra restore route)"]
+toolsNeeded: ["Pixel phone", "Wi-Fi", "Google Account password and screen lock PIN"]
+targetKeyword: "back up pixel before factory reset"
+faq:
+  - q: "Does a Pixel backup include photos?"
+    a: "Google's Pixel Help page says photos, videos and contacts sync to their own services, separate from the device backup. Open Google Photos and confirm your recent photos show there before you reset."
+  - q: "How do I check when my Pixel last backed up?"
+    a: "On the phone, go to Settings > Google services > Backup and look under Backup details. In a browser, go to drive.google.com, then Storage > Backups, which lists each device's backup and when it was last modified."
+  - q: "Will a factory reset delete my Google Account backup?"
+    a: "The reset itself isn't what Google warns about. Google's reset page says removing your Google Account from the phone deletes your backup, so don't remove the account first. Use the Erase all data option in Settings instead."
+  - q: "How long does a Pixel factory reset take, and what battery do I need?"
+    a: "Google says it can take up to an hour and tells you to charge to at least 70% first. You also need Wi-Fi or mobile data afterwards so you can sign in to your Google Account."
+  - q: "Does my authenticator app move across automatically?"
+    a: "Don't assume so. Google's Pixel pages don't say authenticator codes are in the device backup. Each app has its own backup or transfer option, so follow our authenticator transfer guide before you wipe the phone."
+sources:
+  - title: "Google Pixel Help: Back up or restore data on your Pixel device"
+    url: "https://support.google.com/pixelphone/answer/7179901"
+  - title: "Google Pixel Help: How to factory reset your Google Pixel phone"
+    url: "https://support.google.com/pixelphone/answer/4596836"
+  - title: "Google Account Help: How to recover your Google Account or Gmail"
+    url: "https://support.google.com/accounts/answer/7682439"
+heroImage: "https://images.unsplash.com/photo-1593733925160-6f78dc0be8b6?auto=format&fit=crop&w=1600&q=80"
+heroAlt: "A person in a white long-sleeve top holding a black smartphone in both hands"
+heroSource: unsplash
+heroCredit: "Kelli McClintock / Unsplash"
+heroCreditUrl: "https://unsplash.com/@kelli_mcclintock?utm_source=gadgetsorted&utm_medium=referral"
+heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
+---
+
+Open **Settings > Google services > Backup** and check the Backup details before you do anything else. Then save what the backup doesn't carry (photos, contacts and Timeline have their own settings, and authenticator codes need their own transfer), confirm your Google Account password and screen lock, and only then reset. If the backup is missing or old, don't reset yet.
+
+<Callout type="warning" title="A reset erases everything">
+Google's reset page says a factory reset erases everything on the phone. Apps and their data are uninstalled, and only data saved to your Google Account can be restored. It also says removing your Google Account from the phone deletes its backup, so never do that first. Charge to at least 70% (Google's figure), and if you changed your Google password recently, Google says to wait 24 hours before resetting.
+</Callout>
+
+## Step 1: check your backup exists
+
+This is the easiest and safest step, and it changes nothing on your phone.
+
+**On the phone:** open **Settings > Google services > Backup**. Under **Backup details**, review what's listed as backed up. Google's page uses this path, and it also mentions **Settings > System > Backup > Account storage** for choosing which Google Account holds the backup. Menu labels differ between Android versions, so if one doesn't match, use the search box at the top of Settings and search "Backup".
+
+**In a browser:** go to drive.google.com, then **Storage > Backups**. Google says this lists each device's backup and when it was last modified. If the date is old or your Pixel isn't there, stop and sort that out first.
+
+Google's page doesn't give "turn on backup" steps, so we won't invent any. If Backup details is empty or you can't find the setting, see "When to stop" below.
+
+## What is not in the backup
+
+Google's backup page says photos, videos and contacts sync to their own services, separate from the device backup. Use this table as your gate. Anything marked "check" isn't something we can confirm from Google's pages, so look at your own Backup details screen.
+
+| Item | Where it lives | What to do before you reset |
+|---|---|---|
+| Photos and videos | Their own service (Google's page says they sync separately) | Open Google Photos and confirm recent photos appear there |
+| Contacts | Their own service | Confirm they show in your Google Account contacts |
+| Timeline (Google Maps) | Separate opt-in, per device | Turn on Timeline backup if you want it (see below) |
+| Authenticator codes | The app's own backup or sync | Follow our guide to [transfer your authenticator app](/software/transfer-authenticator-app-to-new-phone/) |
+| Apps and app data | Google says they're uninstalled by a reset | Check what Backup details lists; sync or export anything important inside the app |
+| Anything else (downloads, files you saved locally) | Check on your phone | If it isn't listed in Backup details, copy it somewhere safe yourself |
+
+### Timeline
+
+Google says Timeline backup is opt-in for each device, it needs auto-delete turned off first, and changes can take a few days to appear in a backup. Google's steps:
+
+1. Open **Maps**, tap your profile picture, then **Your Timeline > More > Location & privacy settings**.
+2. Under Location settings, tap **Auto-delete Timeline** and choose **Don't auto-delete activity**.
+3. Back in **Your Timeline**, tap the cloud icon at the top right, turn on **Backup**, then tap **Turn on**.
+
+Because of the delay, do this days before a planned reset, not minutes before.
+
+## Step 2: free up space or sort files first
+
+If your storage is full, sort that out before you worry about backup size. Our guide to [free up Android storage](/phones/android-storage-full-what-to-delete/) covers the safe order. Confirm your photos are backed up before you delete anything on the phone.
+
+## Step 3: think about Find Hub
+
+A wiped phone is a different case from a lost one. Our guide to [set up Find Hub](/phones/set-up-find-my-find-hub-lost-phone/) says Google warns that a factory reset permanently deletes data on the device, and that afterwards the device no longer appears in Find Hub. Google's reset page also says a remote reset needs the phone to be online with Find My Device turned on. For a phone you still have in your hand, use the Settings reset in Step 5.
+
+## Step 4: confirm your account details work
+
+Google's reset page says you need three things after the reset:
+
+1. **Your Google Account username.** It's under **Settings > Passwords & accounts**.
+2. **Its password.** Google says to confirm it by signing in to that account on another device.
+3. **Your screen lock** (PIN, pattern or password), if you've set one.
+
+Google says restoring data requires entering your security info, which shows that you or someone you trust did the reset. If you don't know the password, don't reset. Use Google's [account recovery page](https://support.google.com/accounts/answer/7682439) first. It says to start recovery, answer the questions as accurately as you can, then set a new password. Then wait 24 hours before you reset, as Google's reset page advises.
+
+## Step 5: reset, then restore
+
+Do this only when Steps 1 to 4 pass. For trade-ins, Google says to use this Settings route.
+
+1. Open **Settings**.
+2. Tap **System > Reset options > Erase all data (factory reset)**.
+3. Tap **Erase all data**. If asked, enter your PIN and tap **Erase all data** again.
+4. When it finishes, restart the phone.
+
+Google says it can take up to an hour. Keep the phone plugged in or above 70%.
+
+**Restoring during setup:** Google's backup page says that on the "Set up Using Another Device" screen you tap **Skip**, connect to Wi-Fi, sign in to your Google Account, set up your PIN and unlock options, then pick your old device when asked to restore. Choose the data categories and tap **Restore**.
+
+**Pixel 9 and later, after setup:** Google says you can restore from only one previous device. Go to **Settings > Accounts & backup > Android Switch > Start**, scan the QR code on the old device, choose the data and tap **Copy**. To use a different source device, Google says to reset the Pixel first.
+
+<Callout type="tip" title="Can't use Settings?">
+Google's reset page also describes a Fastboot route if the screen doesn't work, and an Update and Software Repair tool at pixelrepair.withgoogle.com for Pixel 4a and later. It says that tool can update the software without a reset, but you still need to back up and restore your data.
+</Callout>
+
+## Moving to or from an iPhone
+
+This guide is about Pixel phones. If you're heading to an iPhone, or want to protect the one you have, see how to [back up an iPhone](/phones/iphone-backup-icloud-vs-computer/). For Samsung and other brands, menus differ, so use your phone maker's support page.
+
+## Common mistakes
+
+- **Resetting before checking the backup.** Look at Backup details and the Drive date first.
+- **Removing your Google Account first.** Google says this deletes the backup.
+- **Assuming photos are in the backup.** Google says they sync separately.
+- **Forgetting authenticator codes.** Move them and test every login before you wipe.
+- **Trading in before the restore works.** Make sure the new phone has what you need first. That's our advice, not a Google rule.
+- **Resetting straight after changing your Google password.** Google says wait 24 hours.
+
+## When to stop and get help
+
+Stop if Backup details shows nothing or an old date, if you can't remember your Google password, or if the phone won't start. For a forgotten password, use Google's account recovery page. If the phone won't boot or the Settings reset won't run, use Google's Pixel Help pages for Fastboot or the software repair tool. If those fail, contact Google support or a repair service.
+
+<Callout type="tip" title="Last checked">
+Steps are based on Google Pixel Help pages 7179901 and 4596836 as opened on 4 Dec 2026. We haven't run a reset on a Pixel ourselves. Menu names change, so if your screen differs, trust Google's current page.
+</Callout>

@@ -86,3 +86,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Both articles failed Grace once (hero licence unconfirmed; swapped source titles, unsourced police line, Apple erase wording, no when-to-get-help) and passed on re-check.
 - Action: re-check Microsoft's status for the PxHlpa64 article; update or retire when the fix ships.
 - Process note: Priya, Daniel and Grace had no shell in some rounds; Max registered stances on the topic board.
+
+## 2026-12-04 pm
+- GO: Back up your Pixel before you reset or switch phones (fix-guide, Pixel-only version of held #38). Daniel backed (gap beside iPhone backup and Android storage guides; Google pages own the SERP, medium difficulty). Pixel-only scope answers Grace's morning Samsung objection.
+- KILL: New-phone-for-Christmas hub (head term owned by big sites, overlaps our guides; revisit as thin order-of-steps page ~15 Dec, backlog #42) and "No December optional Windows update" news (Priya withdrew; fold into PxHlpa64 update).
+- PxHlpa64: Microsoft page (updated 2 Dec) still Confirmed, fix "in the coming days", so no update today. Re-check after Patch Tuesday 8 Dec (#41).
+- Pixel article passed Grace first time (Google 7179901 and 4596836 and the hero licence all opened). Back-links added in the Android storage and authenticator guides. No prices.
+- Process note: Priya had no shell; Max registered her pitches and Daniel's stances on the topic board.
