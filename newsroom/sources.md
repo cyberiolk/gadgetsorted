@@ -21,3 +21,4 @@ _Priya (trend scout) checks these first when looking for stories. Edited from th
 | yes | Apple Community | https://discussions.apple.com/ | community | Common Apple problems |
 | yes | ACCC Scamwatch | https://www.scamwatch.gov.au/ | official | Current scams (AU) |
 | yes | FTC consumer alerts | https://consumer.ftc.gov/consumer-alerts | official | Current scams (US) |
+| yes | Verge | https://www.theverge.com/ | site |  |
