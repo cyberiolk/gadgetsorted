@@ -1,5 +1,5 @@
-- **New explainer:** How long does your Pixel get updates? (/phones/). Uses Google's own tier list (7 years Pixel 8+, 5 years Pixel 6/7 series and Fold). No end dates computed, no prices.
-- **Why:** gap beside our Pixel backup and Find Hub guides; official source, narrow table angle.
-- **Process:** failed fact-check once (unsourced definitions, missing source), passed after fixes. Back-links added in two older Pixel guides.
-- **Killed:** old-iPhone security-updates explainer and "order never arrived" guide (no official dates; legal/financial edge).
-- **Your call:** Pixel Tablet and Watch aren't on Google's page, so the article says so. Please review the hero photo.
+- **New explainer:** "How to check a Boxing Day tech deal is actually a good price" (/software/…). A five-check method and red-flag table, timed before Boxing Day. No prices, no 2026 dates.
+- **Fact-check:** PASS first time. The ACCC pages wouldn't open (403), so the article only links them and makes no ACCC claims. Keepa is the only price tool named.
+- **Back-links** added to the NBN promo-price and Wi-Fi 7 mesh articles.
+- **Killed:** WhatsApp iOS logout (no cutoff version named), AppleCare+ Mac prices (one USD source), Windows KB5132057 note (no Microsoft doc).
+- **Your call:** I filed it under Software as the catch-all (no shopping section). Say if you'd prefer another section.

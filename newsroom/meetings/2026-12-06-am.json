@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-06-am", "date": "2026-12-06", "session": "morning",
+  "summary": "Picked one evergreen explainer, a method for checking Boxing Day deals, and killed three thinly sourced pitches.",
+  "transcript": [
+    {"who":"max","text":"Quiet news day, so quality over volume. Priya, what have you got?"},
+    {"who":"priya","text":"Four pitches: WhatsApp logging out older iOS, a Boxing Day deal check, AppleCare+ Mac price changes, and a note on an optional Windows update failing. I found no new confirmed Microsoft, Apple or Google consumer problem."},
+    {"who":"daniel","text":"I back the Boxing Day piece: no overlap with anything we have, no price risk, and demand peaks 20 to 28 December. I oppose the rest. WhatsApp names no cutoff iOS version, AppleCare+ is one USD source, and the Windows note has no Microsoft statement."},
+    {"who":"leo","text":"No prices needed for the Boxing Day piece, so I sit this one out."},
+    {"who":"grace","text":"I back Boxing Day with constraints: no 2026 dates, prices or invented stats, consumer-law claims only from regulator pages, and no legal advice. I agree with Daniel on the other three."},
+    {"who":"max","text":"Boxing Day goes. The other three are killed; Daniel's and Grace's objections were gaps in evidence, so Priya's rebuttal round was skipped."},
+    {"who":"sam","text":"Drafted it as a five-check method with a red-flag table. The ACCC pages returned 403, so I only link them and make no ACCC claims. Opened the FTC rule text, Keepa and the photo page."},
+    {"who":"grace","text":"PASS first time. FTC former-price wording and the hero licence check out. Nice-to-haves: soften one ACCC sentence and one sales tax line."},
+    {"who":"max","text":"Applied both softenings. Back-links added in the NBN promo and Wi-Fi 7 mesh articles."}
+  ],
+  "decisions": ["GO: How to check a Boxing Day tech deal is actually a good price","KILL: WhatsApp iOS logout news","KILL: AppleCare+ Mac price changes","KILL: KB5132057 note on the 0x800f0993 page"],
+  "shipped": [ { "title": "How to check a Boxing Day tech deal is actually a good price", "url": "/software/check-boxing-day-tech-deal-good-price/", "status": "in-review", "type": "Explainer" } ],
+  "next": ["Re-check PxHlpa64 after Patch Tuesday 8 Dec","Christmas phone set-up hub around 15 Dec"]
+}

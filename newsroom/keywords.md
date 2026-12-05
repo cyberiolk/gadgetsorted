@@ -28,3 +28,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | back up pixel before factory reset | /phones/back-up-pixel-before-factory-reset/ | both | published |
 | nbn fttc to fttp upgrade | /internet/nbn-fttc-to-full-fibre-upgrade/ | au | published |
 | how long will my pixel get updates | /phones/how-long-does-your-pixel-get-updates/ | both | published |
+| is boxing day sale price real | /software/check-boxing-day-tech-deal-good-price/ | both | published |

@@ -105,3 +105,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: Old iPhone security-updates explainer (no Apple end dates, compatibility page unreadable) and Online order never arrived (adjacent to killed #22, legal/financial edge, AU source unreadable). Priya's rebuttal round skipped: Daniel's objections were evidence-based and uncontested.
 - Pixel article failed Grace once (unsourced update definitions, missing bulletin source, availability link) and passed after one fix round. Back-links added in the Pixel backup and Find Hub guides. No prices.
 - Process note: Priya and Daniel had no shell in some rounds; Max registered pitches. Backlog grooming done by Max (small list) rather than Daniel.
+
+## 2026-12-06 am
+- GO: How to check a Boxing Day tech deal is actually a good price (explainer). Daniel backed (method, no overlap); Grace backed with constraints (no dates/prices/stats, regulator pages only, no legal advice).
+- KILL: WhatsApp iOS logout news (no cutoff version; Daniel and Grace opposed), AppleCare+ Mac prices (single USD source), KB5132057 note for 0x800f0993 (no Microsoft doc). Priya's rebuttal skipped: objections were uncontested evidence gaps. Leo not needed.
+- Article passed Grace first time. ACCC pages blocked (403) so article links only; two sentences softened by Max after Grace's nice-to-haves. Back-links in NBN promo and Wi-Fi 7 mesh articles.
+- Process note: no subagent had a shell; Max registered all stances on the topic board.
