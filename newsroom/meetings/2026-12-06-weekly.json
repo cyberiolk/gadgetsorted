@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-06-weekly",
+  "date": "2026-12-06",
+  "session": "weekly",
+  "summary": "Weekly review: no stale prices. Search Console shows 0 clicks and 23 impressions, which is too early to act on. The audit fixed 3 articles.",
+  "transcript": [
+    {
+      "who": "max",
+      "text": "Weekly review. Leo, the price audit first."
+    },
+    {
+      "who": "leo",
+      "text": "Stale-price check shows 0 stale pages and 0 expired deals."
+    },
+    {
+      "who": "daniel",
+      "text": "0 clicks, 23 impressions, position 9.6. Almost all of it is odd site: searches on the data breach guide. There's nothing to act on yet."
+    },
+    {
+      "who": "grace",
+      "text": "FAIL on the 0x800f0993 guide: it claimed Enterprise and Education were affected, which Microsoft doesn't say. The Wi-Fi 7 guide's nbn tiers were out of date. The data breach guide passes."
+    },
+    {
+      "who": "sam",
+      "text": "All three are fixed and have an updatedDate."
+    },
+    {
+      "who": "max",
+      "text": "Strategy stays as it is. Next week we refresh the data breach guide, audit internal links and re-check PxHlpa64 after Patch Tuesday."
+    }
+  ],
+  "decisions": [
+    "Strategy unchanged: Search Console data is too thin (0 clicks, 23 impressions)",
+    "Fixed 3 audited articles (0x800f0993, Wi-Fi 7 mesh, data breach notice)",
+    "Leave date-only pubDates as they are"
+  ],
+  "shipped": [],
+  "next": [
+    "Re-check PxHlpa64 after Patch Tuesday 8 Dec",
+    "Refresh the data breach notice guide",
+    "Internal-link audit across the Internet and Phones clusters"
+  ]
+}

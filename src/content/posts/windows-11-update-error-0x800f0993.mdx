@@ -2,6 +2,7 @@
 title: "Windows 11 Update Error 0x800f0993: Fixes, Safest First"
 description: "Windows update failing with 0x800f0993? Work through the fixes in order, from a restart to DISM and a repair install, and learn when to get a tech."
 pubDate: 2026-11-29
+updatedDate: 2026-12-06T09:17:42+11:00
 type: fix-guide
 category: software
 region: both
@@ -17,7 +18,7 @@ faq:
   - q: "Will these fixes delete my files?"
     a: "Fixes 1 to 6 don't touch your personal files. A reinstall of Windows is a bigger step, and no repair method comes with a guarantee, so back up first regardless."
   - q: "Has Microsoft fixed this error?"
-    a: "For one specific case, yes. Microsoft's KB5132061 page says the November 2026 install failure on Windows 11 24H2 Enterprise and Education was repaired automatically on connected devices and marked resolved on 16 November 2026. If your PC is a different edition or still fails, work through the ladder below."
+    a: "For one specific case, yes. Microsoft's KB5132061 page lists a known issue, \"November security update might fail to install on some devices\" (0x80070306, 0x800f0989 and 0x800f0993). An automatic repair started on 11 November 2026, affected devices should be fixed within 24 to 48 hours, and the issue was marked resolved on 16 November 2026. If your PC still fails, work through the ladder below."
   - q: "Is it safe to skip this month's update?"
     a: "Monthly updates carry security fixes, so don't skip them for long. Try the safe fixes first. If nothing works and you can't get help straight away, keep the PC off risky sites and attachments until it's fixed."
   - q: "Is 0x800f0993 the same as 0x80073712?"
@@ -45,11 +46,11 @@ heroCreditUrl: "https://unsplash.com/@windows?utm_source=gadgetsorted&utm_medium
 heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
 ---
 
-On 24H2? It has reached end of updates, see [how to move to 26H2](/software/windows-11-24h2-end-of-updates-move-to-26h2/). Also worth a look: [Secure Boot certificates have expired, what to check](/software/secure-boot-certificates-expired-what-to-check/).
+On 24H2 Home or Pro? Those editions have reached end of updates (Enterprise and Education remain supported), see [how to move to 26H2](/software/windows-11-24h2-end-of-updates-move-to-26h2/). Also worth a look: [Secure Boot certificates have expired, what to check](/software/secure-boot-certificates-expired-what-to-check/).
 
 Error 0x800f0993 means a Windows 11 update failed to install, and the PC is probably stuck retrying or rolling back. Start with a restart, a free-space check and the Windows Update troubleshooter. Only move on to DISM, SFC and a Windows reinstall if those don't work.
 
-Microsoft's support page for the November 2026 update (KB5132061) lists 0x800f0993 as one of three codes (with 0x80070306 and 0x800f0989) that can appear when that update fails. It says Windows 11 24H2 Enterprise and Education devices were affected, that a repair ran automatically on connected devices, and that the issue was marked resolved on 16 November 2026. If you're on Home or Pro, or you're still failing after that, this guide is for you.
+Microsoft's support page for the November 2026 update (KB5132061) lists 0x800f0993 as one of three codes (with 0x80070306 and 0x800f0989) that can appear when that update fails. It says an automatic repair started on 11 November 2026, that affected devices should be fixed within 24 to 48 hours, and that the issue was marked resolved on 16 November 2026. The page doesn't name an edition. If your PC is still failing after that, or you hit this code for another reason, this guide is for you.
 
 <Callout type="info" title="What we could and couldn't confirm">
 Microsoft's KB5132061 page doesn't state a cause for the November issue. Many owners report this error on PCs upgraded from older Windows versions, but that's a pattern in reports, not something Microsoft has said.

@@ -111,3 +111,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: WhatsApp iOS logout news (no cutoff version; Daniel and Grace opposed), AppleCare+ Mac prices (single USD source), KB5132057 note for 0x800f0993 (no Microsoft doc). Priya's rebuttal skipped: objections were uncontested evidence gaps. Leo not needed.
 - Article passed Grace first time. ACCC pages blocked (403) so article links only; two sentences softened by Max after Grace's nice-to-haves. Back-links in NBN promo and Wi-Fi 7 mesh articles.
 - Process note: no subagent had a shell; Max registered all stances on the topic board.
+
+## 2026-12-06 weekly review
+- Price audit: 0 stale pages and 0 expired deals, so there was nothing to re-verify.
+- Performance: 0 clicks and 23 impressions. The data is too thin to act on, so strategy.md is unchanged.
+- Quality audit: no article is older than 2 weeks, so Grace checked the 3 oldest. The 0x800f0993 guide failed (unsupported edition claim, imprecise 24H2 wording). It was fixed and updatedDate was added. The Wi-Fi 7 mesh nbn tier names were updated.
+- Decision: leave date-only pubDates as they are, because changing them would reorder the homepage.
+- Decision: no entries are older than 30 days, so nothing was rolled up.
