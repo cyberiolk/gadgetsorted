@@ -99,3 +99,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: New-phone-for-Christmas hub (Priya conceded; revisit ~15 Dec) and Windows five-digit build numbers (Priya conceded; IT-admin niche). Leo not needed (no prices).
 - nbn guide failed Grace once (unsupported contact-method claim, check-address wording); wording fixes applied and build passes, but Grace did not re-run. Open conflict: nbn's July statement vs its upgrade page (speed tiers, selected areas); flagged in the article.
 - Process note: Priya, Daniel and Grace had no shell in some rounds; Max registered stances on the topic board.
+
+## 2026-12-05 pm
+- GO: How long does your Pixel get updates? (explainer). Daniel backed narrowly (official Google page, tier table, no computed dates); writer re-read the page.
+- KILL: Old iPhone security-updates explainer (no Apple end dates, compatibility page unreadable) and Online order never arrived (adjacent to killed #22, legal/financial edge, AU source unreadable). Priya's rebuttal round skipped: Daniel's objections were evidence-based and uncontested.
+- Pixel article failed Grace once (unsourced update definitions, missing bulletin source, availability link) and passed after one fix round. Back-links added in the Pixel backup and Find Hub guides. No prices.
+- Process note: Priya and Daniel had no shell in some rounds; Max registered pitches. Backlog grooming done by Max (small list) rather than Daniel.

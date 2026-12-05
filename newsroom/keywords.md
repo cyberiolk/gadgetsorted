@@ -27,3 +27,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | windows 11 pxhlpa64.sys not starting | /software/windows-11-pxhlpa64-driver-boot-loop/ | both | published |
 | back up pixel before factory reset | /phones/back-up-pixel-before-factory-reset/ | both | published |
 | nbn fttc to fttp upgrade | /internet/nbn-fttc-to-full-fibre-upgrade/ | au | published |
+| how long will my pixel get updates | /phones/how-long-does-your-pixel-get-updates/ | both | published |

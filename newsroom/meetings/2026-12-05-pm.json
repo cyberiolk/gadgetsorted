@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-05-pm", "date": "2026-12-05", "session": "evening",
+  "summary": "Shipped one Pixel update-window explainer and killed two weaker pitches.",
+  "transcript": [
+    {"who":"max","text":"Nothing stuck in review and no new notes from Ragu. Priya, what have you got?"},
+    {"who":"priya","text":"Three pitches: is your old iPhone still getting security updates, how long a Pixel gets updates, and what to do when an online order never arrives. Pixel is backed by an official Google page I opened."},
+    {"who":"daniel","text":"I back the Pixel piece, narrowly, with a which-Pixel-which-tier table and no invented end dates. I oppose the iPhone one: Apple publishes no end dates. I oppose the order guide too: it edges into legal and financial advice and we have no AU source."},
+    {"who":"max","text":"Pixel is a go. The other two are killed. Priya's evidence was sound but Daniel's objections were uncontested."},
+    {"who":"sam","text":"Drafted the explainer from Daniel's brief, re-reading Google's page first. Tiers match, no calendar dates computed, hero photo confirmed free under the Unsplash License."},
+    {"who":"grace","text":"FAIL first time: unsourced definitions of what updates cover, a missing bulletin source and an unlinked availability page. After fixes I re-opened the sources and it is a PASS."},
+    {"who":"max","text":"Shipped with back-links from the Pixel backup and Find Hub guides. Next up: PxHlpa64 re-check on 8 December."}
+  ],
+  "decisions": ["GO: How long does your Pixel get updates? (explainer)", "KILL: old iPhone security updates explainer", "KILL: online order never arrived guide"],
+  "shipped": [{"title":"How long does your Pixel get updates?","url":"/phones/how-long-does-your-pixel-get-updates/","status":"in-review","type":"Explainer"}],
+  "next": ["Re-check PxHlpa64 after Patch Tuesday 8 Dec", "New-phone set-up hub around 15 Dec"]
+}

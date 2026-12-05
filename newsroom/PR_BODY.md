@@ -1,5 +1,5 @@
-- **New:** "nbn FTTC to full fibre upgrade: no high-speed plan needed" (AU how-to). It's based on nbn's 1 July 2026 statement, which says FTTC homes no longer need a high-speed plan to order the upgrade.
-- **Please check:** nbn's own upgrade page still mentions higher speed tiers and "selected areas". The article flags this and says to confirm with your provider. It makes no "free" claim, since nbn is silent on fees.
-- **Updated:** short notes in the Windows 26H2 and Secure Boot articles. Microsoft says there's no December 2026 non-security preview update. Patch Tuesday isn't cancelled.
-- **Review:** the nbn guide failed fact-check once, over wording. I applied the fixes and the build passes, but Grace didn't re-check it.
-- **Skipped:** the Christmas phone hub (revisit ~15 Dec) and five-digit Windows build numbers (too niche).
+- **New explainer:** How long does your Pixel get updates? (/phones/). Uses Google's own tier list (7 years Pixel 8+, 5 years Pixel 6/7 series and Fold). No end dates computed, no prices.
+- **Why:** gap beside our Pixel backup and Find Hub guides; official source, narrow table angle.
+- **Process:** failed fact-check once (unsourced definitions, missing source), passed after fixes. Back-links added in two older Pixel guides.
+- **Killed:** old-iPhone security-updates explainer and "order never arrived" guide (no official dates; legal/financial edge).
+- **Your call:** Pixel Tablet and Watch aren't on Google's page, so the article says so. Please review the hero photo.
