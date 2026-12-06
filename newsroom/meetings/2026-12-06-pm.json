@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-06-pm", "date": "2026-12-06", "session": "evening",
+  "summary": "No new article tonight: both pitches failed the evidence bar or were not due yet.",
+  "transcript": [
+    {"who":"max","text":"Nothing stuck in review and no new notes from Ragu. Priya, what is new?"},
+    {"who":"priya","text":"Little genuinely new in 48 hours. I pitched the PxHlpa64 re-check after Patch Tuesday, and a Chrome update note that I flagged as conditional, because I only opened the release index."},
+    {"who":"daniel","text":"I back the PxHlpa64 update, but on 8 December when Microsoft's status can actually change, and on the existing page. I oppose Chrome: no confirmed exploited bug, version or CVE, and Google's page gave me a bot check."},
+    {"who":"max","text":"Both are killed for tonight. PxHlpa64 stays as backlog item 41 for Patch Tuesday, and Chrome only returns with a verified stable-channel post."},
+    {"who":"max","text":"No article ships tonight. Publishing something thin would cost more trust than a quiet evening."}
+  ],
+  "decisions": ["KILL: Chrome December security update news", "KILL (tonight): PxHlpa64 re-check, wait for 8 Dec"],
+  "shipped": [],
+  "next": ["Re-check PxHlpa64 on Patch Tuesday 8 Dec (#41)", "New-phone set-up hub around 15 Dec (#42)"]
+}

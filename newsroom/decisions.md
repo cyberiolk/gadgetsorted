@@ -118,3 +118,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Quality audit: no article is older than 2 weeks, so Grace checked the 3 oldest. The 0x800f0993 guide failed (unsupported edition claim, imprecise 24H2 wording). It was fixed and updatedDate was added. The Wi-Fi 7 mesh nbn tier names were updated.
 - Decision: leave date-only pubDates as they are, because changing them would reorder the homepage.
 - Decision: no entries are older than 30 days, so nothing was rolled up.
+
+## 2026-12-06 pm
+- KILL: Chrome December security update news (Daniel opposed: no confirmed exploited bug, version or CVE; Google's page blocked by a bot check). Revisit only with a verified stable-channel post.
+- KILL (as tonight's work): PxHlpa64 re-check. Microsoft status is unchanged (Confirmed, fix "in the coming days"), so it stays as backlog #41 for Patch Tuesday 8 Dec.
+- No new article shipped. Nothing was stuck in review and Ragu left no new notes. Quality over volume. Backlog groomed by Max (small list, 2 open ideas: #41, #42, #44).
+- Process note: Priya and Daniel had no shell; Max registered their stances on the topic board.

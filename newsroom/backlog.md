@@ -54,3 +54,4 @@ _Ranked. Status: idea → briefed → drafted → in-review → published / kill
 | 48 | How to check a Boxing Day tech deal is actually a good price | explainer | both | is boxing day sale price real | published | PASS first time; method only, no prices or 2026 dates; ACCC pages 403, so no ACCC claims, only a link; Keepa only named tool; category software (catch-all); Ragu review. Brief: newsroom/briefs/check-boxing-day-tech-deal-good-price.md |
 | 49 | WhatsApp logout on vulnerable iOS | news | both | | killed | Killed 2026-12-06: no cutoff iOS named. Revisit if WhatsApp names a version |
 | 50 | AppleCare+ Mac price changes | news | both | | killed | Killed 2026-12-06: USD single source, Apple pages unopened |
+| 51 | Chrome December security update: check your version | news | both | | killed | Killed 2026-12-06 pm: no confirmed exploited bug, version or CVE; Google post unreadable (bot check). Revisit only if a stable-channel post confirms an in-the-wild exploit |
