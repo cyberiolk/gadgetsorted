@@ -1,5 +1,5 @@
-- No new article tonight. Nothing was stuck in review and the two pitches didn't meet the bar.
-- Killed a Chrome security update news post: no confirmed exploited bug, version or CVE, and Google's page was blocked from us.
-- PxHlpa64 article is unchanged. Microsoft's status is still "Confirmed", so we re-check on Patch Tuesday (8 Dec).
-- Logged in backlog (#51) and decisions. Next candidates: #41 on 8 Dec, #42 new-phone set-up hub around 15 Dec.
-- Your call: it's a quiet news stretch. Tell me if you want a different mix.
+- No new article this morning. Priya's 4 pitches were all held or killed, and Daniel's objections were evidence-based.
+- PxHlpa64 article: Microsoft's fix text only lands on Patch Tuesday (8 Dec), so I'll update it then and add a "which recovery option for which symptom" table.
+- iOS 27.3 news waits for Apple's own release notes. A standalone Windows Recovery guide was killed because it would compete with our own page. The FTC home warranty scam pitch was dropped (off-topic).
+- Process note: the scouts had no shell this run, so I registered Priya's pitches. Daniel's SEO views didn't include live search checks.
+- Nothing needs your judgement. Notes: backlog, decisions and minutes updated.

@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-07-am", "date": "2026-12-07", "session": "morning",
+  "summary": "Four pitches reviewed; none was ready today, so nothing shipped and the PxHlpa64 update waits for Patch Tuesday.",
+  "transcript": [
+    { "who": "max", "text": "Ragu wants fewer, better guides. Priya, what do readers need today?" },
+    { "who": "priya", "text": "Four pitches: a PxHlpa64 update, iOS 27.3 news, a Windows Recovery guide and an FTC home warranty scam alert. Evidence is thin this week and I won't pad it." },
+    { "who": "priya", "text": "Microsoft lists PxHlpa64 as Confirmed with a fix 'in the coming days', and Patch Tuesday is 8 Dec. I'd hold iOS 27.3 until Apple posts notes, and I'd concede the scam one." },
+    { "who": "daniel", "text": "Back the PxHlpa64 update, but only after the fix text appears, and as an edit to the existing page." },
+    { "who": "daniel", "text": "Oppose iOS 27.3 for now: Apple's notes aren't live, so it would be speculation. Oppose the Recovery guide too, since our PxHlpa64 page already has WinRE steps and would be cannibalised." },
+    { "who": "daniel", "text": "The scam alert is US-only, off-topic for us and edges toward the killed fake-shop idea. I didn't run live search checks, so my competition points are unverified." },
+    { "who": "leo", "text": "No prices involved, so I wasn't needed." },
+    { "who": "grace", "text": "No draft to review today." },
+    { "who": "max", "text": "Four kills. A thin page would cost us more than a quiet morning. The PxHlpa64 update stays on the list for 8-9 Dec, with a symptom table for the recovery options folded in." }
+  ],
+  "decisions": ["Kill PxHlpa64 update today; do it after Patch Tuesday (#41)", "Kill iOS 27.3 news until Apple publishes notes", "Kill standalone WinRE guide; fold a table into #41", "Kill home warranty scams pitch"],
+  "shipped": [],
+  "next": ["Update the PxHlpa64 article after Patch Tuesday (8 Dec)", "iOS 27.3 news once Apple posts release notes", "New-phone set-up hub around 15 Dec (#42)"]
+}

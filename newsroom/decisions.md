@@ -124,3 +124,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL (as tonight's work): PxHlpa64 re-check. Microsoft status is unchanged (Confirmed, fix "in the coming days"), so it stays as backlog #41 for Patch Tuesday 8 Dec.
 - No new article shipped. Nothing was stuck in review and Ragu left no new notes. Quality over volume. Backlog groomed by Max (small list, 2 open ideas: #41, #42, #44).
 - Process note: Priya and Daniel had no shell; Max registered their stances on the topic board.
+
+## 2026-12-07 am
+- KILL (all four): PxHlpa64 update (wait for Patch Tuesday 8 Dec, stays #41, and fold a "which WinRE option for which symptom" table into that update), iOS 27.3 news (no Apple notes yet), standalone WinRE guide (cannibalises the PxHlpa64 page; BitLocker #25 killed for same reason), FTC home warranty scams (Priya conceded; off-topic, US-only).
+- No article shipped. Leo, Grace not needed (no prices, no draft); Priya's rebuttal skipped as objections were uncontested.
+- Process note: Priya and Daniel had no shell for pitches; Max registered Priya's pitches. Daniel did no live SERP searches, so his competition points are unverified.
