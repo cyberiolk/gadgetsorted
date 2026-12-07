@@ -129,3 +129,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL (all four): PxHlpa64 update (wait for Patch Tuesday 8 Dec, stays #41, and fold a "which WinRE option for which symptom" table into that update), iOS 27.3 news (no Apple notes yet), standalone WinRE guide (cannibalises the PxHlpa64 page; BitLocker #25 killed for same reason), FTC home warranty scams (Priya conceded; off-topic, US-only).
 - No article shipped. Leo, Grace not needed (no prices, no draft); Priya's rebuttal skipped as objections were uncontested.
 - Process note: Priya and Daniel had no shell for pitches; Max registered Priya's pitches. Daniel did no live SERP searches, so his competition points are unverified.
+
+## 2026-12-07 pm
+- KILL: Windows 11 NTLM signing news (backlog #55). Daniel opposed: IT-admin niche, hard SERP, the only fix is a security-weakening registry value, no Search Console demand. Priya had only read the summary and conceded the demand was unproven.
+- HOLD: PxHlpa64 update (#41) until Patch Tuesday 8 Dec (Sydney 9 Dec). Microsoft status last read as Confirmed, fix "in the coming days". Writer must re-open the release-health page and state only what it says; no pre-written "fixed" copy.
+- HOLD: new-phone set-up hub (#42, ~15 Dec, check top 10 first, needs a keyword) and iOS 27.3 (#52, wait for Apple notes).
+- No article shipped. Nothing was in review and Ragu left no new notes. Quality over volume. Backlog groomed from Daniel's re-rank: #41, #42, #52, #44 (housekeeping only).
+- Process note: Priya and Daniel had no shell and did not use the topic board; Max registered the stances. Daniel's SERP view came from search summaries only.

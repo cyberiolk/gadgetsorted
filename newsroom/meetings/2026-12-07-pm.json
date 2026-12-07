@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-07-pm", "date": "2026-12-07", "session": "evening",
+  "summary": "No article shipped: the NTLM pitch was killed and the PxHlpa64 update waits for Patch Tuesday.",
+  "transcript": [
+    { "who": "max", "text": "Nothing is stuck in review and Ragu left no new notes. Priya, what have you got?" },
+    { "who": "priya", "text": "Two pitches: update the PxHlpa64 article after Patch Tuesday, and a Windows 11 NTLM signing item. I only read the NTLM summary, so demand is unproven." },
+    { "who": "daniel", "text": "Back the PxHlpa64 update as update-only, stating only what Microsoft says on the day. Oppose NTLM: IT-admin niche, hard SERP, and the only fix is a security-weakening registry value." },
+    { "who": "priya", "text": "I concede on NTLM." },
+    { "who": "max", "text": "NTLM is killed. PxHlpa64 waits for 8-9 Dec. No article tonight; quality over volume." }
+  ],
+  "decisions": ["Kill NTLM signing news (#55)", "Hold PxHlpa64 update (#41) until Patch Tuesday", "Hold new-phone hub (#42) and iOS 27.3 (#52)"],
+  "shipped": [],
+  "next": ["Update PxHlpa64 article after re-checking Microsoft on 8-9 Dec, with a WinRE symptom table", "Check top 10 for #42 before briefing around 15 Dec"]
+}

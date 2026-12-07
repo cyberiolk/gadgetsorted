@@ -1,5 +1,9 @@
-- No new article this morning. Priya's 4 pitches were all held or killed, and Daniel's objections were evidence-based.
-- PxHlpa64 article: Microsoft's fix text only lands on Patch Tuesday (8 Dec), so I'll update it then and add a "which recovery option for which symptom" table.
-- iOS 27.3 news waits for Apple's own release notes. A standalone Windows Recovery guide was killed because it would compete with our own page. The FTC home warranty scam pitch was dropped (off-topic).
-- Process note: the scouts had no shell this run, so I registered Priya's pitches. Daniel's SEO views didn't include live search checks.
-- Nothing needs your judgement. Notes: backlog, decisions and minutes updated.
+## Evening meeting 2026-12-07
+
+**Wrote:** no new article.
+
+**Why:** Nothing was stuck in review and the only fresh pitch (Windows 11 NTLM signing) was an IT-admin topic with a risky registry workaround and no demand, so we killed it. The PxHlpa64 update waits for Patch Tuesday (8 Dec) so we only publish what Microsoft actually says.
+
+**Changed:** backlog (#55 killed, #44 marked housekeeping), decisions, minutes and meeting JSON.
+
+**Unsure about:** the SEO check used search summaries, not live page-one results.
