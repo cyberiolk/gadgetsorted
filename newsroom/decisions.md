@@ -136,3 +136,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - HOLD: new-phone set-up hub (#42, ~15 Dec, check top 10 first, needs a keyword) and iOS 27.3 (#52, wait for Apple notes).
 - No article shipped. Nothing was in review and Ragu left no new notes. Quality over volume. Backlog groomed from Daniel's re-rank: #41, #42, #52, #44 (housekeeping only).
 - Process note: Priya and Daniel had no shell and did not use the topic board; Max registered the stances. Daniel's SERP view came from search summaries only.
+
+## 2026-12-08 am
+- GO: Update PxHlpa64 article (#41/#40): Microsoft still Confirmed, fix "in the coming days"; added WinRE symptom table, BitLocker warning, short quote-only point-in-time restore section. Stays type news.
+- GO: Android parental controls fix-guide (#57). Daniel backed; Grace conditional (only what both Google pages agree on, stock Android, consent note). Content passed.
+- KILL: standalone point-in-time restore explainer (Daniel and Grace opposed; Priya's rebuttal skipped, uncontested). Leo not needed (no prices).
+- Both articles failed Grace once on hero images only (unverified licence; MacBook on a Windows post). Fixed; the final Android hero swap was confirmed by the writer on the photo's own page but not re-run by Grace.
+- Process note: Priya, Daniel and Grace had no shell in some rounds; Max registered pitches and decisions.

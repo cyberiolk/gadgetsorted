@@ -69,3 +69,28 @@ Unsplash route in CLAUDE.md: `npm run find-image -- "laptop windows"` then `--pi
 ## Price research needed? No.
 
 Status: DRAFTED (Sam 2026-12-04)
+
+---
+
+## UPDATE BRIEF 2026-12-08 (Daniel) - refresh of the published post
+Keyword unchanged: "windows 11 pxhlpa64.sys not starting". Same URL, no new page. Writer sets `updatedDate` to `date +%FT%T%:z` (with time; currently date-only 2026-12-04). Word cap for news (250-600) is lifted for this refresh to a sensible ~700 max; keep it tight. Max to decide if the type should stay `news`.
+
+### Status re-check (non-negotiable)
+- Writer MUST re-open https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2 on the day of writing and state ONLY what it says, with the date read ("As of <date>, Microsoft lists this as ..."). Replace the 4 December stamp.
+- Last read by Daniel's team: status Confirmed; Microsoft says resolution "planned in the coming days"; nothing seen about an 8 Dec update fixing it. This may have changed. Do not repeat it unless the page still says it. Never give our own fix date.
+- If status is Resolved or a fix is listed, rewrite the top and tell Max.
+
+### Add (in this order, after the existing recovery section)
+1. **WinRE symptom-to-option table.** Columns: what you see / what it likely means (Microsoft's wording only) / option to use (from Microsoft's WinRE and KB5127936 pages only). Rows only for options Microsoft documents (for example Windows won't start and lands in recovery; Command Prompt route from the existing section; Startup Repair or other Advanced options only if Microsoft's page lists them for this issue). No invented error screens. Menu paths copied from Microsoft's current WinRE page.
+2. **BitLocker recovery key and data-loss warning**, placed BEFORE the table and the commands. Say: find your BitLocker recovery key first (Microsoft account at account.microsoft.com/devices/recoverykey, work/school PC via IT; confirm on Microsoft's BitLocker page); Windows may ask for it in WinRE; without it the drive may stay locked; a wrong command or reset option can cause data loss; back up what you can first if the PC still starts. Do not tell readers to disable BitLocker. Link: "what to check now the Secure Boot certificates have expired" (/software/secure-boot-certificates-expired-what-to-check/) for BitLocker prompts.
+3. **When to see a pro / get help** (expand the existing section): key not found, commands error or file not found, still won't start after Continue, work or school PC (ask IT), not comfortable in Command Prompt, data is irreplaceable (a repair shop or the PC maker; no recommendations of specific paid recovery services).
+4. **OPTIONAL short "Point-in-time restore" section.** Include only if the writer can quote Microsoft's page https://learn.microsoft.com/en-us/windows/configuration/quick-machine-recovery/point-in-time-restore. Microsoft's docs conflict on default state and preview vs general availability, so: state only that the feature exists and what the page says on the day; attribute ("Microsoft's documentation says ..."); say "check whether it is available on your PC"; no promise it fixes this issue and no claim it is turned on by default. If the writer can't resolve the conflict, omit the section and tell Max.
+
+### Constraints carried over (Grace)
+- Still do NOT suggest disabling VBS, BitLocker or Secure Boot, or uninstalling KB5127936.
+- Say "might not start", never "will not". Based on Microsoft's documentation; no hands-on claims; no medical/legal advice.
+- Keep sources to microsoft.com, learn.microsoft.com, support.microsoft.com; add the point-in-time restore URL to `sources` only if used.
+- Internal links: keep existing; add the Secure Boot post link above. Check that /software/windows-11-24h2-end-of-updates-move-to-26h2/ links back (existing edit item).
+- Run check:content and build after edit.
+
+Status: UPDATED (Sam 2026-12-08)

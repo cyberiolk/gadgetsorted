@@ -29,3 +29,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | nbn fttc to fttp upgrade | /internet/nbn-fttc-to-full-fibre-upgrade/ | au | published |
 | how long will my pixel get updates | /phones/how-long-does-your-pixel-get-updates/ | both | published |
 | is boxing day sale price real | /software/check-boxing-day-tech-deal-good-price/ | both | published |
+| android parental controls set up child phone | /phones/android-parental-controls-set-up-child-phone/ | both | published |

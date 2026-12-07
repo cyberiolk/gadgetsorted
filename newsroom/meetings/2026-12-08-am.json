@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-08-am", "date": "2026-12-08", "session": "morning",
+  "summary": "Updated the PxHlpa64 boot-loop article and shipped a new Android parental controls guide; killed a crowded point-in-time restore explainer.",
+  "transcript": [
+    { "who": "max", "text": "Patch Tuesday day. Priya, what have you got, and what does Microsoft say about PxHlpa64 right now?" },
+    { "who": "priya", "text": "Microsoft's page still says Confirmed, with a fix planned in the coming days. I'm also pitching a point-in-time restore explainer and an Android parental controls guide, since the FTC is telling families to set controls on gifted devices." },
+    { "who": "daniel", "text": "I back the PxHlpa64 update, it's our existing page. I back the Android guide too: a which-route table is something page one doesn't have. I oppose a standalone restore page, because every result repeats the same facts." },
+    { "who": "leo", "text": "No prices in any of these, so nothing for me to verify today." },
+    { "who": "grace", "text": "Both are fine with conditions. State only what Microsoft's page says on the day, and for Android use only what both Google pages agree on, and add a consent note. I agree the restore page should be a section at most." },
+    { "who": "max", "text": "Daniel and Grace win on restore. Go on the PxHlpa64 update and the Android guide." },
+    { "who": "grace", "text": "Both failed on hero images only. The facts checked out against Microsoft, Google and the FTC. One photo was a MacBook on a Windows post and the other had no confirmed licence." },
+    { "who": "max", "text": "Images were swapped. The Dell laptop passed. The Android photo was swapped twice and the last one was confirmed by the writer, not re-run by Grace, so Ragu should glance at it." }
+  ],
+  "decisions": [
+    "GO: update the PxHlpa64 article (still Confirmed, fix due 'in the coming days').",
+    "GO: Android parental controls fix-guide.",
+    "KILL: standalone Windows 11 point-in-time restore explainer."
+  ],
+  "shipped": [
+    { "title": "Windows 11 PxHlpa64.sys Problem: Check Your PC and Recover (updated)", "url": "/software/windows-11-pxhlpa64-driver-boot-loop/", "status": "in-review", "type": "News" },
+    { "title": "Set Up Parental Controls on a Child's Android Phone", "url": "/phones/android-parental-controls-set-up-child-phone/", "status": "in-review", "type": "How To" }
+  ],
+  "next": [
+    "Re-check Microsoft's status once the 8 Dec Patch Tuesday update is out in Sydney.",
+    "New-phone set-up hub around 15 Dec (#42).",
+    "iOS 27.3 once Apple publishes notes (#52)."
+  ]
+}

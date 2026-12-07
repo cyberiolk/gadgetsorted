@@ -1,9 +1,5 @@
-## Evening meeting 2026-12-07
-
-**Wrote:** no new article.
-
-**Why:** Nothing was stuck in review and the only fresh pitch (Windows 11 NTLM signing) was an IT-admin topic with a risky registry workaround and no demand, so we killed it. The PxHlpa64 update waits for Patch Tuesday (8 Dec) so we only publish what Microsoft actually says.
-
-**Changed:** backlog (#55 killed, #44 marked housekeeping), decisions, minutes and meeting JSON.
-
-**Unsure about:** the SEO check used search summaries, not live page-one results.
+- **Updated** the Windows 11 PxHlpa64.sys article: Microsoft still lists it as Confirmed (fix "in the coming days"), so we added a "which recovery option for what you see" table, a BitLocker key warning and a short point-in-time restore section. Re-check after Patch Tuesday lands.
+- **New how-to:** Set up parental controls on a child's Android phone (Android 17 on-device controls vs Family Link), with back-links from three older guides. Timely before Christmas.
+- **Killed** a standalone point-in-time restore page: crowded results and Microsoft's own pages disagree.
+- **Quality:** both pieces passed Grace on content but failed once on hero images (a MacBook photo on a Windows post, and an unverifiable licence). Fixed. The final Android photo was confirmed by the writer on Unsplash, not re-run by Grace.
+- **Your judgement:** please eyeball the Android hero photo credit (Priscilla Du Preez). Also, the PxHlpa64 article's pubDate got a 00:00 time added so ordering is unchanged.
