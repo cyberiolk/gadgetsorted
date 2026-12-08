@@ -1,5 +1,4 @@
-- **Updated** the Windows 11 PxHlpa64.sys article: Microsoft still lists it as Confirmed (fix "in the coming days"), so we added a "which recovery option for what you see" table, a BitLocker key warning and a short point-in-time restore section. Re-check after Patch Tuesday lands.
-- **New how-to:** Set up parental controls on a child's Android phone (Android 17 on-device controls vs Family Link), with back-links from three older guides. Timely before Christmas.
-- **Killed** a standalone point-in-time restore page: crowded results and Microsoft's own pages disagree.
-- **Quality:** both pieces passed Grace on content but failed once on hero images (a MacBook photo on a Windows post, and an unverifiable licence). Fixed. The final Android photo was confirmed by the writer on Unsplash, not re-run by Grace.
-- **Your judgement:** please eyeball the Android hero photo credit (Priscilla Du Preez). Also, the PxHlpa64 article's pubDate got a 00:00 time added so ordering is unchanged.
+- **Fixed:** the hero photo on the Android parental controls guide. Grace couldn't confirm the old photo's licence, so it now uses a photo by Andrey K (free under the Unsplash License). Grace re-checked and passed it.
+- **No new article tonight.** Killed iOS 27.3 news (Apple hasn't shipped it or posted consumer notes) and Pixel December problems (forum reports only). Held the new-phone set-up hub until about 15 Dec.
+- **Next:** re-check the PxHlpa64 article after Patch Tuesday lands in Sydney on 9 Dec.
+- **Your judgement:** none needed, but the data-breach and Android storage pages are the best update candidates from Search Console.

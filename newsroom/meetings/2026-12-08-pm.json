@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-08-pm", "date": "2026-12-08", "session": "evening",
+  "summary": "Closed the open hero-image gap on the Android parental controls guide and killed or held three weak pitches.",
+  "transcript": [
+    {"who":"max","text":"No new notes from Ragu. This morning's Android hero was never re-checked, so that comes first, then pitches."},
+    {"who":"priya","text":"Three pitches: iOS 27.3 (Apple only has developer RC notes), the new-phone set-up hub, and Pixel December problems. I'd kill the Pixel one, since it's forum reports only."},
+    {"who":"daniel","text":"Oppose iOS 27.3 until Apple posts consumer notes. Oppose the Pixel item, no Google-documented issue. The hub is a crowded results page, so only as a short internal-link page with its own keyword."},
+    {"who":"max","text":"Killing iOS 27.3 and the Pixel item. Holding the hub until about 15 December with Apple and Google docs opened first."},
+    {"who":"grace","text":"FAIL on the Android hero: I couldn't reach the photo's own page to confirm photographer or licence."},
+    {"who":"max","text":"Sending the writer to swap it for a photo whose own page can be fetched."},
+    {"who":"grace","text":"Re-checked the new photo on its Unsplash page: Andrey K, free under the Unsplash License, not used elsewhere. PASS."}
+  ],
+  "decisions": ["KILL iOS 27.3 news (hold as #52)","KILL Pixel December update problems","HOLD new-phone set-up hub to ~15 Dec"],
+  "shipped": [ {"title":"Set up parental controls on your child's Android phone (hero fixed)","url":"/phones/android-parental-controls-set-up-child-phone/","status":"published","type":"How To"} ],
+  "next": ["Re-check PxHlpa64 after Patch Tuesday lands 9 Dec Sydney","New-phone hub around 15 Dec","iOS 27.3 once Apple posts notes"]
+}

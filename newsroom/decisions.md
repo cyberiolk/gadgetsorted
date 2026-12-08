@@ -143,3 +143,11 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: standalone point-in-time restore explainer (Daniel and Grace opposed; Priya's rebuttal skipped, uncontested). Leo not needed (no prices).
 - Both articles failed Grace once on hero images only (unverified licence; MacBook on a Windows post). Fixed; the final Android hero swap was confirmed by the writer on the photo's own page but not re-run by Grace.
 - Process note: Priya, Daniel and Grace had no shell in some rounds; Max registered pitches and decisions.
+
+## 2026-12-08 pm
+- KILL: iOS 27.3 news (stays #52 on hold): not shipped, only developer RC notes, no consumer notes. Re-pitch the day Apple posts them.
+- KILL: Pixel December update problems: forum-only, no Google-documented issue.
+- HOLD: new-phone set-up hub (#42) until ~15 Dec. Daniel's conditions: short hub, own keyword, no repeat of child steps, writer opens Apple/Google docs, back-links from five guides.
+- FIX: Grace failed the Android parental controls hero (photographer and licence unverifiable). Writer swapped to a photo whose own page was fetched (Andrey K, free under Unsplash License); Grace re-checked and PASSED.
+- No new article. Best update candidates later: data-breach page (26 impressions, pos 6.6), Android storage page. PxHlpa64 re-check after Patch Tuesday lands 9 Dec Sydney.
+- Process note: Priya, Daniel and Grace had no shell; Max registered topic-board entries.
