@@ -2,7 +2,6 @@
 title: "Windows 11 PxHlpa64.sys Problem: Check Your PC and Recover"
 description: "Old Roxio, Corel, Sonic or Photoshop Elements 9 software might stop Windows 11 starting after KB5127936. Check your driver and how to recover."
 pubDate: 2026-12-04T00:00:00+11:00
-updatedDate: 2026-12-08T07:21:59+11:00
 type: news
 category: software
 region: both
@@ -13,14 +12,19 @@ faq:
   - q: "How do I check my PxHlpa64.sys version?"
     a: "Go to C:\\Windows\\System32\\drivers, right-click PxHlpa64.sys, select Properties, then the Details tab. Microsoft says version 3.1.16 or earlier is affected, and 3.1.17 or later is not."
   - q: "Is this fixed yet?"
-    a: "As of 8 December 2026, Microsoft's Windows 11 26H2 release-health page lists it as Confirmed, not Resolved. Check that page for the latest status."
+    a: "Partly. On 9 December 2026, Microsoft's release-health pages list it as Mitigated. The December security update stops more PCs being affected, but Microsoft says an automated recovery tool for PCs already stuck is coming soon, with no date. Until then, use the Command Prompt rename workaround."
   - q: "Do I need to uninstall KB5127936?"
     a: "Microsoft's guidance doesn't tell you to. It says to update or remove the old software, then run Windows Update."
   - q: "Where do I find my BitLocker recovery key?"
     a: "Microsoft says to sign in at aka.ms/myrecoverykey from another device with your Microsoft account. On a work or school PC, ask your IT team."
+updatedDate: 2026-12-09T07:18:22+11:00
 sources:
   - title: "Microsoft Learn: Windows 11, version 26H2 known issues and notifications"
     url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
+  - title: "Microsoft Learn: Windows 11, version 25H2 known issues and notifications"
+    url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
+  - title: "Microsoft Learn: Windows 11, version 26H1 known issues and notifications"
+    url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h1"
   - title: "Microsoft Support: KB5127936"
     url: "https://support.microsoft.com/help/5127936"
   - title: "Microsoft Support: Windows Recovery Environment"
@@ -37,7 +41,7 @@ heroCreditUrl: "https://unsplash.com/@jayprajapati_?utm_source=gadgetsorted&utm_
 heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
 ---
 
-Some Windows 11 PCs with old disc-burning software might not start after the KB5127936 update. As of 8 December 2026, Microsoft lists this as Confirmed (its entry was last updated 2 December 2026). Check your driver version first, then update or remove the old software before you install updates.
+Some Windows 11 PCs with old disc-burning software might not start after the KB5127936 update. If yours is stuck, use the Command Prompt rename steps below. If it still starts, check your driver version first, then update or remove the old software. Microsoft's release-health pages now list the issue as Mitigated (last updated 8 December 2026, Pacific time). The December security update stops more PCs being hit, but Microsoft hasn't said it repairs ones already stuck.
 
 ## Who is affected
 
@@ -46,10 +50,10 @@ Microsoft's release-health page says the problem needs all of these:
 - Adobe Photoshop Elements 9 or older, or older Roxio, Corel or Sonic disc-burning software
 - A PxHlpa64.sys driver at version 3.1.16 or earlier (3.1.17 and later are not affected)
 - Virtualization-based security (VBS) turned on
-- Windows updates released on or after 28 October 2026 (KB5127936)
+- Windows updates released on or after 28 October 2026 (KB5127936 for 25H2 and 26H2, KB5127653 for 26H1)
 - Windows 11 24H2, 25H2, 26H1 or 26H2
 
-Microsoft says a resolution is "planned to be released in the coming days." Those are Microsoft's words, and the page still said so on 8 December. We can't give you a date.
+Microsoft's pages now say the issue "is resolved in the December 2026 Windows security update" (KB5135566 for 25H2 and 26H2, KB5135564 for 26H1), "which prevent additional devices from experiencing this problem." The status field still says Mitigated, not Resolved. For PCs already stuck, Microsoft says it "plans to release an automated solution soon" and will share more when it's available. It hasn't given a date, so we can't either. Until then, the rename workaround below is the documented way back in.
 
 ## Check and prevent first
 
@@ -122,4 +126,4 @@ Microsoft's documentation describes a feature called point-in-time restore, star
 - You aren't comfortable in Command Prompt.
 - Your files are irreplaceable. Ask the PC maker or a local repair shop before you try anything else.
 
-Status checked 8 December 2026 against Microsoft's release-health page.
+Status checked 9 December 2026 against Microsoft's Windows 11 25H2, 26H1 and 26H2 release-health pages. All three showed Mitigated, last updated 8 December 2026 at 09:56 Pacific time.

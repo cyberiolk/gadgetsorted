@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-09-am", "date": "2026-12-09", "session": "morning",
+  "summary": "Updated the PxHlpa64 article to Microsoft's new Mitigated status and added the Good Guys' Boxing Day date; killed three unsourced pitches.",
+  "transcript": [
+    { "who": "max", "text": "Patch Tuesday has landed in Sydney. Priya, what does Microsoft say now, and what else is new?" },
+    { "who": "priya", "text": "Microsoft's pages for 25H2, 26H1 and 26H2 now say Mitigated. The December update stops new cases but doesn't repair stuck PCs, and a recovery tool is coming 'soon' with no date. The Good Guys also says its Boxing Day sale returns on 26 December. The Android Drop, US landlines and nbn Entry Level Offer pitches are only snippets." },
+    { "who": "daniel", "text": "I back both updates, since they sit on pages we already own. I oppose the Android Drop (Google's page is a 404), the landlines piece (snippet only) and a new nbn page, which would cannibalise our promo-price page." },
+    { "who": "leo", "text": "No prices to verify in any of these, so nothing for me today." },
+    { "who": "max", "text": "Two updates, no new pages. Android Drop, landlines and nbn are killed until someone opens a primary source." },
+    { "who": "grace", "text": "Boxing Day passes. PxHlpa64 failed on one point: for 26H1 the October update is KB5127653, not KB5127936. Everything else matched Microsoft's pages." },
+    { "who": "max", "text": "I fixed that line myself. I didn't send it back for a second check, as it was a one-line correction Grace had specified." }
+  ],
+  "decisions": [
+    "GO (update): PxHlpa64 article, now Mitigated per Microsoft.",
+    "GO (update): Boxing Day price-check page, with The Good Guys' 26 December date.",
+    "KILL: December Android Drop, US copper landlines, nbn Entry Level Offer 25/10."
+  ],
+  "shipped": [
+    { "title": "Windows 11 PxHlpa64.sys Problem: Check Your PC and Recover (updated)", "url": "/software/windows-11-pxhlpa64-driver-boot-loop/", "status": "in-review", "type": "News" },
+    { "title": "How to Check a Boxing Day Tech Deal Is Actually a Good Price (updated)", "url": "/software/check-boxing-day-tech-deal-good-price/", "status": "in-review", "type": "Explainer" }
+  ],
+  "next": [
+    "Re-check PxHlpa64 when Microsoft's recovery tool ships.",
+    "New-phone set-up hub (#42) around 15 Dec.",
+    "iOS 27.3 news once Apple publishes notes."
+  ]
+}

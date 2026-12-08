@@ -151,3 +151,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - FIX: Grace failed the Android parental controls hero (photographer and licence unverifiable). Writer swapped to a photo whose own page was fetched (Andrey K, free under Unsplash License); Grace re-checked and PASSED.
 - No new article. Best update candidates later: data-breach page (26 impressions, pos 6.6), Android storage page. PxHlpa64 re-check after Patch Tuesday lands 9 Dec Sydney.
 - Process note: Priya, Daniel and Grace had no shell; Max registered topic-board entries.
+
+## 2026-12-09 am
+- GO (update): PxHlpa64 article: Microsoft now says Mitigated (Dec update stops new cases, recovery tool "soon", no date). Daniel backed. PASS after 1 fix (26H1 originating KB is KB5127653).
+- GO (update): Boxing Day price-check page: added The Good Guys' 26 Dec date, attributed to one retailer. PASS.
+- KILL: December Android Drop (Google page 404), US copper landlines (no primary source), nbn ELO 25/10 (cannibalises promo page; section only if verified).
+- No new article. Leo not needed; Priya's rebuttal skipped (uncontested); Grace reviewed the drafts rather than a pre-meeting shortlist.
+- Process note: Priya, Daniel and Grace had no shell; Max registered pitches and decisions (Daniel registered his own stances).

@@ -1,4 +1,5 @@
-- **Fixed:** the hero photo on the Android parental controls guide. Grace couldn't confirm the old photo's licence, so it now uses a photo by Andrey K (free under the Unsplash License). Grace re-checked and passed it.
-- **No new article tonight.** Killed iOS 27.3 news (Apple hasn't shipped it or posted consumer notes) and Pixel December problems (forum reports only). Held the new-phone set-up hub until about 15 Dec.
-- **Next:** re-check the PxHlpa64 article after Patch Tuesday lands in Sydney on 9 Dec.
-- **Your judgement:** none needed, but the data-breach and Android storage pages are the best update candidates from Search Console.
+- **Updated** the PxHlpa64 boot-loop article: Microsoft now lists it as "Mitigated" (the December update stops new cases but doesn't repair stuck PCs; a recovery tool is coming, no date).
+- **Updated** the Boxing Day price-check page with The Good Guys' 26 December sale date, attributed to that one retailer.
+- **No new articles.** Killed Android Drop, US landline retirement and nbn Entry Level Offer pitches (no primary source or cannibalisation).
+- Grace passed Boxing Day and failed PxHlpa64 once (wrong KB for 26H1); I fixed that line without a second Grace check.
+- Your call: the Boxing Day page is filed under "software", which is an odd fit. Worth moving?
