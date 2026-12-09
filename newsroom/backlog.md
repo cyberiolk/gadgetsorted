@@ -64,3 +64,6 @@ _Ranked. Status: idea → briefed → drafted → in-review → published / kill
 | 58 | December Android Drop: what you get and when | news | both | | killed | Killed 2026-12-09: Google page 404, snippets only. Re-pitch with Google's official post |
 | 59 | US copper landline retirement (AT&T/Verizon) | explainer | us | | killed | Killed 2026-12-09: no primary source opened; maybe a medical-alert/alarm angle later |
 | 60 | nbn Entry Level Offer 25/5 to 25/10 | explainer | au | | killed | Killed 2026-12-09: cannibalises nbn promo page; section update only if nbn Co page verified |
+| 61 | New TV set-up: turn off ACR tracking | explainer | both | | killed | Killed 2026-12-10: strong SERP, no verified menu paths, conflicting sources. Revisit with official paths for two brands |
+| 62 | Secure Boot December update and extra restart | news | both | secure boot certificate expired windows 11 | killed | Killed 2026-12-10: no December-specific change; existing page already covers it |
+| 63 | Console parental controls for a gifted child | fix-guide | both | | killed | Killed 2026-12-10: secondary evidence only, overlaps child pages. Pair with #42 (~15 Dec) if Xbox/PlayStation/Nintendo pages verified |

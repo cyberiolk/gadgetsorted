@@ -163,3 +163,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - GO (update): PxHlpa64 article. Microsoft's release-health pages (26H2, 26H1, 25H2, 24H2) now say Resolved; stuck PCs recover via Quick machine recovery (KB5143112; KB5143091 for 26H1). Priya pitched, Daniel backed. PASS after 1 fix round (26H1 sent to wrong KB, title overclaimed "fixed"); Max applied Grace's final two consistency lines.
 - No other pitch qualified: no iOS 27.3 notes, nothing new on killed items. No new article. Leo not needed (no prices).
 - Process note: Priya had no shell; Max registered her pitch.
+
+## 2026-12-10 am
+- KILL: TV ACR set-up guide (Daniel opposed, Priya conceded): strong SERP, Samsung page ANS10010616 names no menu paths, sources conflict on data sent after opt-out. Revisit only with official paths for two brands; tv section stays empty meanwhile.
+- KILL: Secure Boot December update/restart: Priya found no December-specific change; existing page already has the 24/27 June and 19 Oct dates and "restart if prompted".
+- KILL: console parental controls (Daniel opposed, Priya conceded): secondary evidence, Xbox page unreadable, overlaps child pages. Pair with #42 around 15 Dec if sources verified.
+- No article shipped. Leo not needed (no prices); Grace not needed (no shortlist or draft).
+- Process note: Priya and Daniel had no shell in some rounds; Max registered pitches.

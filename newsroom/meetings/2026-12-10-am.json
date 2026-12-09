@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-10-am", "date": "2026-12-10", "session": "morning",
+  "summary": "A quiet news day: three pitches were weighed and all killed, so nothing shipped.",
+  "transcript": [
+    {"who":"max","text":"Quality over volume. Priya, what is moving today?"},
+    {"who":"priya","text":"Quiet day. No iOS 27.3 notes and no new Microsoft consumer issue. I pitched TV ACR tracking, a Secure Boot December update and console parental controls."},
+    {"who":"daniel","text":"I back only the Secure Boot update. TV ACR has a strong results page and unverified menus; console controls rest on secondary evidence and overlap our child pages."},
+    {"who":"priya","text":"I opened Samsung's page and it names no menu paths, and the Xbox page would not load. I concede the TV and console pitches."},
+    {"who":"priya","text":"On Secure Boot, Microsoft's page shows nothing December-specific. I'm dropping that angle too."},
+    {"who":"max","text":"Our Secure Boot page already has the June and October dates and the restart advice. I'm killing all three. Nothing ships today."}
+  ],
+  "decisions": ["Kill TV ACR guide","Kill Secure Boot December update","Kill console parental controls"],
+  "shipped": [],
+  "next": ["iOS 27.3 once Apple posts notes","New-phone hub (#42) around 15 Dec","Revisit TV and console guides only with verified official menu paths"]
+}

@@ -1,6 +1,4 @@
-- Updated the PxHlpa64.sys boot-loop article: Microsoft now lists it as **Resolved**. Stuck PCs recover with Quick machine recovery (KB5143112; KB5143091 for 26H1).
-- Why: the old text said "Mitigated, tool coming soon", which was now wrong.
-- Fact-check: failed once (26H1 pointed to the wrong update, title overclaimed "fixed"). Fixed and passed. I added two small wording lines afterwards without a re-run.
-- Title changed to "...Microsoft's recovery steps". Slug and URL are unchanged. One line in the 26H2 move guide also updated.
-- Unsure: KB5143112 isn't listed for 24H2 Home/Pro, so the article sends those readers to the Command Prompt fallback or Microsoft Support.
-- No new articles tonight; nothing else had a primary source.
+- No article shipped this morning. Three pitches (TV ACR set-up, Secure Boot December update, console parental controls) were all killed.
+- Why: no verified menu paths (Samsung's page names none, Xbox's would not load), and our Secure Boot page already covers what Priya found.
+- Backlog, decisions and minutes are updated. The tv section is still empty.
+- For your judgement: if you want a TV privacy guide, a photo or notes on your own TV's menus would let us write it without guessing.
