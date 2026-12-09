@@ -1,5 +1,6 @@
-- **Updated** the PxHlpa64 boot-loop article: Microsoft now lists it as "Mitigated" (the December update stops new cases but doesn't repair stuck PCs; a recovery tool is coming, no date).
-- **Updated** the Boxing Day price-check page with The Good Guys' 26 December sale date, attributed to that one retailer.
-- **No new articles.** Killed Android Drop, US landline retirement and nbn Entry Level Offer pitches (no primary source or cannibalisation).
-- Grace passed Boxing Day and failed PxHlpa64 once (wrong KB for 26H1); I fixed that line without a second Grace check.
-- Your call: the Boxing Day page is filed under "software", which is an odd fit. Worth moving?
+- Updated the PxHlpa64.sys boot-loop article: Microsoft now lists it as **Resolved**. Stuck PCs recover with Quick machine recovery (KB5143112; KB5143091 for 26H1).
+- Why: the old text said "Mitigated, tool coming soon", which was now wrong.
+- Fact-check: failed once (26H1 pointed to the wrong update, title overclaimed "fixed"). Fixed and passed. I added two small wording lines afterwards without a re-run.
+- Title changed to "...Microsoft's recovery steps". Slug and URL are unchanged. One line in the 26H2 move guide also updated.
+- Unsure: KB5143112 isn't listed for 24H2 Home/Pro, so the article sends those readers to the Command Prompt fallback or Microsoft Support.
+- No new articles tonight; nothing else had a primary source.

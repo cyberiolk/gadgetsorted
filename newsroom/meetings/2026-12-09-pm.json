@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-09-pm", "date": "2026-12-09", "session": "evening",
+  "summary": "Updated the PxHlpa64 article now that Microsoft lists the issue as Resolved; no new articles.",
+  "transcript": [
+    {"who":"max","text":"Nothing stuck in review and no new notes from Ragu. Priya, what have you got?"},
+    {"who":"priya","text":"One solid pitch. Microsoft's release-health page now says Resolved, with a recovery update, KB5143112, for PCs already stuck. Everything else is either held or killed, and I'd rather pitch one verified item than pad the list."},
+    {"who":"daniel","text":"Back it. Update the existing page, since the keyword is already mapped and our article still says Mitigated. Watch the version scope: the KB page lists fewer versions than release-health."},
+    {"who":"max","text":"Decision: GO on the update, no new article. Priya and Daniel agree, and no price work is needed."},
+    {"who":"grace","text":"FAIL on the first pass. 26H1 readers were pointed at the wrong update (KB5143091 is theirs), and the title said 'fixed' when Microsoft only says new cases are prevented."},
+    {"who":"max","text":"Sent both fixes to the writer. Title is now about Microsoft's recovery steps."},
+    {"who":"grace","text":"PASS on the re-check. I recommended two small consistency lines in the intro and FAQ."},
+    {"who":"max","text":"Applied those two lines myself. No new piece tonight; quality over volume."}
+  ],
+  "decisions": ["GO: update the PxHlpa64 article (Resolved, recovery via KB5143112 / KB5143091)", "No new articles; no other pitch had a primary source"],
+  "shipped": [ {"title":"Windows 11 PxHlpa64.sys boot loop: Microsoft's recovery steps","url":"/software/windows-11-pxhlpa64-driver-boot-loop/","status":"in-review","type":"News"} ],
+  "next": ["iOS 27.3 once Apple posts release notes", "New phone set-up hub (#42) around 15 Dec"]
+}

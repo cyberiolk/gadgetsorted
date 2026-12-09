@@ -1,23 +1,27 @@
 ---
-title: "Windows 11 PxHlpa64.sys Problem: Check Your PC and Recover"
-description: "Old Roxio, Corel, Sonic or Photoshop Elements 9 software might stop Windows 11 starting after KB5127936. Check your driver and how to recover."
+title: "Windows 11 PxHlpa64.sys boot loop: Microsoft's recovery steps"
+description: "Microsoft lists the PxHlpa64.sys Windows 11 boot problem as Resolved. How to recover a stuck PC with Quick machine recovery (KB5143112, KB5143091)."
 pubDate: 2026-12-04T00:00:00+11:00
 type: news
 category: software
 region: both
-tags: [windows-11, windows-update, kb5127936, bitlocker, recovery]
+tags: [windows-11, windows-update, kb5127936, kb5143112, kb5143091, quick-machine-recovery, bitlocker, recovery]
 appliesTo: ["Windows 11"]
 targetKeyword: "windows 11 pxhlpa64.sys not starting"
 faq:
   - q: "How do I check my PxHlpa64.sys version?"
     a: "Go to C:\\Windows\\System32\\drivers, right-click PxHlpa64.sys, select Properties, then the Details tab. Microsoft says version 3.1.16 or earlier is affected, and 3.1.17 or later is not."
   - q: "Is this fixed yet?"
-    a: "Partly. On 9 December 2026, Microsoft's release-health pages list it as Mitigated. The December security update stops more PCs being affected, but Microsoft says an automated recovery tool for PCs already stuck is coming soon, with no date. Until then, use the Command Prompt rename workaround."
+    a: "Microsoft lists it as Resolved on its release-health pages (resolved 8 December 2026, Pacific time). The December update, KB5135566 or later, prevents additional devices from hitting it. A PC that's already stuck can be recovered with the Quick machine recovery update KB5143112, which Microsoft lists for 26H2, 25H2 and 24H2 Enterprise and Education. On 26H1 the equivalent is KB5143091."
+  - q: "What is KB5143112?"
+    a: "It's a Quick machine recovery update released on 8 December 2026. Microsoft says it isn't a regular cumulative update. It installs in the Windows Recovery Environment, automatically if Quick machine recovery is set up, or manually from Troubleshoot > Advanced options > Quick machine recovery. The PC needs an internet connection in recovery."
+  - q: "Do I still need the Command Prompt rename?"
+    a: "Not as your first option. Try Quick machine recovery first. On 26H1, Quick machine recovery uses KB5143091. The rename is Microsoft's earlier workaround and the main fallback for 24H2 Home or Pro, where neither update is listed, or if Quick machine recovery finds nothing."
   - q: "Do I need to uninstall KB5127936?"
     a: "Microsoft's guidance doesn't tell you to. It says to update or remove the old software, then run Windows Update."
   - q: "Where do I find my BitLocker recovery key?"
     a: "Microsoft says to sign in at aka.ms/myrecoverykey from another device with your Microsoft account. On a work or school PC, ask your IT team."
-updatedDate: 2026-12-09T07:18:22+11:00
+updatedDate: 2026-12-09T17:17:41+11:00
 sources:
   - title: "Microsoft Learn: Windows 11, version 26H2 known issues and notifications"
     url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2"
@@ -25,6 +29,16 @@ sources:
     url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
   - title: "Microsoft Learn: Windows 11, version 26H1 known issues and notifications"
     url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h1"
+  - title: "Microsoft Learn: Windows 11, version 24H2 known issues and notifications"
+    url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
+  - title: "Microsoft Support: KB5143112 (Quick machine recovery update)"
+    url: "https://support.microsoft.com/help/5143112"
+  - title: "Microsoft Support: KB5143091 (26H1 Quick machine recovery update)"
+    url: "https://support.microsoft.com/help/5143091"
+  - title: "Microsoft Support: KB5135566"
+    url: "https://support.microsoft.com/help/5135566"
+  - title: "Microsoft Support: Quick machine recovery in Windows"
+    url: "https://support.microsoft.com/windows/experience/backup-recovery/quick-machine-recovery-in-windows"
   - title: "Microsoft Support: KB5127936"
     url: "https://support.microsoft.com/help/5127936"
   - title: "Microsoft Support: Windows Recovery Environment"
@@ -41,7 +55,13 @@ heroCreditUrl: "https://unsplash.com/@jayprajapati_?utm_source=gadgetsorted&utm_
 heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
 ---
 
-Some Windows 11 PCs with old disc-burning software might not start after the KB5127936 update. If yours is stuck, use the Command Prompt rename steps below. If it still starts, check your driver version first, then update or remove the old software. Microsoft's release-health pages now list the issue as Mitigated (last updated 8 December 2026, Pacific time). The December security update stops more PCs being hit, but Microsoft hasn't said it repairs ones already stuck.
+Microsoft now lists the PxHlpa64.sys startup problem as Resolved. The December update (KB5135566 or later) stops more PCs hitting it, and a PC that's already stuck can be recovered with the Quick machine recovery update (KB5143112, or KB5143091 on 26H1). Quick machine recovery works from the Windows Recovery Environment and needs an internet connection. If it isn't available for your Windows version, the Command Prompt rename below is the fallback.
+
+## Status
+
+Microsoft's release-health pages for Windows 11 26H2, 26H1, 25H2 and 24H2 all show the issue as Resolved. The history says resolved on 8 December 2026 at 10:00 Pacific time. Microsoft says the issue "is resolved in the December 2026 Windows security update" and later updates, "which prevent additional devices from experiencing this problem."
+
+That wording is about stopping new cases. For a PC that can't start, Microsoft points to the Quick machine recovery update instead.
 
 ## Who is affected
 
@@ -50,10 +70,10 @@ Microsoft's release-health page says the problem needs all of these:
 - Adobe Photoshop Elements 9 or older, or older Roxio, Corel or Sonic disc-burning software
 - A PxHlpa64.sys driver at version 3.1.16 or earlier (3.1.17 and later are not affected)
 - Virtualization-based security (VBS) turned on
-- Windows updates released on or after 28 October 2026 (KB5127936 for 25H2 and 26H2, KB5127653 for 26H1)
+- Windows updates released on or after the originating update: KB5127936 (28 October 2026) for 25H2 and 26H2, KB5127653 for 26H1, and KB5132061 (10 November 2026) for 24H2
 - Windows 11 24H2, 25H2, 26H1 or 26H2
 
-Microsoft's pages now say the issue "is resolved in the December 2026 Windows security update" (KB5135566 for 25H2 and 26H2, KB5135564 for 26H1), "which prevent additional devices from experiencing this problem." The status field still says Mitigated, not Resolved. For PCs already stuck, Microsoft says it "plans to release an automated solution soon" and will share more when it's available. It hasn't given a date, so we can't either. Until then, the rename workaround below is the documented way back in.
+The December update is KB5135566 for 26H2, 25H2 and 24H2, and KB5135564 for 26H1, according to Microsoft's pages.
 
 ## Check and prevent first
 
@@ -70,27 +90,48 @@ Not on 26H2 yet? Our guide to [moving to Windows 11 26H2](/software/windows-11-2
 |---|---|---|
 | Windows starts normally, and you have none of the old software | Not affected as Microsoft describes it | Nothing |
 | Windows starts, old software installed | At risk | Do the checks above |
-| Restarts repeatedly, stops at the logo, or opens recovery | Matches Microsoft's description | See the table further down |
+| Restarts repeatedly, stops at the logo, or opens recovery | Matches Microsoft's description | Use the recovery options below |
 
 ## If Windows won't start
 
 <Callout type="warning" title="Read this before you touch anything">
-Find your BitLocker recovery key first, from another device. Microsoft says to sign in with your Microsoft account at aka.ms/myrecoverykey, or ask your IT team on a work or school PC. Windows might ask for it in recovery, and without it the drive might stay locked. Microsoft Support can't retrieve a lost key. A wrong command or reset option can also cause data loss, so if your PC still starts, back up what you can before anything else. The drive Windows lives on might also show as D: or E: instead of C: in recovery, so don't assume.
+Find your BitLocker recovery key first, from another device. Microsoft says to sign in with your Microsoft account at aka.ms/myrecoverykey, or ask your IT team on a work or school PC. Windows might ask for it in recovery, and without it the drive might stay locked. Microsoft Support can't retrieve a lost key. A wrong command or reset option can also cause data loss, so if your PC still starts, back up what you can before anything else.
 </Callout>
 
 For BitLocker prompts, see [what to check now the Secure Boot certificates have expired](/software/secure-boot-certificates-expired-what-to-check/).
 
-Based on Microsoft's documentation, here's the order:
+### Option 1: Quick machine recovery (KB5143112)
 
-1. Open the [Windows Recovery Environment](https://support.microsoft.com/windows/experience/backup-recovery/windows-recovery-environment). Microsoft's recovery page says interrupting startup twice with the power button brings up Automatic Repair on the third start, then choose **Advanced options**.
+Microsoft released KB5143112 on 8 December 2026. Its support page says it isn't a regular cumulative update. It's delivered through Quick machine recovery in the Windows Recovery Environment.
+
+- **If Quick machine recovery was already set up:** after Windows fails to start several times, it should open the Windows Recovery Environment. Microsoft says the update then downloads and installs automatically once the PC connects to the internet.
+- **If it wasn't set up:** from the Windows Recovery Environment, select **Troubleshoot > Advanced options > Quick machine recovery**. It then searches for and installs the update.
+
+In recovery, the PC needs to be online. Microsoft's Quick machine recovery page says that means Ethernet or supported Wi-Fi (WPA/WPA2). If you can't open recovery, [Microsoft's recovery page](https://support.microsoft.com/windows/experience/backup-recovery/windows-recovery-environment) says interrupting startup twice with the power button brings up Automatic Repair on the third start.
+
+<Callout type="info" title="Set it up before you need it">
+On a PC that works, Microsoft says to open **Settings > System > Recovery**, select **Quick machine recovery** and turn it on.
+</Callout>
+
+### Which Windows versions KB5143112 covers
+
+Microsoft's KB5143112 page lists Windows 11 26H2 (all editions), 25H2 (all editions), and 24H2 Enterprise and Education. It doesn't list 26H1, or 24H2 Home and Pro.
+
+Microsoft's release-health pages still list 26H1 and 24H2 as affected by the original issue. KB5143091 is the separate 26H1 recovery update, released 8 December 2026 and used the same way (**Troubleshoot > Advanced options > Quick machine recovery**). Microsoft's page says it addresses PxHlpa64.sys 3.1.16 or earlier with VBS on. For 24H2 Home or Pro, we can't say KB5143112 works, so use the fallback below or contact Microsoft Support. Home and Pro 24H2 also reached end of updates on 13 October 2026, per Microsoft.
+
+### Option 2: Command Prompt rename (Microsoft's earlier workaround)
+
+Use this if Quick machine recovery isn't available for your version, or it can't find the update. Microsoft documented it before KB5143112 came out.
+
+1. Open the Windows Recovery Environment, as above, then choose **Advanced options**.
 2. Select **Troubleshoot > Advanced options > Command Prompt**.
-3. Find the right drive by running this. It only displays commands and changes nothing:
+3. Find the right drive by running this. It only displays commands and changes nothing. The drive Windows lives on might show as D: or E: instead of C: in recovery, so don't assume:
 
 ```
 for %d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do @if exist %d:\Windows\System32\drivers\PxHlpa64.sys echo ren %d:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
 ```
 
-4. Copy the line it prints for your Windows drive and run it. Microsoft's example:
+4. Copy the line it prints for your Windows drive and run it. Here's an example, based on Microsoft's earlier guidance:
 
 ```
 ren D:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
@@ -104,13 +145,13 @@ Once Windows starts, check the version of PxHlpa64.sys.old and update or remove 
 
 ## Which recovery option for what you see
 
-Only the Command Prompt route is Microsoft's documented workaround.
-
 | What you see | What it likely means | Option to use |
 |---|---|---|
-| Restarts repeatedly, stops at the Windows logo, or opens Automatic Repair or the recovery screen | Matches Microsoft's description of this issue | **Troubleshoot > Advanced options > Command Prompt**, then the steps above |
+| Restarts repeatedly, stops at the logo, or opens Automatic Repair, on 26H2, 25H2 or 24H2 Enterprise/Education | Matches Microsoft's description | **Troubleshoot > Advanced options > Quick machine recovery** |
+| Same symptoms on 26H1 | Matches Microsoft's description | **Troubleshoot > Advanced options > Quick machine recovery** (KB5143091) |
+| Same symptoms on 24H2 Home/Pro | KB5143112 isn't listed for your version | Command Prompt rename, or Microsoft Support |
+| Quick machine recovery finds nothing, or the PC can't get online | Not covered by Microsoft's notice | Command Prompt rename |
 | The Command Prompt command shows nothing | Microsoft says the driver isn't installed and the workaround doesn't apply | Contact Microsoft Support |
-| Stuck in recovery, you'd rather not use Command Prompt | Not covered by Microsoft's notice | **Startup Repair**: Microsoft says it "automatically diagnoses and repairs common issues that can prevent Windows from starting." It doesn't list it as a fix for this issue |
 | Nothing else has worked | Not covered by Microsoft's notice | **Reset this PC** lets you keep or remove personal files. Microsoft doesn't list it for this issue, so treat it as a last resort and ask for help first |
 
 ## Point-in-time restore
@@ -120,10 +161,10 @@ Microsoft's documentation describes a feature called point-in-time restore, star
 ## When to stop and get help
 
 - It asks for a BitLocker key you can't find.
-- The first command shows nothing. Microsoft says the workaround doesn't apply then, and to contact Microsoft Support.
+- You're on 24H2 Home/Pro (or 26H1 and Quick machine recovery finds nothing) and the rename command shows nothing. Microsoft says the workaround doesn't apply then, and to contact Microsoft Support.
 - A command errors, or Windows still won't start after **Continue**.
 - It's a work or school PC. Ask your IT team.
 - You aren't comfortable in Command Prompt.
 - Your files are irreplaceable. Ask the PC maker or a local repair shop before you try anything else.
 
-Status checked 9 December 2026 against Microsoft's Windows 11 25H2, 26H1 and 26H2 release-health pages. All three showed Mitigated, last updated 8 December 2026 at 09:56 Pacific time.
+Status checked 9 December 2026 against Microsoft's Windows 11 26H2, 26H1, 25H2 and 24H2 release-health pages. All four showed Resolved, last updated 8 December 2026 at 14:33 Pacific time.

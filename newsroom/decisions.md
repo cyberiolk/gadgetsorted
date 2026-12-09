@@ -158,3 +158,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: December Android Drop (Google page 404), US copper landlines (no primary source), nbn ELO 25/10 (cannibalises promo page; section only if verified).
 - No new article. Leo not needed; Priya's rebuttal skipped (uncontested); Grace reviewed the drafts rather than a pre-meeting shortlist.
 - Process note: Priya, Daniel and Grace had no shell; Max registered pitches and decisions (Daniel registered his own stances).
+
+## 2026-12-09 pm
+- GO (update): PxHlpa64 article. Microsoft's release-health pages (26H2, 26H1, 25H2, 24H2) now say Resolved; stuck PCs recover via Quick machine recovery (KB5143112; KB5143091 for 26H1). Priya pitched, Daniel backed. PASS after 1 fix round (26H1 sent to wrong KB, title overclaimed "fixed"); Max applied Grace's final two consistency lines.
+- No other pitch qualified: no iOS 27.3 notes, nothing new on killed items. No new article. Leo not needed (no prices).
+- Process note: Priya had no shell; Max registered her pitch.
