@@ -68,3 +68,5 @@ _Ranked. Status: idea → briefed → drafted → in-review → published / kill
 | 62 | Secure Boot December update and extra restart | news | both | secure boot certificate expired windows 11 | killed | Killed 2026-12-10: no December-specific change; existing page already covers it |
 | 63 | Console parental controls for a gifted child | fix-guide | both | | killed | Killed 2026-12-10: secondary evidence only, overlaps child pages. Pair with #42 (~15 Dec) if Xbox/PlayStation/Nintendo pages verified |
 | 64 | Windows 11 Bluetooth hands-free calling fails in Phone Link (KB5135566) | news | both | Windows 11 Bluetooth hands-free calling not working Phone Link | published | PASS first time; Ragu review; re-check Microsoft release health, update when fix or Phone Link update ships. Drafted 2026-12-10 from Microsoft release health (24H2/25H2/26H2 confirmed; 26H1 not listed) |
+| 65 | Windows 11 five-digit build numbers | news | both | | killed | Killed 2026-12-11: IT-admin, no demand |
+| 66 | FTC: pair kids' new devices with safety lessons | fix-guide | both | | killed | Killed 2026-12-11: no source opened; fold into #42/#63 around 15 Dec |

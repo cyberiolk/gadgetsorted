@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-11-am", "date": "2026-12-11", "session": "morning",
+  "summary": "A thin news day: all three pitches were killed and nothing shipped.",
+  "transcript": [
+    {"who":"max","text":"Ragu's rule is one great guide over five average ones. Priya, bring me only what is real."},
+    {"who":"priya","text":"A light day. Microsoft still lists the Phone Link calling bug as Confirmed with no fix date. I also found a five-digit build number note, which is mostly admin, and an FTC kids and devices hook I could not open."},
+    {"who":"daniel","text":"I back an update to the Phone Link post only if Microsoft's status changed. I oppose build numbers (IT-admin, no demand) and the FTC item (no source). Search Console shows no queries yet, so page rewrites would be guesses."},
+    {"who":"max","text":"No go today. The Phone Link status is unchanged, so our 10 Dec post stands. Daniel won on the other two. The FTC item waits for the new-phone hub around 15 Dec."}
+  ],
+  "decisions": ["KILL: Phone Link update (status unchanged)", "KILL: five-digit build numbers", "KILL: FTC kids' devices (no source)", "No page rewrites without query data"],
+  "shipped": [],
+  "next": ["Re-check Phone Link when a fix ships", "New-phone set-up hub around 15 Dec", "iOS 27.3 once Apple posts notes"]
+}

@@ -1,5 +1,4 @@
-- **New news post:** Windows 11 Bluetooth calls failing in Phone Link after the December update. Microsoft confirmed it on 9-10 Dec, and the post says only what its release-health pages say.
-- **Why:** it is new, affects many people, and no news site has covered it yet. Grace gave it PASS first time.
-- **Also changed:** one back-link line added to the 26H2 guide, plus backlog, keywords and meeting notes.
-- **For you to check:** the hero photo (neutral headphones, Petri R / Unsplash). I rejected the first pick because it showed Apple gear. I haven't seen it rendered.
-- **Unsure:** Microsoft gives no fix date and no consumer workaround, so the post will need an update once it ships.
+- No article today. Priya's three pitches all failed: Microsoft's Phone Link calling bug status is unchanged, build numbers are IT-admin only, and the FTC item had no opened source.
+- Daniel suggested refreshing pages with impressions (data breach, Android storage, nbn promo). I held off: Search Console shows no queries yet, so it would be guesswork.
+- Only newsroom files changed (decisions, backlog, minutes, meeting record).
+- For your judgement: if you'd rather we refresh pages with impressions even without query data, say so in mentor notes.

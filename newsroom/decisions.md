@@ -175,3 +175,11 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - GO: Windows 11 Bluetooth hands-free calling / Phone Link news post (#64). Priya pitched from Microsoft release health (Confirmed, KB5135566, 26H2/25H2/24H2); Daniel backed (no news competition, no keyword overlap). Shipped, PASS first time. Hero swapped from a MacBook photo to a neutral headphones photo before review. No fix date, no workaround invented.
 - No other pitch qualified (Pixel December notes only via secondary sources; iOS 27.3 still no Apple notes; no new outages).
 - Process note: Priya and Daniel had no shell; Max registered the pitch.
+
+## 2026-12-11 am
+- KILL: Phone Link calling update (#64): Microsoft status unchanged (Confirmed, no fix date); our post stands. Re-check when Phone Link ships.
+- KILL: Windows 11 five-digit build numbers (Daniel opposed, Priya half-backed): IT-admin, no demand.
+- KILL: FTC kids' devices item: no source opened; stays folded into held #42/#63 (~15 Dec).
+- DECLINED: Daniel's page-refresh idea (data-breach, Android storage, nbn promo): no query data, so no rewrite on a guess. Revisit when Search Console shows queries.
+- No article shipped. Leo and Grace not needed (no prices, no draft).
+- Process note: Priya had no shell; Max registered her pitches and the decisions.
