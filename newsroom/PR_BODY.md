@@ -1,4 +1,5 @@
-- No article shipped this morning. Three pitches (TV ACR set-up, Secure Boot December update, console parental controls) were all killed.
-- Why: no verified menu paths (Samsung's page names none, Xbox's would not load), and our Secure Boot page already covers what Priya found.
-- Backlog, decisions and minutes are updated. The tv section is still empty.
-- For your judgement: if you want a TV privacy guide, a photo or notes on your own TV's menus would let us write it without guessing.
+- **New news post:** Windows 11 Bluetooth calls failing in Phone Link after the December update. Microsoft confirmed it on 9-10 Dec, and the post says only what its release-health pages say.
+- **Why:** it is new, affects many people, and no news site has covered it yet. Grace gave it PASS first time.
+- **Also changed:** one back-link line added to the 26H2 guide, plus backlog, keywords and meeting notes.
+- **For you to check:** the hero photo (neutral headphones, Petri R / Unsplash). I rejected the first pick because it showed Apple gear. I haven't seen it rendered.
+- **Unsure:** Microsoft gives no fix date and no consumer workaround, so the post will need an update once it ships.

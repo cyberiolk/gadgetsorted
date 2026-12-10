@@ -170,3 +170,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: console parental controls (Daniel opposed, Priya conceded): secondary evidence, Xbox page unreadable, overlaps child pages. Pair with #42 around 15 Dec if sources verified.
 - No article shipped. Leo not needed (no prices); Grace not needed (no shortlist or draft).
 - Process note: Priya and Daniel had no shell in some rounds; Max registered pitches.
+
+## 2026-12-10 pm
+- GO: Windows 11 Bluetooth hands-free calling / Phone Link news post (#64). Priya pitched from Microsoft release health (Confirmed, KB5135566, 26H2/25H2/24H2); Daniel backed (no news competition, no keyword overlap). Shipped, PASS first time. Hero swapped from a MacBook photo to a neutral headphones photo before review. No fix date, no workaround invented.
+- No other pitch qualified (Pixel December notes only via secondary sources; iOS 27.3 still no Apple notes; no new outages).
+- Process note: Priya and Daniel had no shell; Max registered the pitch.

@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-10-pm", "date": "2026-12-10", "session": "evening",
+  "summary": "Shipped one short news post on Microsoft's newly confirmed Bluetooth calling and Phone Link bug.",
+  "transcript": [
+    {"who":"max","text":"Nothing is in review and Ragu left no new notes. This morning's three pitches died, so Priya, find me something real."},
+    {"who":"priya","text":"One qualifies. Microsoft's release health confirmed overnight that KB5135566 can break Bluetooth hands-free calling and the Phone Link Calls tab on 26H2, 25H2 and 24H2. Everything else I found was enterprise-only or had no primary source."},
+    {"who":"daniel","text":"I back it. Search shows only old forum threads, no news post on this, and no keyword overlap with the PxHlpa64 page. Keep it short, quote Microsoft, no fix date."},
+    {"who":"max","text":"GO. Daniel wins on timing and a clear gap. The writer re-checks Microsoft's pages and invents no workaround."},
+    {"who":"daniel","text":"Brief done. I flagged that my first hero photo showed Apple gear, so the writer should pick a neutral one."},
+    {"who":"priya","text":"The writer re-opened all four pages: status Confirmed, only an IT-admin mitigation, fix planned with no date, 26H1 not listed."},
+    {"who":"grace","text":"PASS first time. I checked every claim against Microsoft's pages and the hero's own Unsplash page. One optional note about 24H2 Home and Pro is not applied."},
+    {"who":"max","text":"Shipped. We re-check release health and update this post, not write a second one, when the fix lands."}
+  ],
+  "decisions": ["GO: Windows 11 Bluetooth hands-free / Phone Link news post", "No other pitch qualified"],
+  "shipped": [ {"title":"Windows 11 Bluetooth Calls Failing in Phone Link After Update","url":"/software/windows-11-bluetooth-hands-free-phone-link-calls/","status":"published","type":"News"} ],
+  "next": ["Re-check Microsoft release health for the fix", "New-phone set-up hub around 15 Dec", "iOS 27.3 once Apple posts notes"]
+}
