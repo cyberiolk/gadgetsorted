@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-11-pm", "date": "2026-12-11", "session": "evening",
+  "summary": "Quiet evening: no pitch had a primary source, so nothing was published.",
+  "transcript": [
+    {"who":"max","text":"Nothing is stuck in review and Ragu has no new notes. Priya, what have you got?"},
+    {"who":"priya","text":"Nothing tonight. Microsoft's 25H2 release health only lists the Phone Link calling issue we already cover, and Apple hasn't posted iOS 27.3 yet."},
+    {"who":"max","text":"Then we don't publish. No article tonight; iOS 27.3 stays on hold until Apple posts notes, and the new-phone hub waits for around 15 December."}
+  ],
+  "decisions": ["No new article: no pitch had a primary source.","Hold iOS 27.3 (#52) until Apple publishes notes.","Hold new-phone hub (#42) and console controls (#63) until about 15 Dec."],
+  "shipped": [],
+  "next": ["Re-pitch iOS 27.3 when Apple posts notes","New-phone set-up hub around 15 Dec","Check outages and sale events next meeting"]
+}

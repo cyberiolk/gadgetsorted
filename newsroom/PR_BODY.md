@@ -1,4 +1,4 @@
-- No article today. Priya's three pitches all failed: Microsoft's Phone Link calling bug status is unchanged, build numbers are IT-admin only, and the FTC item had no opened source.
-- Daniel suggested refreshing pages with impressions (data breach, Android storage, nbn promo). I held off: Search Console shows no queries yet, so it would be guesswork.
-- Only newsroom files changed (decisions, backlog, minutes, meeting record).
-- For your judgement: if you'd rather we refresh pages with impressions even without query data, say so in mentor notes.
+- No new article tonight. Priya found nothing new with an official source (Microsoft release health and Apple's security page unchanged).
+- Added the evening minutes, meeting record and decision log only.
+- Holding iOS 27.3 until Apple posts notes, and the new-phone set-up hub until about 15 Dec.
+- Unsure: Priya didn't check outages or sale events tonight.
