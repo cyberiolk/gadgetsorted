@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-12-am", "date": "2026-12-12", "session": "morning",
+  "summary": "Priya checked outages and sales and pitched two items; Daniel opposed both, so nothing was published.",
+  "transcript": [
+    {"who":"max","text":"Backlog has only held items. Priya, last night you skipped outages and sales, so start there."},
+    {"who":"priya","text":"nbn and Apple status are clear, and The Good Guys Boxing Day sale returns 26 Dec, which #48 already has. I have two pitches: a Phone Link update and a Copilot key change from KB5135566."},
+    {"who":"daniel","text":"I oppose both. The Phone Link page would only get a new date, and the Copilot claim rests on a summarised read with no remap doc."},
+    {"who":"max","text":"Agreed. Kill both, no article today. Copilot key only returns with a full KB read and a Microsoft remap path."}
+  ],
+  "decisions": ["Kill Phone Link update (#64): nothing materially changed.","Kill Copilot key news post: scope unverified.","Holds stay on #52 and #42/#63."],
+  "shipped": [],
+  "next": ["Re-pitch iOS 27.3 when Apple posts notes","New-phone hub around 15 Dec","Copilot key only with full KB read"]
+}

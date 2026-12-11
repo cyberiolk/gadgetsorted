@@ -189,3 +189,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - HOLD: #52 iOS 27.3 until Apple posts notes (could be 14-15 Dec); #42/#63 around 15 Dec with own keyword and SERP check.
 - Backlog already has only 3 open items, so no re-rank needed. Daniel, Leo, Grace not needed.
 - Gap: Priya did not check outages, ISP problems or sale events tonight.
+
+## 2026-12-12 am
+- KILL: Phone Link calling update (#64): Daniel opposed, status Confirmed but nothing materially changed (date bump only). Re-check when Microsoft ships the Windows fix or Phone Link update.
+- KILL: Windows 11 Copilot key change (KB5135566): Priya had only a summarised read, scope unclear, no remap doc, hard news SERP. Revisit only if a full KB read confirms scope and a Microsoft remap path.
+- Checked: nbn status (no outage), Apple System Status (clear), Good Guys Boxing Day (26 Dec, already in #48), Pixel bulletin (Dec, detail 404), no iOS 27.3 notes. Holds stay: #52, #42/#63 (~15 Dec).
+- No article shipped. Leo and Grace not needed (no prices, no draft); Priya rebuttal skipped (both pitches conceded in substance).
+- Process note: Priya had no shell; Max registered her pitches.

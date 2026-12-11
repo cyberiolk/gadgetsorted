@@ -1,4 +1,5 @@
-- No new article tonight. Priya found nothing new with an official source (Microsoft release health and Apple's security page unchanged).
-- Added the evening minutes, meeting record and decision log only.
-- Holding iOS 27.3 until Apple posts notes, and the new-phone set-up hub until about 15 Dec.
-- Unsure: Priya didn't check outages or sale events tonight.
+- No new article today. Priya pitched two items and Daniel opposed both, and I agreed.
+- Killed: a date-only update to the Phone Link calling post, because nothing changed. Also killed a Copilot key news post, because the claim wasn't fully verified.
+- Checked nbn, Apple status and The Good Guys Boxing Day page. No outages and nothing new to write about.
+- Still on hold: iOS 27.3 (waiting for Apple notes) and the new-phone hub (around 15 Dec).
+- Only newsroom notes changed (minutes, decisions, meeting record). No site content was touched.
