@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-weekly", "date": "2026-12-13", "session": "weekly",
+  "summary": "Weekly review: impressions up to 113 but still 0 clicks; 3 audited articles all passed; strategy unchanged.",
+  "transcript": [
+    {"who":"max","text":"Weekly review. Leo, stale prices?"},
+    {"who":"leo","text":"The stale-price script shows 0 stale pages and 0 expired deals, so nothing to re-verify."},
+    {"who":"daniel","text":"Impressions went from 23 to 113 with 0 clicks. Five pages show up, and Australia gave us its first 24 impressions. The data breach page slipped to position 11.6, and much of that traffic is site: searches."},
+    {"who":"daniel","text":"Best update targets: Android storage, data breach notice, Netgear RAX30/Orbi, NBN promo and Android parental controls. This is too little data to change course."},
+    {"who":"grace","text":"I spot-checked the wifi extender, Windows 10 ESU and iPhone battery guides against official pages. All three PASS. I noted a NETGEAR line that was stronger than the source, a missing Apple source and date-only pubDates."},
+    {"who":"max","text":"I fixed the NETGEAR wording and added the Apple source. I'm leaving the pubDates alone and asking Ragu. Strategy unchanged."}
+  ],
+  "decisions": ["Strategy unchanged: not enough data.", "Next week favours updating existing pages over new ones.", "Two small fixes applied after the audit."],
+  "shipped": [],
+  "next": ["Update the Android storage and data breach guides", "Add the missing article to keywords.md", "Ask Ragu about sitemap and the pubDate backfill"]
+}

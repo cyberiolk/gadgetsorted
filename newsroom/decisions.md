@@ -209,3 +209,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: Christmas phone set-up hub (#42) as pitched; Daniel's "before you wipe your old phone" angle held as #70 for ~15 Dec.
 - #67 unchanged (still Investigating); #52 iOS 27.3 still held (no Apple notes). Leo not needed (no prices).
 - Process note: Priya and Daniel had no shell; Max registered pitches and decisions.
+
+## 2026-12-13 weekly
+- Strategy unchanged: 0 clicks and 113 impressions is too little data to justify a change.
+- Price audit: stale-prices reported 0 stale pages and 0 expired deals, so no price-analyst run was needed.
+- Grace spot-checked 3 articles (wifi extender vs mesh, Windows 10 ESU, iPhone battery health): all PASS. Applied two small fixes (softened a NETGEAR PLC line, added an Apple source).
+- Next week favours updating existing pages (Android storage, data breach notice, Netgear firmware, NBN promo, Android parental controls) over new ones.
