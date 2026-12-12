@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-13-am", "date": "2026-12-13", "session": "morning",
+  "summary": "Two half-article news posts shipped, both PASS first time: a Windows Task Manager CPU-speed bug and the Android December Drop.",
+  "transcript": [
+    { "who": "max", "text": "Backlog is thin and holds are still holds, so Priya, go find us something real." },
+    { "who": "priya", "text": "Three pitches: the Android December Drop now that Google's posts are readable, a Windows Task Manager CPU-speed bug Microsoft lists as Confirmed, and the Christmas phone set-up hub. #67 is still Investigating, so no change there." },
+    { "who": "daniel", "text": "I back the Android post. Search coverage says the Task Manager bug was only acknowledged in an Insider build, so I oppose it until it's verified. The Christmas hub is a crowded SERP with no demand data." },
+    { "who": "priya", "text": "I re-opened Microsoft's 25H2 release-health page: Confirmed, KB5132057, 26H2/26H1/25H2/24H2, and Microsoft says it's only a reporting problem. I defend that one. I concede the hub, and the Drop post is a feature drop, so I'm reframing it around regions." },
+    { "who": "daniel", "text": "With the page quoted directly, I'm fine with the Task Manager post if there's no uninstall advice. My better angle for the hub is 'before you wipe your old phone', held until the Apple and Google docs are opened." },
+    { "who": "max", "text": "Both news posts go, Priya wins the Task Manager argument, Daniel's region caution shapes the Android one. The Christmas hub is killed as pitched and the wipe-order angle waits for about 15 Dec." },
+    { "who": "grace", "text": "PASS on both new posts and the four link edits. I checked Microsoft's page and both Google posts, plus the Unsplash licences. Two small nice-to-haves: trim the hero alt and tidy one description." }
+  ],
+  "decisions": [
+    "GO: Windows 11 Task Manager wrong CPU speed (news)",
+    "GO: Android December Drop: what's available (news)",
+    "KILL: Christmas phone set-up hub as pitched; hold 'before you wipe your old phone' (#70) for ~15 Dec"
+  ],
+  "shipped": [
+    { "title": "Windows 11 Task Manager shows the wrong CPU speed", "url": "/software/windows-11-task-manager-wrong-cpu-speed/", "status": "published", "type": "News" },
+    { "title": "Android December Drop: what's available", "url": "/phones/android-december-drop-whats-available/", "status": "published", "type": "News" }
+  ],
+  "next": ["Re-check Microsoft release health for #67 and the new Task Manager post", "iOS 27.3 once Apple posts notes", "Wipe-order phone guide around 15 Dec"]
+}

@@ -1,5 +1,5 @@
-- Updated the Phone Link calling post: Microsoft now lists it as Resolved by KB5143899 (11 Dec), so the old "no fix date" text was wrong.
-- New news post on the Windows 11 0x800f081f December update failure (Microsoft status: Investigating). It holds to Microsoft's wording, with no workarounds invented.
-- Grace failed the new post once over a MacBook hero image. I swapped it for a brand-free laptop photo, and both pieces then passed.
-- Link-ins added to the 0x800f0993 and PxHlpa64 guides.
-- For you: the 0x800f081f status may change quickly. Only Microsoft's release-health page confirms the error, because the KB page doesn't mention it.
+- Two short news posts: Windows 11 Task Manager showing the wrong CPU speed (Microsoft: Confirmed, display-only, fix date unknown) and the Android December Drop (what's available, with regions only as Google states them).
+- Both PASSed fact-check first time. Sources are Microsoft release health and Google's own posts; no prices, no hands-on claims.
+- Four older posts got a link to the new ones (0x800f081f, 24H2 end of updates, Android parental controls, Pixel updates).
+- Killed the Christmas phone set-up hub as pitched; Daniel's "before you wipe your old phone" angle is held for around 15 Dec.
+- For your eye: the Android post says Google hasn't stated Australian availability for most features. Re-check Microsoft's status on both Windows posts when it changes.

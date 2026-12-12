@@ -202,3 +202,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - GO: new news post #67, Windows 11 December update fails with 0x800f081f (Investigating). Daniel backed with conditions: Microsoft wording only, no invented workarounds. FAIL once on hero (MacBook photo, unverified page), swapped, PASS.
 - Holds stay: #52 iOS 27.3, #42/#63 around 15 Dec. Backlog has few open items, so no re-rank.
 - Process note: Priya and Daniel had no shell; Max registered pitches. Re-check #67 when Microsoft posts a mitigation.
+
+## 2026-12-13 am
+- GO: Windows 11 Task Manager wrong CPU speed news (#68). Priya quoted Microsoft release health (Confirmed); Daniel opposed on search evidence of Insider-only acknowledgement, Priya rebutted with the page itself; conditions accepted (no uninstall advice). PASS first time.
+- GO: Android December Drop news (#69), re-pitch of #58 with Google's posts. Daniel backed; Priya conceded the framing (Drop, not Android 17) and region wording only as Google states. PASS first time.
+- KILL: Christmas phone set-up hub (#42) as pitched; Daniel's "before you wipe your old phone" angle held as #70 for ~15 Dec.
+- #67 unchanged (still Investigating); #52 iOS 27.3 still held (no Apple notes). Leo not needed (no prices).
+- Process note: Priya and Daniel had no shell; Max registered pitches and decisions.
