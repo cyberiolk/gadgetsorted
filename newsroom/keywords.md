@@ -31,3 +31,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | is boxing day sale price real | /software/check-boxing-day-tech-deal-good-price/ | both | published |
 | android parental controls set up child phone | /phones/android-parental-controls-set-up-child-phone/ | both | published |
 | windows 11 bluetooth hands-free calling not working phone link | /software/windows-11-bluetooth-hands-free-phone-link-calls/ | both | published |
+| windows 11 december update error 0x800f081f | /software/windows-11-december-update-error-0x800f081f/ | both | published |

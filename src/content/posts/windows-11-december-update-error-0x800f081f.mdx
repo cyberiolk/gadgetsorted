@@ -1,0 +1,72 @@
+---
+title: "Windows 11 December Update Fails With Error 0x800f081f"
+description: "Microsoft is investigating Windows 11 December update failures with error 0x800f081f, some stopping at 99%. Here is what it says, as of 12 December."
+pubDate: 2026-12-12T17:19:44+11:00
+type: news
+category: software
+region: both
+tags: [windows-11, windows-update, kb5135566, error-codes]
+appliesTo: ["Windows 11 24H2", "Windows 11 25H2", "Windows 11 26H2"]
+targetKeyword: "windows 11 december update error 0x800f081f"
+faq:
+  - q: "Has Microsoft confirmed the 0x800f081f error?"
+    a: "Microsoft lists it on its release health page with the status Investigating. The entry was opened on 11 December 2026 at 17:35 PT and last updated at 17:50 PT."
+  - q: "Which Windows versions are affected?"
+    a: "Microsoft lists Windows 11 versions 26H2, 25H2 and 24H2. Windows 11 26H1 isn't listed on the 25H2 page we checked."
+  - q: "Is there a workaround?"
+    a: "Microsoft hasn't published one. It says it is investigating the installation failures and potential mitigations, and that more information will be provided as it becomes available."
+  - q: "Why does it stop at 99%?"
+    a: "Microsoft says that in some cases installation might progress to 99% before failing. It hasn't given a cause."
+  - q: "Is this the same as error 0x800f0993?"
+    a: "Microsoft lists them as separate issues with different error codes, and doesn't link them."
+sources:
+  - title: "Microsoft Learn: Windows 11, version 25H2 known issues and notifications"
+    url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
+  - title: "Microsoft Support: December 8, 2026 update, KB5135566"
+    url: "https://support.microsoft.com/help/5135566"
+heroImage: "https://images.unsplash.com/photo-1658988332863-0461ddfb6341?auto=format&fit=crop&w=1600&q=80"
+heroAlt: "A laptop keyboard in blue light"
+heroSource: unsplash
+heroCredit: "Alexey Demidov / Unsplash"
+heroCreditUrl: "https://unsplash.com/@alexeydemidov?utm_source=gadgetsorted&utm_medium=referral"
+heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
+draft: false
+---
+
+Microsoft says the December 2026 Windows 11 security update (KB5135566) might repeatedly fail to install with error 0x800f081f. Its status is **Investigating**, and it says an initial investigation indicates affected devices had previously installed the October 2026 preview update. Microsoft hasn't published a workaround.
+
+As of 12 December 2026, Sydney time. Microsoft last updated this entry on 11 December, 17:50 PT. The status can change, so re-check the page.
+
+## What Microsoft says
+
+Microsoft says some devices "might successfully download the December update but encounter error 0x800f081f during installation." It adds: "In some cases, installation might progress to 99% before failing." The failures can repeat, and can affect later updates too.
+
+On the cause, Microsoft only says that "an initial investigation indicates" affected devices had previously installed the October 2026 preview update (KB5127936). That's a hedge, not a confirmed cause, and we won't treat it as one.
+
+## Who is affected
+
+Microsoft's release health page lists Windows 11 26H2, 25H2 and 24H2. Windows 11 26H1 isn't listed. It says "some" devices, and the summary says the error is observed only on devices that had previously installed the October preview update.
+
+## What we don't know yet
+
+- The cause. Microsoft hasn't stated one.
+- Any workaround or date. Microsoft says it is investigating "the installation failures and potential mitigations" and will share more information.
+- Whether the update's own page covers it. Microsoft's KB5135566 support page doesn't mention 0x800f081f. Only the release health page does.
+
+## What to do now
+
+Microsoft has published nothing for you to try, and we won't guess. Our own advice, not Microsoft's: don't run repair commands or force repeated reinstalls on the strength of this entry alone. Keep Windows Update running and check back.
+
+To check if you're affected, open **Settings > Windows Update > Update history** and look for a failed KB5135566 entry. On a work PC, tell your IT team.
+
+Our [Windows update error 0x800f0993 guide](/software/windows-11-update-error-0x800f0993/) covers a different code with a different Microsoft entry, so don't assume its fixes apply here.
+
+<Callout type="info" title="Same in Australia and the US">
+Microsoft publishes this as a single worldwide notice, so it applies in Australia and the US alike.
+</Callout>
+
+## Other December issues
+
+- Microsoft lists the Bluetooth calling problem as resolved. See our [Phone Link calling fix](/software/windows-11-bluetooth-hands-free-phone-link-calls/).
+- The [PxHlpa64.sys boot loop](/software/windows-11-pxhlpa64-driver-boot-loop/) is listed as resolved by KB5135566.
+- Not sure which version you run? See [which Windows 11 version you are on](/software/windows-11-24h2-end-of-updates-move-to-26h2/).

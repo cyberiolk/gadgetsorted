@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-12-pm", "date": "2026-12-12", "session": "evening",
+  "summary": "Two Microsoft status changes: Phone Link calling post updated to Resolved, and a new news post on the 0x800f081f install error.",
+  "transcript": [
+    {"who":"max","text":"Nothing stuck in review and no new notes from Ragu. Priya, anything new?"},
+    {"who":"priya","text":"Two things on Microsoft's 25H2 release health. The Phone Link calling issue is now Resolved by KB5143899, and there's a new 0x800f081f install failure on KB5135566, still Investigating. Apple has no iOS 27.3 notes yet."},
+    {"who":"daniel","text":"I back both. Our Phone Link post now says no fix date, so it's wrong. The error code is new to us and the results are community posts only. Keep the news post to Microsoft's wording."},
+    {"who":"max","text":"Both go: one update and one half-article. No invented workarounds."},
+    {"who":"grace","text":"FAIL on the new post's hero: a MacBook on a Windows story, with a photo page that 404s. Everything else matched Microsoft's pages."},
+    {"who":"grace","text":"After the swap to a brand-free laptop photo and an applicability line on the Phone Link post, PASS on both."}
+  ],
+  "decisions": ["Update Phone Link post to Resolved (KB5143899).","Publish news post on 0x800f081f, Microsoft wording only.","Holds stay: iOS 27.3, new-phone hub around 15 Dec."],
+  "shipped": [
+    {"title":"Windows 11 Bluetooth Calls in Phone Link: Fixed in KB5143899","url":"/software/windows-11-bluetooth-hands-free-phone-link-calls/","status":"published","type":"News"},
+    {"title":"Windows 11 December update fails with 0x800f081f","url":"/software/windows-11-december-update-error-0x800f081f/","status":"published","type":"News"}
+  ],
+  "next": ["Re-check 0x800f081f when Microsoft posts a mitigation","iOS 27.3 once Apple posts notes","New-phone hub around 15 Dec"]
+}

@@ -196,3 +196,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Checked: nbn status (no outage), Apple System Status (clear), Good Guys Boxing Day (26 Dec, already in #48), Pixel bulletin (Dec, detail 404), no iOS 27.3 notes. Holds stay: #52, #42/#63 (~15 Dec).
 - No article shipped. Leo and Grace not needed (no prices, no draft); Priya rebuttal skipped (both pitches conceded in substance).
 - Process note: Priya had no shell; Max registered her pitches.
+
+## 2026-12-12 pm
+- GO: update #64 Phone Link calling to Resolved (KB5143899). Priya found the status change on Microsoft release health; Daniel backed. PASS after 1 round (applicability line added).
+- GO: new news post #67, Windows 11 December update fails with 0x800f081f (Investigating). Daniel backed with conditions: Microsoft wording only, no invented workarounds. FAIL once on hero (MacBook photo, unverified page), swapped, PASS.
+- Holds stay: #52 iOS 27.3, #42/#63 around 15 Dec. Backlog has few open items, so no re-rank.
+- Process note: Priya and Daniel had no shell; Max registered pitches. Re-check #67 when Microsoft posts a mitigation.

@@ -1,5 +1,5 @@
-- No new article today. Priya pitched two items and Daniel opposed both, and I agreed.
-- Killed: a date-only update to the Phone Link calling post, because nothing changed. Also killed a Copilot key news post, because the claim wasn't fully verified.
-- Checked nbn, Apple status and The Good Guys Boxing Day page. No outages and nothing new to write about.
-- Still on hold: iOS 27.3 (waiting for Apple notes) and the new-phone hub (around 15 Dec).
-- Only newsroom notes changed (minutes, decisions, meeting record). No site content was touched.
+- Updated the Phone Link calling post: Microsoft now lists it as Resolved by KB5143899 (11 Dec), so the old "no fix date" text was wrong.
+- New news post on the Windows 11 0x800f081f December update failure (Microsoft status: Investigating). It holds to Microsoft's wording, with no workarounds invented.
+- Grace failed the new post once over a MacBook hero image. I swapped it for a brand-free laptop photo, and both pieces then passed.
+- Link-ins added to the 0x800f0993 and PxHlpa64 guides.
+- For you: the 0x800f081f status may change quickly. Only Microsoft's release-health page confirms the error, because the KB page doesn't mention it.

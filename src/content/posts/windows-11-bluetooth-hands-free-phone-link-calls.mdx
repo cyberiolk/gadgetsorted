@@ -1,20 +1,23 @@
 ---
-title: "Windows 11 Bluetooth Calls Failing in Phone Link After Update"
-description: "Microsoft confirms Bluetooth hands-free calling can fail after KB5135566. Here is what its release health page says, who is affected and what to do now."
+title: "Windows 11 Bluetooth Calls in Phone Link: Fixed in KB5143899"
+description: "Microsoft says the Windows 11 Bluetooth hands-free calling bug that broke Phone Link calls is resolved from 11 December. Here is what to install."
 pubDate: 2026-12-10T17:19:39+11:00
+updatedDate: 2026-12-12T17:19:44+11:00
 type: news
 category: software
 region: both
-tags: [windows-11, phone-link, bluetooth, kb5135566, windows-update]
-appliesTo: ["Windows 11"]
+tags: [windows-11, phone-link, bluetooth, kb5135566, kb5143899, windows-update]
+appliesTo: ["Windows 11 24H2", "Windows 11 25H2", "Windows 11 26H1", "Windows 11 26H2"]
 targetKeyword: "Windows 11 Bluetooth hands-free calling not working Phone Link"
 faq:
-  - q: "Has Microsoft confirmed the Bluetooth calling problem?"
-    a: "Yes. Microsoft's release health pages for Windows 11 versions 24H2, 25H2 and 26H2 list it with the status Confirmed, last updated 2026-12-09 at 21:50 PT, with KB5135566 as the originating update."
-  - q: "Is there a fix yet?"
-    a: "Not one Microsoft has released for home users, as of 2026-12-10. It says a resolution is planned for a future Windows update, and that a Phone Link update should be available in the short term. It gives no date."
+  - q: "Has Microsoft fixed the Bluetooth calling problem?"
+    a: "Microsoft lists it as Resolved. It says the issue was resolved by Windows updates released December 11, 2026 (KB5143899), and later. The entry shows it resolved on 2026-12-11 at 14:00 PT."
+  - q: "Do I need a workaround?"
+    a: "Microsoft says no if you install an update released December 11, 2026 or later. For PCs on an earlier update, it says a temporary mitigation is available for IT administrators through Microsoft Support for business."
   - q: "Do messages and notifications in Phone Link still work?"
-    a: "Microsoft says other Phone Link features, such as messaging and notifications, are expected to function normally. The Calls tab and dial pad are the parts affected."
+    a: "Microsoft says other Phone Link features, such as messaging and notifications, are expected to function normally. The Calls tab and dial pad were the parts affected."
+  - q: "Are Bluetooth headphones and speakers affected?"
+    a: "Microsoft says Bluetooth audio devices like speakers and headphones are not impacted."
 sources:
   - title: "Microsoft Learn: Windows 11, version 25H2 known issues and notifications"
     url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
@@ -26,6 +29,8 @@ sources:
     url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h1"
   - title: "Microsoft Support: KB5135566"
     url: "https://support.microsoft.com/help/5135566"
+  - title: "Microsoft Support: KB5143899"
+    url: "https://support.microsoft.com/help/5143899"
 heroImage: "https://images.unsplash.com/photo-1549206464-82c129240d11?auto=format&fit=crop&w=1600&q=80"
 heroAlt: "Gray and black wireless headphones resting on a desk"
 heroSource: unsplash
@@ -35,36 +40,36 @@ heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium
 draft: false
 ---
 
-Microsoft has confirmed that after the 8 December update (KB5135566), some Windows 11 PCs pair with a phone over Bluetooth but can't make or take hands-free calls. For home users, Microsoft lists no workaround yet. It says a fix is planned for a future Windows update, and a Phone Link update should arrive "in the short term".
+Microsoft now lists the Bluetooth hands-free calling problem as **Resolved**. It says the fix came in Windows updates released December 11, 2026 (KB5143899), and later, so install the latest update and you don't need a workaround.
 
-Checked 2026-12-10, status as shown on Microsoft release health at that time. The status can change, so check the page again before you act.
+Status as of 12 December 2026, Sydney time, per Microsoft release health (last updated 11 December, 16:47 PT). The status can change, so re-check the page.
 
-## What Microsoft says is happening
+## What happened
 
-Microsoft's release health entry is titled "Bluetooth hands-free calling might fail after installing Windows updates" and its status is **Confirmed**. It says affected devices might pair and connect to a Bluetooth phone, but hands-free calling might stay unavailable. In some cases, the hands-free speaker and microphone endpoints might be missing or fail to become available.
+After the 8 December update (KB5135566), some Windows 11 PCs could pair and connect to a Bluetooth phone, but hands-free calling might stay unavailable. In Phone Link, Microsoft says you might have seen an error similar to "We couldn't connect to your mobile device" in the Calls tab, or found the dial pad unavailable. That covered Android phones and iPhones.
 
-In Phone Link, Microsoft says you might see an error similar to "We couldn't connect to your mobile device" in the Calls tab, or find the dial pad unavailable. That covers both Android phones and iPhones. Microsoft says other Phone Link features, such as messaging and notifications, are expected to work normally. It adds that other Bluetooth apps that rely on hands-free calling can also be affected. It doesn't say anything about music or other Bluetooth audio, so we won't guess.
+Microsoft says other Phone Link features, such as messaging and notifications, are expected to function normally. It also says "Bluetooth audio devices like speakers and headphones are not impacted."
 
-## Who is affected
+## Which Windows versions
 
-Microsoft's page lists Windows 11 versions 26H2, 25H2 and 24H2 as affected, and says "some" devices, not all. It doesn't name any hardware or phone models. Not sure which version you run? Our guide on [which Windows 11 version you are on](/software/windows-11-24h2-end-of-updates-move-to-26h2/) shows how to check.
+Microsoft lists Windows 11 26H2, 26H1, 25H2 and 24H2. Not sure which you run? See [which Windows 11 version you are on](/software/windows-11-24h2-end-of-updates-move-to-26h2/).
 
-Windows 11 26H1 has no entry for this issue on its own release health page as of today.
+## How to get the fix
 
-## What you can do now
+Go to **Settings > Windows Update**, select **Check for updates**, and install the latest update. Microsoft says: "If you install an update released December 11, 2026 or later, you do not need to use a workaround for this issue."
 
-Honestly, not much, and we'd rather say that than invent a fix. Microsoft's only listed mitigation is for IT administrators, who can apply it by contacting Microsoft Support for business. If this is a work or school PC, ask your IT team.
+Microsoft's KB5143899 page lists the update as released December 11, 2026, and says it installs automatically through Windows Update.
 
-If you manage your own PC, Microsoft lists no consumer step. Microsoft hasn't given a date for either fix, and neither have we.
+Microsoft's KB page says KB5143899 applies to Windows 11 26H2, 25H2 and Enterprise/Education 24H2. Home and Pro PCs on 24H2 need to move to 25H2 or 26H2 first, and our [24H2 end-of-updates guide](/software/windows-11-24h2-end-of-updates-move-to-26h2/) explains how.
+
+If a PC is still on an earlier update, Microsoft says a temporary mitigation is available for IT administrators through Microsoft Support for business. On a work or school PC, ask your IT team.
+
+## If the update won't install
+
+That's a different problem. Microsoft lists a separate issue where the December update might fail with error 0x800f081f, and it's still being investigated. See [Windows 11 December update error 0x800f081f](/software/windows-11-december-update-error-0x800f081f/). For error 0x800f0993, use our [Windows update error 0x800f0993 guide](/software/windows-11-update-error-0x800f0993/).
 
 <Callout type="info" title="Same in Australia and the US">
 Microsoft publishes this as a single worldwide notice, so it applies in Australia and the US alike.
 </Callout>
 
-## What to watch for
-
-- Check **Settings > Windows Update** and the Microsoft Store for a Phone Link update. Microsoft says it should come in the short term.
-- Re-read the release health page for this entry. Microsoft says information will be shared as soon as it's available.
-- If the update itself won't install, see our guide to [Windows update error 0x800f0993](/software/windows-11-update-error-0x800f0993/).
-
-Related reading: [another recent Windows 11 problem](/software/windows-11-pxhlpa64-driver-boot-loop/), the PxHlpa64.sys boot loop, which Microsoft lists as resolved by this same December update.
+Related reading: [another recent Windows 11 problem](/software/windows-11-pxhlpa64-driver-boot-loop/), the PxHlpa64.sys boot loop, which Microsoft lists as resolved by the December update (KB5135566).
