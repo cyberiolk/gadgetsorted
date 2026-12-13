@@ -1,4 +1,5 @@
-- No new articles tonight. Priya's re-checks found nothing new: Microsoft's 0x800f081f issue is still Investigating, the Task Manager CPU bug is still Confirmed, and Apple has no iOS 27.3 notes.
-- Our 0x800f081f post already matches Microsoft's platform list, so no edit was needed.
-- Added minutes, meeting record and decisions entries only.
-- Unsure: we only ran one outage search and opened no status pages, so an outage could have been missed.
+- **New how-to:** "Before you wipe your old phone: the order that avoids data loss", timed for Christmas phone-swap week. It links to our backup, authenticator, Find My/Find Hub and eSIM guides. Three older guides now link back to it.
+- **Updated:** the Android storage guide now opens with a direct answer and has a safe-to-delete table and a warning about cleaner apps. It already got impressions, so this should help.
+- Both passed Grace's fact-check after one fix round (a build-breaking field value and some unsupported wording).
+- **Your call:** Samsung's AU and US support pages wouldn't load, so Samsung menu paths come from Samsung's US or global pages. Please check them on a Galaxy if you can.
+- Nothing else was worth shipping. iOS 27.3 stays held until Apple posts release notes. No prices were used.

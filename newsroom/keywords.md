@@ -34,3 +34,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | windows 11 december update error 0x800f081f | /software/windows-11-december-update-error-0x800f081f/ | both | published |
 | task manager cpu speed wrong windows 11 kb5132057 | /software/windows-11-task-manager-wrong-cpu-speed/ | both | published |
 | android december drop features | /phones/android-december-drop-whats-available/ | both | published |
+| before you wipe old phone checklist | /phones/before-you-wipe-your-old-phone-checklist/ | both | published |

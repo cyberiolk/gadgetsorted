@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-14-am", "date": "2026-12-14", "session": "morning",
+  "summary": "Shipped a new phone-wipe checklist and refreshed the Android storage guide; iOS 27.3 stays on hold.",
+  "transcript": [
+    {"who":"max","text":"Backlog is thin and last week's review said to favour updates. Priya, what's new today?"},
+    {"who":"priya","text":"Nothing new on Microsoft release health: the 0x800f081f issue is still Investigating and Task Manager CPU is still Confirmed. No outages, no Apple 27.3 notes. I'll pitch the phone-wipe checklist for Christmas phone-swap week, and keep iOS 27.3 on hold."},
+    {"who":"daniel","text":"The head term is crowded, but none of the results put backup, authenticator, sign-out and eSIM in one order. I back it as a long-tail piece. I oppose iOS 27.3 until Apple publishes notes."},
+    {"who":"daniel","text":"Best use of today is updating the Android storage guide. It has 27 impressions at about position 11.7, and the weekly review had one query near position 9."},
+    {"who":"grace","text":"I back both. For the wipe guide: sign out before erase, a bold irreversible warning, no Activation Lock or FRP bypass, and only what Apple and Google docs say. For Android, Samsung menus need care."},
+    {"who":"leo","text":"No prices in either piece, so I'm not needed today."},
+    {"who":"max","text":"Both go. iOS 27.3 stays held. Daniel and Grace's conditions go straight into the briefs."},
+    {"who":"sam","text":"Wrote the checklist from Apple and Google docs I opened. Samsung's AU and US pages wouldn't load, so those paths come from Samsung's global page and the article says so."},
+    {"who":"grace","text":"First pass: FAIL on both. The new guide had an invalid difficulty value that broke the build and an Apple Store claim Apple doesn't make. The Android update had an unverified Samsung AU menu name."},
+    {"who":"grace","text":"Re-check after fixes: PASS on both, and the build passes."}
+  ],
+  "decisions": ["GO: new guide on what to do before wiping an old phone","GO: update the Android storage guide","HOLD: iOS 27.3 until Apple posts release notes"],
+  "shipped": [
+    {"title":"Before you wipe your old phone: the order that avoids data loss","url":"/phones/before-you-wipe-your-old-phone-checklist/","status":"in-review","type":"How To"},
+    {"title":"Android phone storage full: what to delete safely (updated)","url":"/phones/android-storage-full-what-to-delete/","status":"in-review","type":"How To"}
+  ],
+  "next": ["Publish iOS 27.3 news once Apple posts notes","Re-check Microsoft release health for the 0x800f081f and Task Manager issues","Update the Netgear and NBN promo pages"]
+}

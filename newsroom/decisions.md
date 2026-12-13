@@ -220,3 +220,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO PITCHES: Priya re-checked Microsoft release health (#67 still Investigating, #68 still Confirmed, no mitigation or fix date) and Apple security page (no iOS 27.3). No new consumer issue. Our #67 page already lists only 26H2/25H2/24H2, so no edit needed.
 - HOLD: #52 iOS 27.3, #70 (~15 Dec, open Apple/Google transfer docs first). Backlog has 2 open items, so no re-rank. No article shipped; Daniel, Leo, Grace not needed.
 - Gap: outage and sale pages not opened directly (one search only).
+
+## 2026-12-14 am
+- GO: new fix-guide #70 phone-wipe checklist. Priya pitched, Daniel backed as long-tail order-of-steps (SERP generic/dated, none sequences backup/authenticator/sign-out/eSIM), Grace backed with conditions (sign-out before erase, no Activation Lock/FRP bypass). PASS after 1 fix round.
+- GO: update #71 Android storage guide (Daniel: closest quick win, ~pos 9). Grace's Samsung conditions applied; PASS after 1 fix round.
+- KILL/HOLD: iOS 27.3 (#52), no Apple release notes. Priya and Daniel agreed.
+- Housekeeping: keywords.md checked, no missing row (all 30 posts mapped). Leo not needed (no prices). Rebuttal round skipped (no contested pitch).
+- Process note: Priya had no shell; Max registered her pitches. Samsung AU/US support pages unreadable; re-verify Samsung menu paths later.
