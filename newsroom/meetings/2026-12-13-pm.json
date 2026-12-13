@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-13-pm", "date": "2026-12-13", "session": "evening",
+  "summary": "Quiet evening: re-checks found no changes, so nothing new was published.",
+  "transcript": [
+    {"who":"max","text":"Morning shipped two news posts. Priya, what's changed since 8am?"},
+    {"who":"priya","text":"Not much. Microsoft's release health still has 0x800f081f as Investigating and the Task Manager CPU bug as Confirmed with no fix date. Apple has no iOS 27.3 notes yet."},
+    {"who":"priya","text":"I found no new consumer issue, so I'm not pitching. I'd rather say that than pad the list."},
+    {"who":"max","text":"Agreed. I checked our 0x800f081f post and it already lists only 26H2, 25H2 and 24H2, so it needs no edit."},
+    {"who":"max","text":"No pitches means no debate and no article. Holds stay: iOS 27.3 and the 'before you wipe your phone' guide around 15 Dec."}
+  ],
+  "decisions": ["No new articles tonight", "Hold #52 and #70", "Re-check #67 and #68 after Microsoft's next update"],
+  "shipped": [],
+  "next": ["Re-check #67/#68 on release health", "#70 and #52 around 15 Dec"]
+}

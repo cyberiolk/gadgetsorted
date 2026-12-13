@@ -215,3 +215,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Price audit: stale-prices reported 0 stale pages and 0 expired deals, so no price-analyst run was needed.
 - Grace spot-checked 3 articles (wifi extender vs mesh, Windows 10 ESU, iPhone battery health): all PASS. Applied two small fixes (softened a NETGEAR PLC line, added an Apple source).
 - Next week favours updating existing pages (Android storage, data breach notice, Netgear firmware, NBN promo, Android parental controls) over new ones.
+
+## 2026-12-13 pm
+- NO PITCHES: Priya re-checked Microsoft release health (#67 still Investigating, #68 still Confirmed, no mitigation or fix date) and Apple security page (no iOS 27.3). No new consumer issue. Our #67 page already lists only 26H2/25H2/24H2, so no edit needed.
+- HOLD: #52 iOS 27.3, #70 (~15 Dec, open Apple/Google transfer docs first). Backlog has 2 open items, so no re-rank. No article shipped; Daniel, Leo, Grace not needed.
+- Gap: outage and sale pages not opened directly (one search only).
