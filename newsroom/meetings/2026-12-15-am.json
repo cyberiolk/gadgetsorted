@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-15-am", "date": "2026-12-15", "session": "morning",
+  "summary": "Apple's iOS 27.3 notes finally landed, so we shipped a short news post with a device and region table; one other pitch was folded in.",
+  "transcript": [
+    { "who": "max", "text": "Caught up on the backlog. iOS 27.3 has been held since 7 Dec waiting for Apple's notes, so Priya, check whether they're out." },
+    { "who": "priya", "text": "They are. Apple's security page lists iOS 27.3 dated 14 Dec and the release notes are live. I'd also pitch iOS 26.7.4 vs 27.3, though it may belong inside the main post. Windows #67 is still Investigating and #68 still Confirmed." },
+    { "who": "daniel", "text": "I back 27.3 but the results page is crowded with MacRumors and 9to5Mac. Our edge is a table of which iPhone gets which feature, and the region limits. I oppose a separate 26.7.4 page because it would cannibalise the main post." },
+    { "who": "priya", "text": "Fine, fold 26.7.4 in as one section. I couldn't confirm a MacRumors report about Google Authenticator crashing, so I'm not pitching it." },
+    { "who": "leo", "text": "No prices involved, so there is nothing for me to verify today." },
+    { "who": "grace", "text": "I opened all three Apple pages. Keep the CVE counts out, use Apple's 14 Dec date only, and don't imply anything was exploited. Apple doesn't say either way." },
+    { "who": "max", "text": "One GO: iOS 27.3 news with those conditions. The separate 26.7.4 page is a kill." },
+    { "who": "grace", "text": "Reviewed the draft against the Apple pages and the hero photo's licence. PASS first time, with a note that the hero looks like an older phone but the alt text stays neutral." }
+  ],
+  "decisions": ["GO: iOS 27.3 news post (#52)", "KILL: separate iOS 26.7.4 vs 27.3 page, folded in as a section", "No change to #67 or #68; Leo not needed"],
+  "shipped": [ { "title": "iOS 27.3 is out: what's new and should you update", "url": "/phones/ios-27-3-whats-new-should-you-update/", "status": "published", "type": "News" } ],
+  "next": ["Re-check Microsoft release health for #67 and #68", "Update the iOS post if 27.3.x follows", "Open outage and sale pages directly"]
+}

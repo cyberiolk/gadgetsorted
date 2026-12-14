@@ -233,3 +233,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL (as a new page): Bunnings data breach news. Only iTnews front page and a snippet; Bunnings notice returned 403; story developing; overlaps #8. Revisit only if a primary source can be opened, as a section update to #8.
 - Backlog has 1 open idea besides holds, so no re-rank. Daniel, Leo, Grace not needed (nothing produced).
 - Gap: outage and sale pages not opened.
+
+## 2026-12-15 am
+- GO: iOS 27.3 news (#52). Apple notes now published (14 Dec), meeting the hold condition. Daniel backed (crowded SERP, edge is device/region table); Grace backed after opening Apple pages. Conditions applied: no CVE counts, Apple's date only, no exploited framing. PASS first time.
+- KILL: separate iOS 26.7.4 vs 27.3 page (#73); Daniel opposed, folded in as a section.
+- #67 still Investigating, #68 still Confirmed, no change. Leo not needed (no prices). Rebuttal round skipped (Priya's weaker pitch folded, not contested).
+- Gaps: Scamwatch 403; outage and sale pages not opened. Unverified MacRumors report of Google Authenticator crash on iOS 27 left out.
+- Process note: Priya and Daniel had no shell; Max registered pitches.

@@ -1,5 +1,5 @@
-## Evening meeting 2026-12-14
-- No new articles. Priya found no confirmed new consumer issue (#67 still Investigating, #68 still Confirmed, no iOS 27.3).
-- Killed a Bunnings data breach pitch: the Bunnings notice returned 403, so no primary source; may revisit as an update to the breach checklist.
-- Updated decisions, backlog, minutes and meeting JSON only.
-- Unsure: outage and sale pages weren't opened.
+- **New news post:** "iOS 27.3 is out: what's new and should you update". Apple published its notes on 14 Dec, which was the condition for reviving the held iOS 27.3 idea.
+- **Why it's different:** a table of which iPhones get which features, region limits (Siri AI isn't in the EU or mainland China), and a short "stay on 26.7.4 or move to 27.3" section. Sources are Apple pages only.
+- **Kept out on purpose:** CVE counts, any "exploited" framing, and any hands-on claims. Fact-checker passed it first time.
+- **Housekeeping:** the Siri AI privacy and iPhone backup guides now link to the new post. Windows issues #67 and #68 are unchanged.
+- **Your call:** the hero photo is a free Unsplash image that looks like an older iPhone (alt text is neutral). Swap it if you have a better one.
