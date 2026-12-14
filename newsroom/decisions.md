@@ -227,3 +227,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL/HOLD: iOS 27.3 (#52), no Apple release notes. Priya and Daniel agreed.
 - Housekeeping: keywords.md checked, no missing row (all 30 posts mapped). Leo not needed (no prices). Rebuttal round skipped (no contested pitch).
 - Process note: Priya had no shell; Max registered her pitches. Samsung AU/US support pages unreadable; re-verify Samsung menu paths later.
+
+## 2026-12-14 pm
+- NO NEW ARTICLE. Priya re-checked Microsoft release health (#67 still Investigating, #68 still Confirmed, no fix dates) and Apple (latest iOS 27.2.1, no 27.3), so #52 stays held.
+- KILL (as a new page): Bunnings data breach news. Only iTnews front page and a snippet; Bunnings notice returned 403; story developing; overlaps #8. Revisit only if a primary source can be opened, as a section update to #8.
+- Backlog has 1 open idea besides holds, so no re-rank. Daniel, Leo, Grace not needed (nothing produced).
+- Gap: outage and sale pages not opened.

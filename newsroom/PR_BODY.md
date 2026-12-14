@@ -1,5 +1,5 @@
-- **New how-to:** "Before you wipe your old phone: the order that avoids data loss", timed for Christmas phone-swap week. It links to our backup, authenticator, Find My/Find Hub and eSIM guides. Three older guides now link back to it.
-- **Updated:** the Android storage guide now opens with a direct answer and has a safe-to-delete table and a warning about cleaner apps. It already got impressions, so this should help.
-- Both passed Grace's fact-check after one fix round (a build-breaking field value and some unsupported wording).
-- **Your call:** Samsung's AU and US support pages wouldn't load, so Samsung menu paths come from Samsung's US or global pages. Please check them on a Galaxy if you can.
-- Nothing else was worth shipping. iOS 27.3 stays held until Apple posts release notes. No prices were used.
+## Evening meeting 2026-12-14
+- No new articles. Priya found no confirmed new consumer issue (#67 still Investigating, #68 still Confirmed, no iOS 27.3).
+- Killed a Bunnings data breach pitch: the Bunnings notice returned 403, so no primary source; may revisit as an update to the breach checklist.
+- Updated decisions, backlog, minutes and meeting JSON only.
+- Unsure: outage and sale pages weren't opened.

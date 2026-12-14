@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-14-pm", "date": "2026-12-14", "session": "evening",
+  "summary": "Quiet evening: no confirmed new consumer issues, so no article shipped.",
+  "transcript": [
+    { "who": "max", "text": "Priya, anything new since this morning?" },
+    { "who": "priya", "text": "No change on #67 (Investigating) or #68 (Confirmed), and no iOS 27.3. One weak pitch: a Bunnings breach story, but the Bunnings notice returned 403." },
+    { "who": "max", "text": "Killed as a new page: no primary source, still developing, overlaps our breach checklist. Quality over volume." }
+  ],
+  "decisions": ["No new article tonight", "Kill Bunnings breach pitch unless a readable primary source appears", "iOS 27.3 stays on hold"],
+  "shipped": [],
+  "next": ["Re-check #67 and #68 on release health", "iOS 27.3 when Apple posts notes", "Check outage and sale pages"]
+}
