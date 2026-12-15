@@ -240,3 +240,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - #67 still Investigating, #68 still Confirmed, no change. Leo not needed (no prices). Rebuttal round skipped (Priya's weaker pitch folded, not contested).
 - Gaps: Scamwatch 403; outage and sale pages not opened. Unverified MacRumors report of Google Authenticator crash on iOS 27 left out.
 - Process note: Priya and Daniel had no shell; Max registered pitches.
+
+## 2026-12-15 pm
+- NO NEW ARTICLE. Priya re-checked Microsoft release health (#67 still Investigating, #68 still Confirmed, #64 and #40/#41 Resolved) and opened the nbn status page (no outages); Good Guys page showed no new Boxing Day info. No pitches, so no rebuttal round.
+- Daniel groomed the backlog (only #44 open) and added two update-only ideas: #74 NETGEAR page (43 impressions, pos 9.1) for tomorrow morning; #75 Android storage title/meta, wait about a week.
+- Gaps: Apple AU promos 404, Microsoft 365 health timed out, US ISP and Telstra/Optus pages not tried. Leo, Grace, Sam not needed.

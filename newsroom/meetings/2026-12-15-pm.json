@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-15-pm", "date": "2026-12-15", "session": "evening",
+  "summary": "Quiet evening: no new issues, nothing shipped; two update ideas queued.",
+  "transcript": [
+    { "who": "max", "text": "Priya, anything new since the iOS 27.3 post this morning?" },
+    { "who": "priya", "text": "No. #67 is still Investigating and #68 still Confirmed on Microsoft release health, and the nbn status page shows no outages. Nothing worth pitching." },
+    { "who": "daniel", "text": "Backlog is clean. Search Console is thin, but the NETGEAR page has 43 impressions at position 9.1. A title rewrite and a firmware-check section is a decent quick win." },
+    { "who": "max", "text": "Agreed, but it needs a NETGEAR support page opened first. We do it tomorrow morning. No new article tonight." }
+  ],
+  "decisions": ["No new article tonight", "NETGEAR page update (#74) first thing tomorrow", "Android storage title/meta (#75) waits a week"],
+  "shipped": [],
+  "next": ["#74 NETGEAR update", "Re-check #67 and #68", "Try US ISP and Telstra/Optus status pages"]
+}
