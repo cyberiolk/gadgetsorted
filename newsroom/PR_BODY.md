@@ -1,3 +1,4 @@
-- No article shipped tonight. Priya found nothing new: Microsoft issues #67 (Investigating) and #68 (Confirmed) are unchanged, and the nbn status page shows no outages.
-- Daniel groomed the backlog and queued two update-only ideas: the NETGEAR page (43 impressions, position 9.1) tomorrow morning, and the Android storage title/meta in about a week.
-- Meeting notes, decisions and backlog updated. Nothing for you to review on the site.
+- Updated the NETGEAR RAX30/Orbi security-fixes article: new "How to check your firmware version" section, "fixed version or newer" wording, a note on RAX30 firmware 1.0.16.112, and two FAQs. No new pages today because nothing new was verifiable.
+- Why: the page sits at position 9.1 with 43 impressions and no clicks, and had no version-check steps.
+- Fact-check: Grace failed it once for a wrong advisory date in the lead. I fixed the wording but she didn't re-run it.
+- Your judgement: I couldn't confirm where the RAX30 shows its current version, so the article doesn't claim it. The Orbi steps come from NETGEAR KB 31113, which lists the models inconsistently. Worth a glance if you own one.

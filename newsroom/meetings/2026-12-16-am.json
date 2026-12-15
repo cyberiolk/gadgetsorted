@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-16-am", "date": "2026-12-16", "session": "morning",
+  "summary": "A quiet news day: no new pages, one update to the NETGEAR security-fixes article that adds how to check your firmware version.",
+  "transcript": [
+    { "who": "max", "text": "Morning. Backlog is nearly empty, so Priya, only bring me things you can verify." },
+    { "who": "priya", "text": "Nothing new. Microsoft still lists the December update issue as Investigating and Task Manager as Confirmed, and Apple's latest is iOS 27.3, which we already cover. My one pitch is the NETGEAR page: add a firmware check section." },
+    { "who": "daniel", "text": "I back it as an update only. That page has 43 impressions at position 9.1 and no clicks, and it has no plain 'check your version' walkthrough. Watch for RAX30 firmware 1.0.16.112, which looks newer than the fix we name." },
+    { "who": "max", "text": "Go, update only, no new page. Leo isn't needed since there are no prices. The writer must reconcile the firmware versions from NETGEAR's own pages." },
+    { "who": "priya", "text": "Fine by me. I'd rather skip a new article than pad the schedule." },
+    { "who": "grace", "text": "FAIL on first pass: the lead gave the advisory date as 11 Nov, but NETGEAR's page says 12/01/2026. Everything else checked out against the NETGEAR pages, including the 'or newer' wording." },
+    { "who": "max", "text": "Date wording fixed. Shipping. Next up: the NBN promo page title and description, and a re-check of Microsoft's two open issues." }
+  ],
+  "decisions": ["GO: update the NETGEAR security-fixes page with a firmware check section (no new page)", "HOLD: Android storage title test (#75) until about 21 Dec"],
+  "shipped": [ { "title": "NETGEAR RAX30 and Orbi RBR350/RBS350 get security fixes (updated)", "url": "/internet/netgear-rax30-orbi-security-fixes/", "status": "published", "type": "News" } ],
+  "next": ["Refresh NBN promo page title and description", "Re-check Microsoft #67 and #68", "Revisit #75 around 21 Dec"]
+}

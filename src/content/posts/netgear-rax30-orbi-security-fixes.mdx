@@ -2,6 +2,7 @@
 title: "NETGEAR RAX30 and Orbi RBR350/RBS350 get security fixes"
 description: "NETGEAR has issued firmware fixes for the RAX30 and Orbi RBR350/RBS350. Here is how to check your version and update safely."
 pubDate: 2026-12-01
+updatedDate: 2026-12-16T07:18:27+11:00
 type: news
 category: internet
 region: both
@@ -12,7 +13,19 @@ faq:
     a: "No. NETGEAR's advisory rates CVE-2026-123180 as Medium. It says the attacker must already be authenticated to your Wi-Fi network. The advisory doesn't state that it's being exploited in the wild."
   - q: "Which firmware fixes the Orbi RBR350 and RBS350?"
     a: "Version 4.4.3.4, for both the router and the satellite, according to NETGEAR's November 2026 advisory (CVE-2026-123178). Update both units."
+  - q: "Where do I find my NETGEAR firmware version?"
+    a: "For Orbi models, NETGEAR's support article says to open orbilogin.com, log in, and look in the upper-right corner of the BASIC Home page. For the RAX30, NETGEAR's pages we opened don't say where the version is shown, so check your model's user manual under Documentation on netgear.com/support."
+  - q: "Is RAX30 firmware 1.0.16.112 also a fix?"
+    a: "NETGEAR's advisory names v1.0.15.110 as the fix. NETGEAR's 1.0.16.112 release page (13 Nov 2026) says only that it addresses security vulnerabilities, without naming any. It's a newer build, so installing the latest firmware is the safe move."
 sources:
+  - title: "NETGEAR: RAX30 Firmware Version 1.0.16.112"
+    url: "https://kb.netgear.com/000070978/RAX30-Firmware-Version-1-0-16-112"
+  - title: "NETGEAR: RBR350 / RBS350 Firmware Version 4.4.1.29"
+    url: "https://kb.netgear.com/000065106/RBR350-RBS350-Firmware-Version-4-4-1-29"
+  - title: "NETGEAR Support: Orbi firmware version article (KB 31113)"
+    url: "https://kb.netgear.com/31113"
+  - title: "NETGEAR Support: How do I check for new firmware and update my Nighthawk router?"
+    url: "https://kb.netgear.com/24217/How-do-I-check-for-new-firmware-and-update-my-Nighthawk-router"
   - title: "NETGEAR: November 2026 NETGEAR Security Advisory"
     url: "https://kb.netgear.com/000070971/November-2026-NETGEAR-Security-Advisory"
   - title: "NETGEAR Support: How do I update the firmware on my NETGEAR router with a web browser?"
@@ -25,7 +38,21 @@ heroCreditUrl: "https://unsplash.com/@dlxmedia?utm_source=gadgetsorted&utm_mediu
 heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
 ---
 
-**If you own a NETGEAR RAX30 or an Orbi RBR350/RBS350, check your firmware, update it, and turn on auto-update.** The fixed versions are v1.0.15.110 for the RAX30 and v4.4.3.4 for the Orbi RBR350 and RBS350. NETGEAR rates both flaws Medium, as of 1 Dec, per the advisory updated 11 Nov 2026.
+**If you own a NETGEAR RAX30 or an Orbi RBR350/RBS350, check your firmware, update it, and turn on auto-update.** The fixed versions are v1.0.15.110 for the RAX30 and v4.4.3.4 for the Orbi RBR350 and RBS350. NETGEAR rates both flaws Medium, in its November 2026 security advisory (last updated 12/01/2026, which we read as 1 Dec).
+
+## How to check your firmware version
+
+Compare the version your router reports with the fixed one: v1.0.15.110 for the RAX30, v4.4.3.4 for the RBR350 and RBS350.
+
+**Orbi RBR350 and RBS350.** NETGEAR's Orbi support article (KB 31113) lists both models. It says to connect to your Orbi network, open **orbilogin.com** in a browser and log in as admin. The firmware version appears in the upper-right corner of the **BASIC Home** page. That page covers many Orbi families, so if your screen looks different, check your model's manual. Check the satellite as well as the router.
+
+**RAX30.** The NETGEAR pages we opened don't say where the RAX30 shows its installed version. They do cover the update check below. For the version screen, open your model's user manual: go to netgear.com/support, enter RAX30 and click Documentation.
+
+If your number is lower than the fixed version, update. If it's higher, that's fine. NETGEAR's advisory doesn't use the words "or later", but it does tell owners to update to the latest firmware.
+
+<Callout type="info" title="About RAX30 v1.0.16.112">
+NETGEAR has also published RAX30 firmware v1.0.16.112 (13 Nov 2026). Its page says only that it addresses security vulnerabilities. It doesn't name CVEs or mention v1.0.15.110. We can't say what it fixes beyond that, so treat v1.0.15.110 as the version the advisory names and install the newest build NETGEAR offers.
+</Callout>
 
 ## Check and update your firmware
 
@@ -48,7 +75,7 @@ In plain English, the RAX30 flaw needs an attacker who has already joined your W
 
 ## Turn on auto-update
 
-NETGEAR strongly recommends automatic updates, and says devices with them on may already be patched. Don't assume. Open your router's admin page and confirm the version number matches the fixed one above. NETGEAR's advisory doesn't give a menu path for the auto-update setting, so check your model's support page.
+NETGEAR strongly recommends automatic updates, and says devices with them on may already be patched. Don't assume. Open your router's admin page and confirm the version number is the fixed one above or newer. NETGEAR's advisory doesn't give a menu path for the auto-update setting, so check your model's support page.
 
 ## Worth knowing
 

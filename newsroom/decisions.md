@@ -245,3 +245,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE. Priya re-checked Microsoft release health (#67 still Investigating, #68 still Confirmed, #64 and #40/#41 Resolved) and opened the nbn status page (no outages); Good Guys page showed no new Boxing Day info. No pitches, so no rebuttal round.
 - Daniel groomed the backlog (only #44 open) and added two update-only ideas: #74 NETGEAR page (43 impressions, pos 9.1) for tomorrow morning; #75 Android storage title/meta, wait about a week.
 - Gaps: Apple AU promos 404, Microsoft 365 health timed out, US ISP and Telstra/Optus pages not tried. Leo, Grace, Sam not needed.
+
+## 2026-12-16 am
+- GO (update only): #74 NETGEAR security-fixes page, added firmware-version check section, "or newer" wording, RAX30 1.0.16.112 callout, 2 FAQs. Priya pitched, Daniel backed (43 impr pos 9.1). Grace FAIL once (wrong advisory date in lead, fixed by Max, not re-run); otherwise all claims verified.
+- No new pages: Priya found nothing new (#67 Investigating, #68 Confirmed, #64/#40 Resolved, Apple only 27.3). #75 held to ~21 Dec. Next updates: NBN promo page (23 impr pos 9.9), then data-breach page.
+- Leo and rebuttal round skipped (no prices, no contested pitch). Priya and Daniel had no shell; Max registered pitch.
+- Gaps: Scamwatch 403, Verge blocked, RAX30 version-check location unverified (not claimed).
