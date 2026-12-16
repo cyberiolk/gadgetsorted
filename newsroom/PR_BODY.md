@@ -1,4 +1,5 @@
-- Updated the NBN promo vs ongoing price article: the title now starts with "NBN" and the description is rewritten. The body is untouched. No new pages tonight because nothing new was verifiable.
-- Why: the page has 27 impressions at position 12.9 with no clicks, and its old title lacked the target keyword's first word.
-- Fact-check: Grace passed it. The price table was last checked on 30 Nov, and two promos end on 21 and 31 Dec, so I've logged a re-check.
-- Your judgement: Search Console has too little data to be sure the title helps. I'll look again in about 2 weeks.
+- No article published this morning. Priya found no evidence-backed topic (Microsoft #67 still Investigating, #68 still Confirmed, Apple only iOS 27.3, already covered).
+- Daniel opposed every page update: Search Console shows 0 clicks and the relevant queries rank deep (positions 49-88), so edits would be thin.
+- Changes in this PR are meeting records only: decisions, minutes and the meeting JSON.
+- Next: re-check Microsoft status tonight, Boxing Day retailer pages 22-24 Dec, and Android storage title test about 21 Dec.
+- Gap for your judgement: the Verge, iTnews, Scamwatch and Android Authority are unreadable for us, which limits scouting.

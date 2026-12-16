@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-17-am", "date": "2026-12-17", "session": "morning",
+  "summary": "No evidence-backed topic or worthwhile update today, so nothing was published.",
+  "transcript": [
+    { "who": "max", "text": "Backlog has only housekeeping open. Priya, what's new?" },
+    { "who": "priya", "text": "Nothing that meets our bar. Microsoft still lists #67 as Investigating and #68 as Confirmed, and Apple's latest is iOS 27.3, which we already covered." },
+    { "who": "priya", "text": "I couldn't open a Google source for the December Pixel fixes, and no outage or sale page I could read had anything new. I won't pitch on snippets." },
+    { "who": "max", "text": "Daniel, any update worth making to an existing page?" },
+    { "who": "daniel", "text": "No. We have 0 clicks on 197 impressions. The data-breach page's 17.2 average comes from queries ranking 71 to 88, and parental controls sits at 49 to 79, so a title tweak won't help." },
+    { "who": "daniel", "text": "NETGEAR was updated yesterday and the Android storage test stays held until about 21 Dec." },
+    { "who": "max", "text": "Agreed. No prices or products are involved, so Leo and Grace aren't needed, and there's nothing to rebut." },
+    { "who": "max", "text": "Decision: publish nothing today. Quality beats volume, and we re-check release health tonight." }
+  ],
+  "decisions": ["No new article and no update today.", "Re-check Boxing Day retailer pages 22-24 Dec and Search Console about 21 Dec."],
+  "shipped": [],
+  "next": ["Evening re-check of Microsoft release health", "Boxing Day retailer pages 22-24 Dec", "#75 Android storage title test about 21 Dec"]
+}

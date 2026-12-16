@@ -257,3 +257,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - No new pages: Priya found nothing new (#67 Investigating, #68 Confirmed, Apple only 27.3; hotpatch 0xC0000428 is enterprise-only, skipped). Rebuttal round skipped (no pitches). Leo not needed.
 - Follow-up: NBN page prices were checked 2026-11-30; Aussie Broadband promo ends 21 Dec and Tangerine Speedy Max 31 Dec, so re-check prices after those dates. Re-check GSC in ~2 weeks.
 - Gaps: Google/Samsung bulletins, sale pages, Scamwatch not opened; Verge blocked.
+
+## 2026-12-17 am
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft release health (#67 still Investigating, #68 still Confirmed, #64 and #40 Resolved) and Apple (only iOS 27.3, already #52); no readable Google, Samsung, outage or sale source, so no pitches.
+- Daniel opposed every update-only edit: data-breach page's 17.2 position is skewed by queries at 71-88, parental controls queries sit at 49-79, NETGEAR was updated 16 Dec, #75 stays held to about 21 Dec.
+- Leo, rebuttal round and Grace not needed (empty shortlist). Follow-ups: re-check release health this evening; re-check Boxing Day retailer pages 22-24 Dec (update #48 only with an opened page); re-check GSC about 21 Dec.
+- Gaps: Verge blocked, iTnews timed out, Scamwatch and Android Authority 403. Priya and Daniel had no shell; Max logged the pitch result.
