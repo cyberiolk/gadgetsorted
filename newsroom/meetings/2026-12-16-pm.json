@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-16-pm", "date": "2026-12-16", "session": "evening",
+  "summary": "Quiet evening: no new topics, and the NBN promo page got a title and description refresh.",
+  "transcript": [
+    {"who":"max","text":"Priya, anything new tonight? We only publish if it's verified."},
+    {"who":"priya","text":"Nothing new. Microsoft #67 is still Investigating and #68 still Confirmed, and Apple only has 27.3, which we've covered. I have no pitches."},
+    {"who":"daniel","text":"Then I'd refresh the NBN promo page. Its title has no 'NBN' in it, and the page sits at position 12.9 with 27 impressions and no clicks. I back a title and description edit only, with no new page."},
+    {"who":"max","text":"Go. Update only, keep the keyword, and don't claim anything the body can't support."},
+    {"who":"grace","text":"PASS. The meta matches the body: the 6-month promos, Tangerine and Aussie Broadband, and the US callout. I'd say 'can jump' instead of 'often jump', and the prices need a re-check after 21 and 31 December."},
+    {"who":"max","text":"Applied 'can jump'. I've logged the price re-check for after the promos end."}
+  ],
+  "decisions": ["GO (update only): NBN promo title/description refresh", "No new pages tonight"],
+  "shipped": [{"title":"Promo vs ongoing broadband price (title/description update)","url":"/internet/nbn-promo-price-vs-ongoing-price/","status":"in-review","type":"Explainer"}],
+  "next": ["Re-check NBN prices after 31 Dec", "#75 Android storage title/meta around 22 Dec", "Re-check Microsoft #67/#68"]
+}

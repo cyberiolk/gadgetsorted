@@ -251,3 +251,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - No new pages: Priya found nothing new (#67 Investigating, #68 Confirmed, #64/#40 Resolved, Apple only 27.3). #75 held to ~21 Dec. Next updates: NBN promo page (23 impr pos 9.9), then data-breach page.
 - Leo and rebuttal round skipped (no prices, no contested pitch). Priya and Daniel had no shell; Max registered pitch.
 - Gaps: Scamwatch 403, Verge blocked, RAX30 version-check location unverified (not claimed).
+
+## 2026-12-16 pm
+- GO (update only): NBN promo page title/description now leads with "NBN" to match the target keyword (#76). Daniel backed; Grace PASS (meta-only, no price re-fetch). Description softened to "can jump". No new page.
+- No new pages: Priya found nothing new (#67 Investigating, #68 Confirmed, Apple only 27.3; hotpatch 0xC0000428 is enterprise-only, skipped). Rebuttal round skipped (no pitches). Leo not needed.
+- Follow-up: NBN page prices were checked 2026-11-30; Aussie Broadband promo ends 21 Dec and Tangerine Speedy Max 31 Dec, so re-check prices after those dates. Re-check GSC in ~2 weeks.
+- Gaps: Google/Samsung bulletins, sale pages, Scamwatch not opened; Verge blocked.

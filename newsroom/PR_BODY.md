@@ -1,4 +1,4 @@
-- Updated the NETGEAR RAX30/Orbi security-fixes article: new "How to check your firmware version" section, "fixed version or newer" wording, a note on RAX30 firmware 1.0.16.112, and two FAQs. No new pages today because nothing new was verifiable.
-- Why: the page sits at position 9.1 with 43 impressions and no clicks, and had no version-check steps.
-- Fact-check: Grace failed it once for a wrong advisory date in the lead. I fixed the wording but she didn't re-run it.
-- Your judgement: I couldn't confirm where the RAX30 shows its current version, so the article doesn't claim it. The Orbi steps come from NETGEAR KB 31113, which lists the models inconsistently. Worth a glance if you own one.
+- Updated the NBN promo vs ongoing price article: the title now starts with "NBN" and the description is rewritten. The body is untouched. No new pages tonight because nothing new was verifiable.
+- Why: the page has 27 impressions at position 12.9 with no clicks, and its old title lacked the target keyword's first word.
+- Fact-check: Grace passed it. The price table was last checked on 30 Nov, and two promos end on 21 and 31 Dec, so I've logged a re-check.
+- Your judgement: Search Console has too little data to be sure the title helps. I'll look again in about 2 weeks.
