@@ -1,8 +1,8 @@
 ---
-title: "Windows 11 December Update Fails With Error 0x800f081f"
-description: "Microsoft is investigating Windows 11 December update failures with error 0x800f081f, some stopping at 99%. Here is what it says, as of 12 December."
+title: "Windows 11 Error 0x800f081f: Microsoft Lists a Repair Fix"
+description: "Microsoft now lists a mitigation for Windows 11 error 0x800f081f on the December update: an automatic repair, or Reinstall now. Status: Mitigated."
 pubDate: 2026-12-12T17:19:44+11:00
-updatedDate: 2026-12-13T07:40:00+11:00
+updatedDate: 2026-12-17T17:17:28+11:00
 type: news
 category: software
 region: both
@@ -10,12 +10,14 @@ tags: [windows-11, windows-update, kb5135566, error-codes]
 appliesTo: ["Windows 11 24H2", "Windows 11 25H2", "Windows 11 26H2"]
 targetKeyword: "windows 11 december update error 0x800f081f"
 faq:
-  - q: "Has Microsoft confirmed the 0x800f081f error?"
-    a: "Microsoft lists it on its release health page with the status Investigating. The entry was opened on 11 December 2026 at 17:35 PT and last updated at 17:50 PT."
-  - q: "Which Windows versions are affected?"
-    a: "Microsoft lists Windows 11 versions 26H2, 25H2 and 24H2. Windows 11 26H1 isn't listed on the 25H2 page we checked."
+  - q: "Is the 0x800f081f error fixed?"
+    a: "Not fully. Microsoft lists it as Mitigated, last updated 16 December 2026 at 21:44 PT. It says it plans to resolve the problem that triggers the error in a future Windows update."
   - q: "Is there a workaround?"
-    a: "Microsoft hasn't published one. It says it is investigating the installation failures and potential mitigations, and that more information will be provided as it becomes available."
+    a: "Yes. Microsoft says affected devices now initiate an automatic repair through Windows Update. If that doesn't happen, go to Start > Settings > System > Recovery and select Reinstall now under Fix problems using Windows Update."
+  - q: "Will Reinstall now delete my files?"
+    a: "Microsoft says it reinstalls your current version of Windows while preserving your apps, files and settings. A backup first is our own precaution, not something Microsoft claims is required."
+  - q: "Which Windows versions are affected?"
+    a: "Microsoft lists Windows 11 versions 26H2, 25H2 and 24H2, and no Windows Server versions. Windows 11 26H1 isn't listed on the 25H2 page we checked."
   - q: "Why does it stop at 99%?"
     a: "Microsoft says that in some cases installation might progress to 99% before failing. It hasn't given a cause."
   - q: "Is this the same as error 0x800f0993?"
@@ -25,6 +27,8 @@ sources:
     url: "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2"
   - title: "Microsoft Support: December 8, 2026 update, KB5135566"
     url: "https://support.microsoft.com/help/5135566"
+  - title: "Microsoft Support: Fix issues by reinstalling the current version of Windows"
+    url: "https://support.microsoft.com/windows/deployment/install-upgrade/fix-issues-by-reinstalling-the-current-version-of-windows"
 heroImage: "https://images.unsplash.com/photo-1658988332863-0461ddfb6341?auto=format&fit=crop&w=1600&q=80"
 heroAlt: "A laptop keyboard in blue light"
 heroSource: unsplash
@@ -34,31 +38,36 @@ heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium
 draft: false
 ---
 
-Microsoft says the December 2026 Windows 11 security update (KB5135566) might repeatedly fail to install with error 0x800f081f. Its status is **Investigating**, and it says an initial investigation indicates affected devices had previously installed the October 2026 preview update. Microsoft hasn't published a workaround.
+Microsoft now lists a mitigation for the December 2026 Windows 11 update (KB5135566) failing with error 0x800f081f. Affected devices should now start an automatic repair through Windows Update, and if yours doesn't, you can run **Reinstall now** from Settings. The status is **Mitigated**, not fixed: Microsoft still plans a permanent fix in a future update.
 
-As of 12 December 2026, Sydney time. Microsoft last updated this entry on 11 December, 17:50 PT. The status can change, so re-check the page.
+As of 17 December 2026, Sydney time. Microsoft last updated this entry on 16 December, 21:44 PT (it was opened on 11 December, 17:35 PT). The status can change, so re-check the page.
 
 ## What Microsoft says
 
-Microsoft says some devices "might successfully download the December update but encounter error 0x800f081f during installation." It adds: "In some cases, installation might progress to 99% before failing." The failures can repeat, and can affect later updates too.
+Some devices "might repeatedly fail to install the December 2026 security update (KB5135566) and later updates." They might download the update, then hit error 0x800f081f during installation, sometimes after reaching 99%. Microsoft says these devices had previously installed the October 2026 preview update (KB5127936).
 
-On the cause, Microsoft only says that "an initial investigation indicates" affected devices had previously installed the October 2026 preview update (KB5127936). That's a hedge, not a confirmed cause, and we won't treat it as one.
+Microsoft's workaround: devices that hit this "now initiate an automatic repair through Windows Update, allowing updates to be installed successfully." Its next step is that it "plans to resolve the problem that is triggering the installation error in a future Windows update." That is why we call it mitigated, not fixed.
 
 ## Who is affected
 
-Microsoft's release health page lists Windows 11 26H2, 25H2 and 24H2. Windows 11 26H1 isn't listed. It says "some" devices, and the summary says the error is observed only on devices that had previously installed the October preview update.
+Microsoft's release health page lists Windows 11 26H2, 25H2 and 24H2, and no Windows Server versions. Windows 11 26H1 isn't listed. It says "some" devices, all of which previously installed the October preview update.
 
 ## What we don't know yet
 
-- The cause. Microsoft hasn't stated one.
-- Any workaround or date. Microsoft says it is investigating "the installation failures and potential mitigations" and will share more information.
-- Whether the update's own page covers it. Microsoft's KB5135566 support page doesn't mention 0x800f081f. Only the release health page does.
+- When the permanent fix arrives. Microsoft says only "a future Windows update".
+- How long the automatic repair takes to reach a stuck device. Microsoft doesn't say.
 
 ## What to do now
 
-Microsoft has published nothing for you to try, and we won't guess. Our own advice, not Microsoft's: don't run repair commands or force repeated reinstalls on the strength of this entry alone. Keep Windows Update running and check back.
+1. **Wait for the automatic repair.** Keep the PC on, plugged in, and let Windows Update run. Check **Settings > Windows Update** and select **Check for updates**. Microsoft says affected devices now start the repair themselves.
+2. **If it isn't repaired, use Reinstall now.** Go to **Start > Settings > System > Recovery**. Under **Fix problems using Windows Update**, select **Reinstall now**. Microsoft says this reinstalls your current version of Windows, repairing system files and components while preserving your apps, files and settings.
+3. **If the option is missing,** follow Microsoft's guide, [Fix issues by reinstalling the current version of Windows](https://support.microsoft.com/windows/deployment/install-upgrade/fix-issues-by-reinstalling-the-current-version-of-windows). If you can't find a way forward, stop there and get help rather than trying random repair commands.
 
-To check if you're affected, open **Settings > Windows Update > Update history** and look for a failed KB5135566 entry. On a work PC, tell your IT team.
+<Callout type="warning" title="Before you reinstall">
+Microsoft says your files are preserved, but back up anything you can't lose first. That's our precaution, not Microsoft's requirement. Plug the PC into mains power and don't switch it off or interrupt the reinstall. On a work PC, tell your IT team instead.
+</Callout>
+
+To check if you're affected, open **Settings > Windows Update > Update history** and look for a failed KB5135566 entry.
 
 Our [Windows update error 0x800f0993 guide](/software/windows-11-update-error-0x800f0993/) covers a different code with a different Microsoft entry, so don't assume its fixes apply here.
 

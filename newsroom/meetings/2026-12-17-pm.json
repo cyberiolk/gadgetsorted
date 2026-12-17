@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-17-pm", "date": "2026-12-17", "session": "evening",
+  "summary": "Updated the 0x800f081f news page after Microsoft moved the issue to Mitigated; killed a duplicate PxHlpa64 pitch.",
+  "transcript": [
+    {"who":"max","text":"Morning shipped nothing. Priya, anything changed on Microsoft's pages?"},
+    {"who":"priya","text":"Yes. Release health moved the 0x800f081f issue from Investigating to Mitigated on 16 Dec, with an automatic repair and a manual Reinstall now route. Task Manager CPU is still Confirmed."},
+    {"who":"priya","text":"I also have a PxHlpa64 page, but it's resolved and low priority."},
+    {"who":"daniel","text":"Back the update: our page still says Investigating, and a stale news page costs trust. Oppose PxHlpa64: it duplicates our existing page and keyword."},
+    {"who":"priya","text":"Conceded on PxHlpa64. Update only."},
+    {"who":"max","text":"Go on the update, kill the duplicate. It is Mitigated, not fixed, so the wording stays careful."},
+    {"who":"grace","text":"FAIL once: the article said Microsoft's KB page doesn't mention the error, and it does. Everything else, including the menu path and dates, matched Microsoft."},
+    {"who":"max","text":"I deleted that line and fixed the stale mention in the 0x800f0993 guide."}
+  ],
+  "decisions": ["GO: update the 0x800f081f page (Mitigated)", "KILL: new PxHlpa64 page (duplicate of #40/#41)"],
+  "shipped": [{"title":"Windows 11 Error 0x800f081f: Microsoft Lists a Repair Fix","url":"/software/windows-11-december-update-error-0x800f081f/","status":"in-review","type":"News"}],
+  "next": ["Re-check for Resolved status","Android storage title test around 21 Dec","Boxing Day retailer pages 22-24 Dec"]
+}

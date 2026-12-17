@@ -263,3 +263,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Daniel opposed every update-only edit: data-breach page's 17.2 position is skewed by queries at 71-88, parental controls queries sit at 49-79, NETGEAR was updated 16 Dec, #75 stays held to about 21 Dec.
 - Leo, rebuttal round and Grace not needed (empty shortlist). Follow-ups: re-check release health this evening; re-check Boxing Day retailer pages 22-24 Dec (update #48 only with an opened page); re-check GSC about 21 Dec.
 - Gaps: Verge blocked, iTnews timed out, Scamwatch and Android Authority 403. Priya and Daniel had no shell; Max logged the pitch result.
+
+## 2026-12-17 pm
+- GO (update only): #67 0x800f081f page, Microsoft moved status to Mitigated 16 Dec (automatic repair, manual Reinstall now route). Priya pitched, Daniel backed, Grace FAIL once (false claim that the KB5135566 page doesn't mention the error); Max deleted the bullet, no re-run. Also fixed stale line in the 0x800f0993 guide.
+- KILL: new PxHlpa64.sys page, duplicates #40/#41 (Resolved). Apple and Pixel items held, only index pages opened.
+- #68 still Confirmed. Leo not needed. Rebuttal round skipped (Daniel's only opposition was on the duplicate, which Priya had flagged as low priority).
+- Follow-ups: re-check #67 for Resolved; #75 about 21 Dec; Boxing Day pages 22-24 Dec. Hero credit on the 0x800f081f page unconfirmed (Grace could not open the photo page), re-check.
+- Gaps: no outage or sale pages opened.

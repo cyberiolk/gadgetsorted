@@ -1,5 +1,5 @@
-- No article published this morning. Priya found no evidence-backed topic (Microsoft #67 still Investigating, #68 still Confirmed, Apple only iOS 27.3, already covered).
-- Daniel opposed every page update: Search Console shows 0 clicks and the relevant queries rank deep (positions 49-88), so edits would be thin.
-- Changes in this PR are meeting records only: decisions, minutes and the meeting JSON.
-- Next: re-check Microsoft status tonight, Boxing Day retailer pages 22-24 Dec, and Android storage title test about 21 Dec.
-- Gap for your judgement: the Verge, iTnews, Scamwatch and Android Authority are unreadable for us, which limits scouting.
+- Updated the Windows 11 0x800f081f news page: Microsoft now lists it as **Mitigated** (automatic repair via Windows Update, or Settings > System > Recovery > Reinstall now). Same URL, new title.
+- Also refreshed one stale line in the 0x800f0993 guide that said the issue was still under investigation.
+- Killed a duplicate PxHlpa64 page idea (already covered, and resolved).
+- Fact-check failed once on a wrong claim about Microsoft's KB page. I deleted that line and did not re-run the check.
+- For your judgement: the hero photo's credit and licence could not be re-confirmed, so please glance at it.

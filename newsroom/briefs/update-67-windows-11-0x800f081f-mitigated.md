@@ -1,0 +1,17 @@
+# Brief (UPDATE, no new page): Windows 11 0x800f081f now Mitigated
+- Slug / URL: /software/windows-11-december-update-error-0x800f081f/ (existing, edit in place)
+- Type / Region / Category: news / both / software
+- Primary keyword: windows 11 december update error 0x800f081f (unchanged, already mapped)
+- Search intent: reader wants to know if the failing KB5135566 install is fixed and what to do.
+- Source checked 2026-12-17 (page updated_at 2026-12-17 06:07Z): Microsoft release health, Windows 11 25H2.
+  - Status: Mitigated. Opened 2026-12-11 17:35 PT; last updated 2026-12-16 21:44 PT (our post says Investigating, 17:50 PT; must change).
+  - Originating update: OS Build 26200.10248, KB5135566, 2026-12-08. Later updates also fail. Devices had earlier installed the Oct 2026 preview update KB5127936. Some reach 99% before failing.
+  - Workaround (exact): devices that hit this "now initiate an automatic repair through Windows Update, allowing updates to be installed successfully."
+  - Manual: if not repaired automatically, use "Fix problems using Windows Update": Start > Settings > System > Recovery, under Fix problems using Windows Update select Reinstall now. It reinstalls the current Windows version, repairing system files and components, keeping apps, files and settings.
+  - If option unavailable: Microsoft's "Fix issues by reinstalling the current version of Windows" (https://support.microsoft.com/windows/deployment/install-upgrade/fix-issues-by-reinstalling-the-current-version-of-windows).
+  - Next steps: Microsoft plans to fix the underlying cause in a future update; more info later. So it is Mitigated, NOT Resolved. Do not say fixed.
+  - Platforms: 26H2, 25H2, 24H2. Server: none.
+- Edits needed: title/description (keep 0x800f081f up front, say Microsoft now lists a fix/repair, <=70 chars); set updatedDate to now (date +%FT%T%:z); rewrite "What Microsoft says", "What we don't know yet" and "What to do now" (lead: wait for automatic repair via Windows Update; else manual Reinstall now route; stop and check backup/get help if option missing); replace FAQ answers on status, workaround, versions; add FAQ "Will Reinstall now delete my files?" (Microsoft: preserves apps, files, settings; still advise backup as a precaution, not claimed by MS). Add the Reinstall-now source URL to sources.
+- Keep all internal links: 0x800f0993 guide, Phone Link calling fix, PxHlpa64 boot loop, which-Windows-version, Task Manager CPU speed. Optionally add link in 0x800f0993 guide to this page if not present.
+- Safety: Recovery/reinstall step warning (take backup, keep PC on mains power, do not interrupt).
+- Price research: no.
