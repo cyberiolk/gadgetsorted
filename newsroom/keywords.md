@@ -36,3 +36,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | android december drop features | /phones/android-december-drop-whats-available/ | both | published |
 | before you wipe old phone checklist | /phones/before-you-wipe-your-old-phone-checklist/ | both | published |
 | ios 27.3 | /phones/ios-27-3-whats-new-should-you-update/ | both | published |
+| microsoft to do shutting down | /software/microsoft-to-do-retiring-what-to-do/ | both | published |

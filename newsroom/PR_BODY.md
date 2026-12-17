@@ -1,5 +1,5 @@
-- Updated the Windows 11 0x800f081f news page: Microsoft now lists it as **Mitigated** (automatic repair via Windows Update, or Settings > System > Recovery > Reinstall now). Same URL, new title.
-- Also refreshed one stale line in the 0x800f0993 guide that said the issue was still under investigation.
-- Killed a duplicate PxHlpa64 page idea (already covered, and resolved).
-- Fact-check failed once on a wrong claim about Microsoft's KB page. I deleted that line and did not re-run the check.
-- For your judgement: the hero photo's credit and licence could not be re-confirmed, so please glance at it.
+- New news post: **Microsoft To Do Retires 30 June 2027** (software). Every claim checked against Microsoft's support page. Export steps aren't published yet, so the post says so and invents none.
+- Grace failed it once (misleading internal link, wrong hero alt text). I fixed both myself and didn't re-run her.
+- Killed two pitches: Apple XS Max obsolete (niche) and UEFI-only Windows (Microsoft's notice wasn't opened).
+- Windows issues #67 (Mitigated) and #68 (Confirmed) have no change.
+- For your judgement: the post leaves out Microsoft's advice to "choose another task app" because it names no app. Say if you want us to recommend alternatives.

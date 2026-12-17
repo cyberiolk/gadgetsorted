@@ -270,3 +270,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - #68 still Confirmed. Leo not needed. Rebuttal round skipped (Daniel's only opposition was on the duplicate, which Priya had flagged as low priority).
 - Follow-ups: re-check #67 for Resolved; #75 about 21 Dec; Boxing Day pages 22-24 Dec. Hero credit on the 0x800f081f page unconfirmed (Grace could not open the photo page), re-check.
 - Gaps: no outage or sale pages opened.
+
+## 2026-12-18 am
+- GO (news): Microsoft To Do retires 30 June 2027 (#77). Priya pitched, Daniel backed, Grace verified all five claims on Microsoft's page. Grace FAIL once (misleading internal link, hero alt); Max applied both fixes, not re-run. No invented export steps, no replacement apps.
+- KILL: Apple vintage/obsolete XS Max (Daniel: niche, Apple page owns query; revisit as repairability explainer if impressions appear). KILL: UEFI vs legacy BIOS (Microsoft primary notice not opened).
+- #67 still Mitigated, #68 still Confirmed. Leo and rebuttal round skipped (no prices; Priya's pitches were conceded by sourcing facts). Priya, Daniel had no shell; Max registered their topics.
+- Follow-ups: update #77 when export steps publish; Boxing Day pages 22-24 Dec; #75 about 21 Dec; Microsoft legacy BIOS notice if located.
+- Gaps: Scamwatch, Verge, Harvey Norman, pureinfotech blocked.

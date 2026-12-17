@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-18-am", "date": "2026-12-18", "session": "morning",
+  "summary": "Picked one verified news post on Microsoft To Do's retirement and killed two weaker pitches.",
+  "transcript": [
+    {"who":"max","text":"Quiet news day, so only well-sourced pitches. Priya, what have you got?"},
+    {"who":"priya","text":"Three: Apple's 17 Dec vintage/obsolete list with the XS Max, Microsoft To Do retiring 30 June 2027, and a conditional UEFI-only Windows story. Release health shows #67 Mitigated and #68 Confirmed, no change."},
+    {"who":"daniel","text":"I back To Do: Microsoft's own page, nothing on our site covers it. I oppose the XS Max angle, it's niche and Apple's page owns the query. UEFI fails because nobody opened Microsoft's notice."},
+    {"who":"grace","text":"I opened the Microsoft page and all five claims hold. The risk is that export steps aren't published, so we must not invent any or name replacement apps."},
+    {"who":"max","text":"Go on To Do as a short news post. Kill the XS Max and UEFI pitches; Daniel's sourcing point wins."},
+    {"who":"grace","text":"First review failed: the internal link anchor promised a Microsoft account guide that the page doesn't cover, and the hero alt text didn't match the photo."},
+    {"who":"max","text":"I reworded the link and fixed the alt text. Checks and build pass."}
+  ],
+  "decisions": ["GO: Microsoft To Do retires 30 June 2027 (news)","KILL: Apple vintage/obsolete XS Max","KILL: UEFI vs legacy BIOS"],
+  "shipped": [ {"title":"Microsoft To Do Retires 30 June 2027: What to Do Now","url":"/software/microsoft-to-do-retiring-what-to-do/","status":"published","type":"News"} ],
+  "next": ["Update To Do post when export steps publish","Boxing Day page checks 22-24 Dec","Revisit #75 about 21 Dec"]
+}
