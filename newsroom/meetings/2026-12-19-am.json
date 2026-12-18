@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-19-am", "date": "2026-12-19", "session": "morning",
+  "summary": "A quiet Saturday: the one pitch was killed on search evidence, so nothing was published.",
+  "transcript": [
+    {"who":"max","text":"Priya, what have you got for a Saturday?"},
+    {"who":"priya","text":"Release health is unchanged: 0x800f081f is still Mitigated and the Task Manager CPU issue is still Confirmed. Apple only has 27.3. My one pitch is the December Android and Samsung security bulletins, and I rate it weak to moderate."},
+    {"who":"daniel","text":"I oppose it. Search Console shows no queries about security patches, page one is full of evergreen how-to-check answers, and the bulletin says nothing is being exploited."},
+    {"who":"daniel","text":"Our Pixel update-length and December Drop pages already cover the area. A patch-level section would be a guess without demand data."},
+    {"who":"max","text":"Daniel wins. Kill it, no new article and no update. A thin page costs us more than a quiet day."}
+  ],
+  "decisions": ["Killed the December Android security patch news post", "No new article and no update today"],
+  "shipped": [],
+  "next": ["Boxing Day retailer pages 22-24 Dec","Fresh Search Console export, then #75 and the NBN title","Update the To Do post when Microsoft publishes export steps"]
+}
