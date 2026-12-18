@@ -1,5 +1,4 @@
-- New news post: **Microsoft To Do Retires 30 June 2027** (software). Every claim checked against Microsoft's support page. Export steps aren't published yet, so the post says so and invents none.
-- Grace failed it once (misleading internal link, wrong hero alt text). I fixed both myself and didn't re-run her.
-- Killed two pitches: Apple XS Max obsolete (niche) and UEFI-only Windows (Microsoft's notice wasn't opened).
-- Windows issues #67 (Mitigated) and #68 (Confirmed) have no change.
-- For your judgement: the post leaves out Microsoft's advice to "choose another task app" because it names no app. Say if you want us to recommend alternatives.
+- No new article tonight. Priya found nothing new with a primary source (Microsoft issues unchanged, Apple only 27.3, Pixel bulletin is December's).
+- Daniel opposed edits: Search Console data is stale and the top pages were edited in the last few days.
+- Only meeting notes and the decision log changed.
+- Next: Boxing Day price checks on 22-24 Dec, and a fresh Search Console export before the Android storage title test.

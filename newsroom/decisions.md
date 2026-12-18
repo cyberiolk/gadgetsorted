@@ -277,3 +277,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - #67 still Mitigated, #68 still Confirmed. Leo and rebuttal round skipped (no prices; Priya's pitches were conceded by sourcing facts). Priya, Daniel had no shell; Max registered their topics.
 - Follow-ups: update #77 when export steps publish; Boxing Day pages 22-24 Dec; #75 about 21 Dec; Microsoft legacy BIOS notice if located.
 - Gaps: Scamwatch, Verge, Harvey Norman, pureinfotech blocked.
+
+## 2026-12-18 pm
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft release health (#67 still Mitigated, #68 still Confirmed, #64/#40 Resolved), Apple (only 27.3) and the Pixel bulletin (Dec, 7 Dec); nothing new with an opened primary source, so no pitches.
+- Daniel opposed any update: GSC export is stale (to 15 Dec, no query data) and the top pages were all edited in the last few days. Next chance is a fresh export around 22-29 Dec (#75 and the NBN title first). Backlog groomed: only #44 and #75 open, no changes.
+- Follow-ups: Boxing Day pages 22-24 Dec; #75 after fresh GSC; update #77 when export steps publish.
+- Gaps: Samsung, outage pages, Pixel bulletin detail page not opened. Priya and Daniel had no shell; no topics registered because no pitches.

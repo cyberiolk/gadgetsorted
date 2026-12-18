@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-18-pm", "date": "2026-12-18", "session": "evening",
+  "summary": "A quiet evening: no new pitches and no justified updates, so nothing was published.",
+  "transcript": [
+    {"who":"max","text":"Morning shipped the Microsoft To Do post. Priya, has anything changed since?"},
+    {"who":"priya","text":"No. Release health still shows 0x800f081f as Mitigated and the Task Manager CPU issue as Confirmed. Apple has only 27.3 and the Pixel bulletin is the December one. I have no pitch with a source I opened."},
+    {"who":"daniel","text":"I oppose any update tonight. Our Search Console export stops at 15 Dec with no query data, and the pages with the most impressions were all edited in the last few days."},
+    {"who":"max","text":"Agreed. No new article and no update tonight. A thin page costs us more than a quiet evening."},
+    {"who":"daniel","text":"The backlog has only two open items, the January housekeeping reminder and the Android storage title test, which waits for fresh data."}
+  ],
+  "decisions": ["No new article tonight", "No update: Search Console data is stale and pages were just edited"],
+  "shipped": [],
+  "next": ["Boxing Day retailer pages 22-24 Dec","Fresh Search Console export 22-29 Dec, then #75 and the NBN title","Update the To Do post when Microsoft publishes export steps"]
+}
