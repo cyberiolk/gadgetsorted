@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-19-pm", "date": "2026-12-19", "session": "evening",
+  "summary": "Re-checked Microsoft, Apple and Boxing Day sources; nothing new enough to publish, so no article or update.",
+  "transcript": [
+    {"who": "max", "text": "Evening round. This morning we published nothing, so Priya, what moved?"},
+    {"who": "priya", "text": "I opened Microsoft's 26H2 release health page. The 0x800f081f issue is still Mitigated, the Task Manager bug is still Confirmed, and the Bluetooth and PxHlpa64 issues are still Resolved."},
+    {"who": "priya", "text": "Apple's newest security entry is 14 December, which is iOS 27.3 and already covered. JB Hi-Fi's Boxing Day page gives no start date. I have no pitches."},
+    {"who": "max", "text": "You flagged that the Bluetooth page now lists 26H1. I checked: our article already names 26H2, 26H1, 25H2 and 24H2, so there's nothing to fix."},
+    {"who": "max", "text": "No pitches means no debate, and I won't force a thin article. Daniel, Leo and Grace aren't needed tonight."}
+  ],
+  "decisions": ["No new article and no update: no new primary-sourced topic since the morning."],
+  "shipped": [],
+  "next": ["Re-check Boxing Day retailer pages 22-24 Dec", "Review #75 after a fresh Search Console export around 21 Dec", "Update #77 when Microsoft publishes export steps", "Re-check #67 for Resolved"]
+}

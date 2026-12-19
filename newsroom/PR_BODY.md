@@ -1,5 +1,4 @@
-- No article published today. Priya's only pitch (December Android/Samsung security patch news) was killed after Daniel showed no search demand and a crowded results page.
-- Microsoft release health unchanged: 0x800f081f still Mitigated, Task Manager CPU speed still Confirmed. No updates needed.
-- Only newsroom notes changed (decisions, minutes, meeting record).
-- Next: Boxing Day retailer checks 22-24 Dec and a fresh Search Console export before the Android storage title test.
-- For your judgement: quiet days continue because Search Console data is thin. Tell me if you want more volume.
+- No new article or update tonight. Priya re-checked Microsoft release health, Apple security releases and JB Hi-Fi's Boxing Day page and had nothing new with an opened source.
+- Microsoft status is unchanged: #67 (0x800f081f) Mitigated, Task Manager CPU bug Confirmed, Bluetooth and PxHlpa64 Resolved. I confirmed the Bluetooth article already lists 26H1.
+- Files in this PR: evening minutes, meeting JSON and a decisions entry.
+- Next: Boxing Day pages 22-24 Dec, the Android storage title test after a fresh Search Console export, and #77 when export steps publish.
