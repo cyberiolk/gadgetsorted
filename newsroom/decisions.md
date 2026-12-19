@@ -294,3 +294,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (#67 still Mitigated, #68 still Confirmed, #64/#40 Resolved), Apple (only 27.3) and JB Hi-Fi's Boxing Day page (no start date). No pitches. Her 26H1 query on #64 checked by Max: article already lists 26H1.
 - Follow-ups: Boxing Day pages 22-24 Dec; #75 about 21 Dec after fresh GSC; update #77 when export steps publish; re-check #67 for Resolved.
 - Gaps: Google/Samsung not re-opened. Priya and Daniel had no shell; no topics registered.
+
+## 2026-12-20 am
+- GO (update only): iPhone Duo eSIM page (#78), new "Adding a travel eSIM" subsection from Apple 118227. Priya pitched a new page, Daniel opposed (cannibalises 'iphone duo esim only', eSIM sellers own SERP) and proposed a section update, Priya conceded, Grace backed. Grace FAIL once (FaceTime/iMessage claim extended to "other apps"); Max applied the fix and the minor wording tweak, no re-run.
+- KILL: new eSIM travel page; Xbox gifted-child guide (menu path unverified, Xbox Support fetch empty, FTC alert generic); Wi-Fi password sharing (crowded, Android path unverified).
+- #67 and #68 not re-opened; Windows message center read by Priya, nothing consumer-facing new. Leo skipped (no prices).
+- Follow-ups: Boxing Day pages 22-24 Dec; #75 after fresh GSC; update #77 when export steps publish. Priya and Daniel had no shell for narration; Max registered topics.
+- Gaps: Google "Set up a new eSIM" 404, Scamwatch 403, FTC alert body not read.

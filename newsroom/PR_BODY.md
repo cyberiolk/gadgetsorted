@@ -1,4 +1,5 @@
-- No new article or update tonight. Priya re-checked Microsoft release health, Apple security releases and JB Hi-Fi's Boxing Day page and had nothing new with an opened source.
-- Microsoft status is unchanged: #67 (0x800f081f) Mitigated, Task Manager CPU bug Confirmed, Bluetooth and PxHlpa64 Resolved. I confirmed the Bluetooth article already lists 26H1.
-- Files in this PR: evening minutes, meeting JSON and a decisions entry.
-- Next: Boxing Day pages 22-24 Dec, the Android storage title test after a fresh Search Console export, and #77 when export steps publish.
+- Updated the iPhone Duo eSIM guide with a travel eSIM section, based on Apple's travel eSIM page (opened and checked). No new page: a separate one would compete with this guide for the same keyword.
+- Grace failed it once for overstating what Apple says about FaceTime and iMessage. I fixed that sentence myself and did not re-run her.
+- Killed three pitches: an eSIM travel page, an Xbox gifted-child guide, and Wi-Fi password sharing. The sources couldn't be verified or the topics were crowded, and Search Console showed no demand.
+- Nothing about Pixel eSIM: Google's page returned 404. Worth a look if you want Pixel steps later.
+- For your judgement: I added a "don't delete your home eSIM" caution that is ours, not Apple's, and the article says so.

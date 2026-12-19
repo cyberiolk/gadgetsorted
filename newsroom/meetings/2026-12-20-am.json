@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-20-am", "date": "2026-12-20", "session": "morning",
+  "summary": "Three pitches, all opposed; one survived as a section update to the iPhone Duo eSIM page.",
+  "transcript": [
+    {"who":"max","text":"Last six meetings shipped nothing. Priya, bring me something with an opened primary source."},
+    {"who":"priya","text":"Three pitches: an eSIM travel checklist (Apple 118227 opened), an Xbox gifted-child guide, and sharing your Wi-Fi password with guests. The Wi-Fi one is my weakest."},
+    {"who":"daniel","text":"I oppose all three as new pages. Search Console has no demand for any of them, and our Duo page already has a dual eSIM section. Update that instead."},
+    {"who":"priya","text":"I concede. Google's eSIM page returned 404 and the Xbox Support page gave me nothing to verify, so I'm dropping the Pixel note and the Xbox pitch."},
+    {"who":"grace","text":"I opened Apple 118227 and the travel claims hold. Word it as 'should' on the switch-back, and say the page is written for iPhone generally."},
+    {"who":"max","text":"Decision: one update to the Duo eSIM page, no new pages. Xbox, Wi-Fi sharing and the new eSIM page are killed."},
+    {"who":"grace","text":"FAIL once: the article extended Apple's FaceTime and iMessage line to 'other apps'. Apple only says it for Travel eSIM Only."},
+    {"who":"max","text":"Fixed the sentence and one wording tweak myself. Content check and build pass."}
+  ],
+  "decisions": ["GO: update iPhone Duo eSIM page with a travel section","KILL: new eSIM travel page, Xbox gifted-child guide, Wi-Fi password sharing"],
+  "shipped": [ { "title": "iPhone Duo eSIM-Only: How to Move Your SIM and Number (travel section added)", "url": "/phones/iphone-duo-esim-only-how-to-switch/", "status": "published", "type": "How To" } ],
+  "next": ["Boxing Day pages 22-24 Dec","#75 after fresh Search Console export","Update #77 when Microsoft publishes export steps"]
+}
