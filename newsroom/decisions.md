@@ -301,3 +301,10 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - #67 and #68 not re-opened; Windows message center read by Priya, nothing consumer-facing new. Leo skipped (no prices).
 - Follow-ups: Boxing Day pages 22-24 Dec; #75 after fresh GSC; update #77 when export steps publish. Priya and Daniel had no shell for narration; Max registered topics.
 - Gaps: Google "Set up a new eSIM" 404, Scamwatch 403, FTC alert body not read.
+
+## 2026-12-20 weekly
+- No strategy change: 416 impressions, 2 clicks is too little data to justify one. Clusters stay as is.
+- No rollup: every entry is under 30 days old.
+- Price audit: stale-prices list was empty (0 pages, 0 expired deals), so price-analyst was not called.
+- QA spot-check of 3 older articles: 3 PASS. Left the minor nits (date-only pubDate, iPhone Duo price-checked date) for a later update pass so we don't reorder the homepage.
+- Next week's priority is to improve titles and descriptions on pages already at positions 7-15, rather than add new pages.

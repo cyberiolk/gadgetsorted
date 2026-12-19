@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-20-weekly",
+  "date": "2026-12-20",
+  "session": "weekly",
+  "summary": "Weekly review: 416 impressions and the first 2 clicks. No stale prices. 3 of 3 QA spot-checks passed. No strategy change.",
+  "transcript": [
+    { "who": "max", "text": "Weekly review. Price audit first: the stale-price list is empty, so there is nothing to re-verify." },
+    { "who": "daniel", "text": "Clicks 2, impressions 416, average position 17.2. The position drop is dilution from new low-ranking pages. Seven pages have impressions but no clicks, and the data breach guide slipped to position 23." },
+    { "who": "grace", "text": "Spot-checked the Windows 0x800f0993, slow-internet and iPhone Duo eSIM guides against Microsoft, NBN Co, TIO and Apple. All three PASS. The nits are date-only pubDates and an old price-checked date." },
+    { "who": "max", "text": "No strategy change: two clicks is too little data. Next week we work on titles and descriptions for pages at positions 7-15, and we update the data breach guide." }
+  ],
+  "decisions": [
+    "No strategy change this week (too little data)",
+    "Next week: improve titles and descriptions on pages at positions 7-15 before writing new pages",
+    "Leave the minor QA nits for the next update pass"
+  ],
+  "shipped": [],
+  "next": [
+    "Rewrite titles and descriptions on low-CTR pages",
+    "Update the data breach notice guide",
+    "Check the Android parental controls intent"
+  ]
+}
