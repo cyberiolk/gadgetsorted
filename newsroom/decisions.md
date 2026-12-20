@@ -308,3 +308,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Price audit: stale-prices list was empty (0 pages, 0 expired deals), so price-analyst was not called.
 - QA spot-check of 3 older articles: 3 PASS. Left the minor nits (date-only pubDate, iPhone Duo price-checked date) for a later update pass so we don't reorder the homepage.
 - Next week's priority is to improve titles and descriptions on pages already at positions 7-15, rather than add new pages.
+
+## 2026-12-20 pm
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (#67 Mitigated, #68 Confirmed, #64/#40 Resolved), Apple (only 27.3) and the Pixel bulletin index; no pitches. Fresh GSC export has no query data, so #75 stays on hold. Daniel, Leo, Grace not called; backlog not re-ranked (only #44, #75 open).
+- Follow-ups: Boxing Day pages 22-24 Dec; #75 once GSC has queries; update #77 when export steps publish; re-check #67/#68 mid-January.
+- Gaps: Boxing Day retailers, nbn/ISP notices, Pixel bulletin detail not opened. Priya had no shell.

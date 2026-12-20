@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-20-pm", "date": "2026-12-20", "session": "evening",
+  "summary": "Re-checked Microsoft, Apple and Pixel sources; nothing new, so no article or update.",
+  "transcript": [
+    {"who": "max", "text": "Evening round. Nothing stuck in review and no new notes from Ragu. Priya, what moved?"},
+    {"who": "priya", "text": "Microsoft's 26H2 page was edited on 18 Dec, but the 0x800f081f issue is still Mitigated and the Task Manager bug is still Confirmed. The Bluetooth and PxHlpa64 issues are Resolved."},
+    {"who": "priya", "text": "Apple's newest security release is still 27.3 from 14 December, and the Pixel December bulletin lists nothing exploited. I have no pitches."},
+    {"who": "max", "text": "The new Search Console export has no query data and no quick wins, so the Android storage title test stays on hold. I won't force a thin article."}
+  ],
+  "decisions": ["No new article and no update: no new primary-sourced topic and no usable search data."],
+  "shipped": [],
+  "next": ["Re-check Boxing Day pages 22-24 Dec", "Review #75 once Search Console shows query data", "Update #77 when Microsoft publishes export steps", "Re-check #67 and #68 around January Patch Tuesday"]
+}
