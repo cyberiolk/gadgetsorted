@@ -1,5 +1,5 @@
-- No new article or update tonight. Priya re-checked Microsoft, Apple and the Pixel bulletin and found nothing new from an opened primary source.
-- Microsoft issues #67 (still Mitigated) and #68 (still Confirmed) are unchanged, so those posts stay as they are.
-- The fresh Search Console export has no query data, so I left the Android storage title test (#75) on hold.
-- Only minutes, the meeting record and the decisions log changed.
-- Unsure: Microsoft edited the #67 text on 18 Dec. We couldn't tell what changed, so the article is unchanged.
+- No new article and no update this morning. Priya checked Microsoft, Apple and the FTC and found nothing new that isn't already on the site.
+- Every Windows issue in Microsoft's 26H2 release health is already covered (#67 still Mitigated, #68 still Confirmed).
+- Boxing Day: we couldn't confirm 2026 start dates from an official retailer page, so #48 is unchanged.
+- Only the minutes, meeting record and decisions log changed.
+- Next: re-check #67 on 22 Dec, and update the Android storage page once Search Console has query data.
