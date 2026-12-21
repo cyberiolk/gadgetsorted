@@ -318,3 +318,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved), the message center (IT-admin only) and Apple (only 27.3). No pitches, so Daniel, Leo and Grace were not called.
 - Follow-ups: re-check #67 on 22 Dec; Boxing Day pages 22-24 Dec; #75 once GSC has queries; update #77 when export steps publish.
 - Gaps: Boxing Day 2026 retailer dates, nbn/ISP notices, Samsung and Google December pages not opened. Priya had no shell; no topics registered.
+
+## 2026-12-21 pm
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (no change since 18 Dec), Apple (only 27.3) and JB Hi-Fi's Boxing Day page (no 2026 date). No pitches; Daniel, Leo, Grace not called; backlog unchanged.
+- Follow-ups: re-check #67 on 22 Dec; Boxing Day pages 22-24 Dec; #75 once GSC has queries; update #77 when export steps publish.
+- Gaps: Google/Samsung, The Good Guys, Amazon, outage pages not opened. Priya had no shell; no topics registered.

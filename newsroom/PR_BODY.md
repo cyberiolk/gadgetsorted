@@ -1,5 +1,5 @@
-- No new article and no update this morning. Priya checked Microsoft, Apple and the FTC and found nothing new that isn't already on the site.
-- Every Windows issue in Microsoft's 26H2 release health is already covered (#67 still Mitigated, #68 still Confirmed).
-- Boxing Day: we couldn't confirm 2026 start dates from an official retailer page, so #48 is unchanged.
+- No new article and no update this evening. Priya re-checked Microsoft, Apple and JB Hi-Fi and found nothing new that isn't already on the site.
+- Microsoft's 26H2 issues are unchanged (#67 Mitigated, #68 Confirmed).
+- JB Hi-Fi gives no 2026 Boxing Day date, so #48 is unchanged.
 - Only the minutes, meeting record and decisions log changed.
 - Next: re-check #67 on 22 Dec, and update the Android storage page once Search Console has query data.

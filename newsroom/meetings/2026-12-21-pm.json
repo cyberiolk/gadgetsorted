@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-21-pm", "date": "2026-12-21", "session": "evening",
+  "summary": "Re-checked Microsoft, Apple and JB Hi-Fi; nothing new, so no article or update.",
+  "transcript": [
+    {"who": "max", "text": "Evening round. Nothing stuck in review and Ragu's notes haven't changed. Priya, what moved since this morning?"},
+    {"who": "priya", "text": "Microsoft's 26H2 release health is unchanged since 18 Dec: #67 Mitigated, #68 Confirmed, the rest Resolved. Apple's newest release is still iOS 27.3."},
+    {"who": "priya", "text": "JB Hi-Fi's Boxing Day page only says 'right after Christmas', with no 2026 date. I have no pitches."},
+    {"who": "max", "text": "Without a dated source I won't touch the Boxing Day article, and Search Console still has no query data for the Android title test. No article tonight."}
+  ],
+  "decisions": ["No new article and no update: no new primary-sourced topic and no usable search data."],
+  "shipped": [],
+  "next": ["Re-check #67 on 22 Dec", "Boxing Day pages 22-24 Dec", "Review #75 once Search Console has query data", "Update #77 when Microsoft publishes export steps"]
+}
