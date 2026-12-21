@@ -1,7 +1,8 @@
 ---
-title: "iOS 27.3 is out: what's new and should you update"
-description: "Apple released iOS 27.3 on 14 December 2026. See what is new, which iPhones get each feature, and whether to update or stay on iOS 26.7.4."
+title: "iOS 27.3.1 security fix: what it patches, and iOS 27.3"
+description: "iOS 27.3.1 (21 Dec 2026) fixes three issues, one Apple says may have been exploited in a targeted attack. Here is what to do, plus iOS 27.3 features."
 pubDate: 2026-12-15T07:22:27+11:00
+updatedDate: 2026-12-22T07:20:08+11:00
 type: news
 category: phones
 region: both
@@ -9,19 +10,25 @@ tags: [ios, ios-27, iphone, apple, siri-ai, security-updates]
 appliesTo: ["iPhone"]
 targetKeyword: "ios 27.3"
 faq:
-  - q: "Which iPhones can install iOS 27.3?"
-    a: "Apple's security notes list iPhone 11 and later. Individual features have narrower lists, shown in the table above."
-  - q: "Is iOS 26.7.4 still getting security fixes?"
-    a: "Apple released iOS 26.7.4 on 14 December 2026 with its own security content, listed for iPhone 11 and later."
+  - q: "What is iOS 27.3.1?"
+    a: "A security update Apple released on 21 December 2026 for iPhone 11 and later. Apple's security page lists three fixes: MobileBackup, boringssl and WebKit."
+  - q: "Was iOS 27.3.1 fixing an exploited flaw?"
+    a: "For one fix, Apple says it is aware of a report that the issue \"may have been exploited in an extremely sophisticated attack against specific targeted individuals\" on versions of iOS before iOS 27.3. That is Apple's wording, and it makes no such statement for the other two."
+  - q: "Which iPhones get iOS 27.3.1?"
+    a: "Apple's security page lists iPhone 11 and later."
+  - q: "What about iPhone XS, XS Max and XR?"
+    a: "Apple's security releases index lists iOS 18.7.13, dated 21 December 2026. We didn't open its security notes, so check Apple's page for what it fixes."
   - q: "Is Siri AI available in my country?"
     a: "Apple says Siri AI is not available in the EU or mainland China. It lists no other regional exclusions on the release notes page, but some features vary by region."
 sources:
+  - title: "Apple: iOS and iPadOS 27.3.1 security content"
+    url: "https://support.apple.com/en-us/150281"
+  - title: "Apple: Security releases (index)"
+    url: "https://support.apple.com/en-us/100100"
   - title: "Apple: iOS 27.3 release notes"
     url: "https://support.apple.com/en-us/149076"
   - title: "Apple: iOS and iPadOS 27.3 security content"
     url: "https://support.apple.com/en-us/150141"
-  - title: "Apple: iOS 26.7.4 security content"
-    url: "https://support.apple.com/en-us/150142"
   - title: "Apple: Update your iPhone or iPad"
     url: "https://support.apple.com/en-au/118575"
 heroImage: "https://images.unsplash.com/photo-1628891425148-927331e2fea9?auto=format&fit=crop&w=1600&q=80"
@@ -33,11 +40,38 @@ heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium
 draft: false
 ---
 
-Apple released iOS 27.3 on 14 December 2026. It installs on iPhone 11 and later, adds new features and includes security fixes. iOS 26.7.4 also got security fixes the same day, so staying on it is still patched. Apple's release notes mention bug fixes in general but don't list any specific ones.
+Apple released iOS 27.3.1 on 21 December 2026 for iPhone 11 and later. It carries three security fixes, and Apple says one of them may have been exploited in a targeted attack. As of 22 December, we'd install it soon. Apple's wording points to specific targeted individuals, not a broad attack on everyone.
 
-## What's new in iOS 27.3
+## iOS 27.3.1: what Apple fixed
 
-From Apple's release notes:
+| Component | CVE | What Apple says |
+|---|---|---|
+| MobileBackup | CVE-2026-145459 | Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Fixed by restricting the folders where SQLite databases are processed during backup |
+| boringssl | CVE-2026-114015 | An attacker in a privileged network position may be able to intercept network traffic |
+| WebKit | CVE-2026-145443 | A website may be able to determine your IP address with Private Relay turned on |
+
+For the MobileBackup issue only, Apple says it is aware of a report that it "may have been exploited in an extremely sophisticated attack against specific targeted individuals" on versions of iOS before iOS 27.3. Apple makes no such statement for the other two. Apple credits Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab for MobileBackup. We don't know who was targeted, and Apple doesn't say.
+
+## Should you update now?
+
+Yes, install it soon. Security updates are cheap insurance, and the update also covers a traffic-interception issue and an IP-address leak with Private Relay. Apple doesn't claim any setting or mode fixes these without the update. Apple also notes it doesn't disclose or confirm security issues until an investigation has occurred and patches are available.
+
+## How to update
+
+1. [Back up your iPhone first](/phones/iphone-backup-icloud-vs-computer/).
+2. Check you have free space. If you're short, see [what to delete when storage is almost full](/phones/iphone-storage-almost-full-what-to-delete/).
+3. Charge the phone and join Wi-Fi.
+4. Go to Settings > General > Software Update and install iOS 27.3.1.
+
+If it fails or stalls, see [Apple Support's update page](https://support.apple.com/en-au/118575). Not sure about your battery? [Check your battery health](/phones/iphone-battery-health-normal-percentage/) first. We haven't tested the update, and Apple only says updates may affect performance and battery life.
+
+## Older iPhones
+
+Apple's security releases index lists iOS 18.7.13 on 21 December 2026. We didn't open its security notes, so we can't say what it fixes or which iPhones it covers. Check Apple's page before relying on it. The index doesn't list an iOS 26.7.4 for iPhone, so we've removed our earlier claim that it had security fixes.
+
+## iOS 27.3 features
+
+iOS 27.3 arrived on 14 December 2026. From Apple's release notes:
 
 - **Siri AI:** handles up to 1,000 items per request, answers health and workout questions, controls several smart home accessories and scenes at once, and adds Chinese (Traditional), Vietnamese, Turkish and Norwegian.
 - **Safari:** vertical tabs, adaptive dark mode for sites without their own, and Siri actions for organising and closing tabs.
@@ -46,7 +80,7 @@ From Apple's release notes:
 - **iPhone Duo:** Unlock with Front Camera, Close to Lock and a Reachability option.
 - **Also:** new StandBy faces, Gym Strength plans in Fitness+, Apple News audio and filtering changes, and support for Apple Home Collection accessories.
 
-## Which iPhones get which feature
+### Which iPhones get which feature
 
 Apple's list is narrower than the "iPhone 11 and later" install range.
 
@@ -69,14 +103,6 @@ Apple's exclusions on the release notes page are the EU and mainland China (Siri
 
 If you're on an iPhone Duo, see our guide to [switching to an eSIM-only iPhone](/phones/iphone-duo-esim-only-how-to-switch/).
 
-## Security fixes
+## iOS 27.3 security notes
 
-Apple's iOS 27.3 security page lists dozens of fixes across components such as WebKit, the kernel, Bluetooth and Wi-Fi. iOS 26.7.4 has its own list. Neither page says whether any issue was exploited. Apple states it doesn't disclose or confirm security issues until an investigation is done and patches are available.
-
-## Stay on iOS 26.7.4 or move to 27.3?
-
-Both versions get security fixes, per Apple's pages. Moving to 27.3 adds the features above, but many are limited to newer iPhones, so check the table. If your iPhone is older, you'd mainly be taking the update for the fixes. We haven't tested either version, so we can't speak to battery life or speed. Apple's page only says updates may affect performance and battery life. Not sure where you stand? [Check your battery health](/phones/iphone-battery-health-normal-percentage/) first.
-
-## Before you update
-
-[Back up your iPhone first](/phones/iphone-backup-icloud-vs-computer/), then go to Settings > General > Software Update. If the update fails or stalls, see [Apple Support's update page](https://support.apple.com/en-au/118575).
+Apple's iOS 27.3 security page lists dozens of fixes across components such as WebKit, the kernel, Bluetooth and Wi-Fi.

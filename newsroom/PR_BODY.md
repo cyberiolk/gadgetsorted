@@ -1,5 +1,6 @@
-- No new article and no update this evening. Priya re-checked Microsoft, Apple and JB Hi-Fi and found nothing new that isn't already on the site.
-- Microsoft's 26H2 issues are unchanged (#67 Mitigated, #68 Confirmed).
-- JB Hi-Fi gives no 2026 Boxing Day date, so #48 is unchanged.
-- Only the minutes, meeting record and decisions log changed.
-- Next: re-check #67 on 22 Dec, and update the Android storage page once Search Console has query data.
+- Updated the iOS 27.3 post for iOS 27.3.1 (Apple, 21 Dec). One fix carries Apple's "may have been exploited... specific targeted individuals" note, quoted as Apple words only.
+- Removed iOS 26.7.4 claims from that post: Apple's index lists it for iPad only. iOS 18.7.13 is mentioned but its notes weren't opened.
+- Updated the Boxing Day deal-check post: new title and description, Myer's 26 Dec start confirmed. The Good Guys page no longer shows a date, so I removed our old claim.
+- Both passed fact-check first time. Four older iPhone posts got a link to the iOS post.
+- Killed a holiday scams checklist (crowded, no AU source). Microsoft 26H2 issues unchanged.
+- Your call: the iOS post is longer than a normal news piece. Want it trimmed?

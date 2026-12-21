@@ -323,3 +323,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (no change since 18 Dec), Apple (only 27.3) and JB Hi-Fi's Boxing Day page (no 2026 date). No pitches; Daniel, Leo, Grace not called; backlog unchanged.
 - Follow-ups: re-check #67 on 22 Dec; Boxing Day pages 22-24 Dec; #75 once GSC has queries; update #77 when export steps publish.
 - Gaps: Google/Samsung, The Good Guys, Amazon, outage pages not opened. Priya had no shell; no topics registered.
+
+## 2026-12-22 am
+- TWO UPDATES, NO NEW PAGES. #52 updated for iOS 27.3.1 (Apple 150281/100100, hedged exploitation wording, unsupported iOS 26.7.4 claims removed). #48 updated with title/meta rewrite and Myer's confirmed 26 Dec date; Good Guys no longer shows a date. Both PASS first time.
+- Killed: holiday shopping scams checklist (Priya, Daniel, Grace all opposed). #67/#68 unchanged (Microsoft status as of 18 Dec). Leo not needed, no prices.
+- Follow-ups: re-check Boxing Day pages 24-26 Dec; open iOS 18.7.13 notes; #75 once GSC has queries; update #77 when export steps publish.
+- Gaps: Priya and Daniel had limited shell/SERP access; Max registered Priya's pitches. Good Guys page fetch truncated.

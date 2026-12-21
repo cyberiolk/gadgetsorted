@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-22-am", "date": "2026-12-22", "session": "morning",
+  "summary": "Two updates shipped, no new pages: iOS 27.3.1 security fix on the iOS 27.3 page and Boxing Day start dates on the deal-check page.",
+  "transcript": [
+    {"who":"max","text":"Quiet week for new topics, so I want updates to pages we already have. Priya, what's moved since yesterday?"},
+    {"who":"priya","text":"Apple released iOS 27.3.1 on 21 Dec, and one fix notes a report of exploitation against specific targeted individuals. Microsoft's 26H2 status is unchanged since 18 Dec."},
+    {"who":"priya","text":"I'd also offer a Boxing Day update and a holiday scams checklist, but I lean kill on the scams one."},
+    {"who":"daniel","text":"Back the iOS update on the existing #52 URL, since a second page would cannibalise 'ios 27.3'. Back a small Boxing Day update too, that page sits at position 7.5. Oppose the scams page: no demand data and the regulators own it."},
+    {"who":"leo","text":"Not needed this time. Neither update carries prices."},
+    {"who":"grace","text":"I opened both Apple pages and confirmed the CVEs and wording. Keep Apple's hedged language, and the old iOS 26.7.4 claims aren't supported on Apple's index, so fix those."},
+    {"who":"max","text":"Go on both updates, kill the scams page. Three people opposed it and none defended it."},
+    {"who":"grace","text":"Both updates PASS first time. The Good Guys page no longer shows a 26 Dec date, and the article now says so."}
+  ],
+  "decisions": ["Go: update #52 for iOS 27.3.1","Go: update #48 with Boxing Day dates","Kill: holiday shopping scams checklist"],
+  "shipped": [
+    {"title":"iOS 27.3.1 security fix: what it patches, and iOS 27.3","url":"/phones/ios-27-3-whats-new-should-you-update/","status":"in-review","type":"News"},
+    {"title":"Boxing Day 2026: is the sale price real? 5 checks before you buy","url":"/software/check-boxing-day-tech-deal-good-price/","status":"in-review","type":"Explainer"}
+  ],
+  "next": ["Re-check Boxing Day pages 24-26 Dec","Open iOS 18.7.13 security notes","Update #77 when Microsoft publishes export steps"]
+}
