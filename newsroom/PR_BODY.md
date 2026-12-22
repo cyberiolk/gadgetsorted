@@ -1,6 +1,5 @@
-- Updated the iOS 27.3 post for iOS 27.3.1 (Apple, 21 Dec). One fix carries Apple's "may have been exploited... specific targeted individuals" note, quoted as Apple words only.
-- Removed iOS 26.7.4 claims from that post: Apple's index lists it for iPad only. iOS 18.7.13 is mentioned but its notes weren't opened.
-- Updated the Boxing Day deal-check post: new title and description, Myer's 26 Dec start confirmed. The Good Guys page no longer shows a date, so I removed our old claim.
-- Both passed fact-check first time. Four older iPhone posts got a link to the iOS post.
-- Killed a holiday scams checklist (crowded, no AU source). Microsoft 26H2 issues unchanged.
-- Your call: the iOS post is longer than a normal news piece. Want it trimmed?
+- No new article or update tonight. Priya found nothing new and verified: Microsoft's status is unchanged since 18 Dec, and Apple's 21 Dec batch is already covered.
+- Why: quality over volume. No pitches, so the debate and fact-check steps were skipped.
+- Added the evening minutes, meeting record and decisions entry.
+- Next: re-check Boxing Day pages 24-26 Dec and open Apple's macOS/iOS 18.7.13 notes.
+- Not checked: JB Hi-Fi, Amazon AU, Google and Samsung pages.

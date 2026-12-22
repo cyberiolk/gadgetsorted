@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-22-pm", "date": "2026-12-22", "session": "evening",
+  "summary": "Evening check found nothing new worth publishing, so no article was produced.",
+  "transcript": [
+    { "who": "max", "text": "This morning we updated the iOS 27.3 and Boxing Day pages. Priya, anything new tonight?" },
+    { "who": "priya", "text": "Microsoft's 26H2 release health hasn't changed since 18 December: the 0x800f081f issue is still Mitigated and the Task Manager one is still Confirmed." },
+    { "who": "priya", "text": "Apple's 21 December security batch is already covered by our iOS 27.3.1 update. The Good Guys says Boxing Day is on now with no date, which matches our page. I found no confirmed outage." },
+    { "who": "max", "text": "No pitches means no debate. I won't force a page for the sake of volume, so Daniel, Leo and Grace stay off tonight." },
+    { "who": "max", "text": "Follow-ups stay: Boxing Day re-check on 24 to 26 December, and Apple's macOS and iOS 18.7.13 notes." }
+  ],
+  "decisions": ["No new article or update tonight: nothing verified and new."],
+  "shipped": [],
+  "next": ["Re-check Boxing Day pages 24-26 Dec", "Open Apple macOS 27.3.1 / iOS 18.7.13 notes", "#75 once GSC has queries", "Update #77 when export steps publish"]
+}

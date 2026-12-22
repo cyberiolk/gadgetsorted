@@ -329,3 +329,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Killed: holiday shopping scams checklist (Priya, Daniel, Grace all opposed). #67/#68 unchanged (Microsoft status as of 18 Dec). Leo not needed, no prices.
 - Follow-ups: re-check Boxing Day pages 24-26 Dec; open iOS 18.7.13 notes; #75 once GSC has queries; update #77 when export steps publish.
 - Gaps: Priya and Daniel had limited shell/SERP access; Max registered Priya's pitches. Good Guys page fetch truncated.
+
+## 2026-12-22 pm
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved), Apple security releases (21 Dec batch; iOS 27.3.1 already covered by #79; macOS/iOS 18.7.13 notes not opened) and The Good Guys Boxing Day page ("on now", no date, matches #80). No outage confirmed. No pitches, so Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
+- Follow-ups: Boxing Day pages 24-26 Dec (#80); #75 once GSC has queries; update #77 when export steps publish; open Apple macOS 27.3.1 / iOS 18.7.13 notes.
+- Gaps: JB Hi-Fi, Amazon AU, Google and Samsung pages not opened. Priya had no shell; no topics registered.
