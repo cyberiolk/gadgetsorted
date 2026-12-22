@@ -334,3 +334,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved), Apple security releases (21 Dec batch; iOS 27.3.1 already covered by #79; macOS/iOS 18.7.13 notes not opened) and The Good Guys Boxing Day page ("on now", no date, matches #80). No outage confirmed. No pitches, so Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
 - Follow-ups: Boxing Day pages 24-26 Dec (#80); #75 once GSC has queries; update #77 when export steps publish; open Apple macOS 27.3.1 / iOS 18.7.13 notes.
 - Gaps: JB Hi-Fi, Amazon AU, Google and Samsung pages not opened. Priya had no shell; no topics registered.
+
+## 2026-12-23 am
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved), Apple security releases (only the 21 Dec batch; iOS 27.3.1 already covered by #79; macOS 27.3.1 / iOS 18.7.13 notes not opened), JB Hi-Fi's Boxing Day page (no 2026 date) and outage searches (nothing verified). No pitches; Daniel, Leo, Grace not called; backlog unchanged.
+- Follow-ups: Boxing Day pages 24-26 Dec (#80); #75 once GSC has queries; update #77 when export steps publish; open Apple macOS 27.3.1 / iOS 18.7.13 notes.
+- Gaps: Harvey Norman, Amazon AU, Google, Samsung, nbn pages not opened. Priya had no shell; Max logged the empty board.
