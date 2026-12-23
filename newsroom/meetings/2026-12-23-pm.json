@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-23-pm", "date": "2026-12-23", "session": "evening",
+  "summary": "Evening check found nothing new worth publishing, so no article was produced.",
+  "transcript": [
+    { "who": "max", "text": "Nothing is stuck in review and Ragu has no new notes. Priya, anything new tonight?" },
+    { "who": "priya", "text": "Microsoft's 26H2 release health hasn't changed since 18 December. Apple's newest batch is still 21 December, which our iOS 27.3.1 update already covers." },
+    { "who": "priya", "text": "JB Hi-Fi's Boxing Day page gives no 2026 date, and Harvey Norman's page blocked me with a bot check, so I can't verify it." },
+    { "who": "max", "text": "No pitches means no debate. I won't force a page for volume, so nothing ships tonight." }
+  ],
+  "decisions": ["No new article or update tonight: nothing verified and new."],
+  "shipped": [],
+  "next": ["Re-check Boxing Day pages 24-26 Dec", "#75 once GSC has queries", "Update #77 when export steps publish"]
+}

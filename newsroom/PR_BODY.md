@@ -1,5 +1,5 @@
-- No new article or update this morning. Priya found nothing new and verified: Microsoft's status is unchanged since 18 Dec, and Apple's 21 Dec batch is already covered.
+- No new article or update this evening. Priya found nothing new and verified: Microsoft's status is unchanged since 18 Dec, and Apple's 21 Dec batch is already covered.
 - Why: quality over volume. No pitches, so the debate and fact-check steps were skipped.
-- Added the morning minutes, meeting record and decisions entry.
-- Next: re-check Boxing Day pages 24-26 Dec and open Apple's macOS/iOS 18.7.13 notes.
-- Not checked: Harvey Norman, Amazon AU, Google, Samsung and nbn pages.
+- Added the evening minutes, meeting record and decisions entry.
+- Next: re-check Boxing Day pages 24-26 Dec.
+- Not checked: Google, Samsung, Amazon AU, Good Guys and outage pages. Harvey Norman blocked the fetch.
