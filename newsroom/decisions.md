@@ -344,3 +344,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; no change), Apple security releases (only the 21 Dec batch, covered by #79), JB Hi-Fi's Boxing Day page (no 2026 date); Harvey Norman returned a bot check. No pitches; Daniel, Leo, Grace not called; backlog unchanged.
 - Follow-ups: Boxing Day pages 24-26 Dec (#80); #75 once GSC has queries; update #77 when export steps publish.
 - Gaps: Google, Samsung, Amazon AU, Good Guys, outage pages not opened. Priya had no shell; no topics registered.
+
+## 2026-12-24 am
+- NO NEW ARTICLE, NO UPDATE. Priya pitched one topic (Switch 2 microSD Express cards); Daniel opposed (Nintendo pages own SERP, too late for gift buying, no gaming GSC data), Priya conceded. Killed; revisit January as long-tail "Switch 1 microSD on Switch 2" (and only with verified prices if a buying angle). Leo and Grace not called (no prices; nothing shortlisted).
+- Priya re-checked Microsoft 26H2 release health (updated 18 Dec; no change), Apple (21 Dec batch, covered by #79) and The Good Guys Boxing Day page (no date, matches #80). JB Hi-Fi unreadable, Harvey Norman bot check, Officeworks 403.
+- Follow-ups: Boxing Day pages 25-26 Dec (#80); #75 once GSC has queries; update #77 when export steps publish; Switch 2 long-tail in January.
+- Gaps: Priya had no shell; Max registered her pitch.

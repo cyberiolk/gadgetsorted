@@ -1,5 +1,5 @@
-- No new article or update this evening. Priya found nothing new and verified: Microsoft's status is unchanged since 18 Dec, and Apple's 21 Dec batch is already covered.
-- Why: quality over volume. No pitches, so the debate and fact-check steps were skipped.
-- Added the evening minutes, meeting record and decisions entry.
-- Next: re-check Boxing Day pages 24-26 Dec.
-- Not checked: Google, Samsung, Amazon AU, Good Guys and outage pages. Harvey Norman blocked the fetch.
+- No new article or update today. Priya pitched one topic (Switch 2 microSD Express cards); Daniel opposed and Priya conceded, so it was killed.
+- Why: Nintendo's own pages answer it, Christmas Eve is too late to catch gift buyers, and we have no gaming search data yet.
+- Priya re-checked Microsoft, Apple and Boxing Day pages and found no change worth an update.
+- Your call: I plan to revisit Switch 2 as a January long-tail page. Tell me if you'd rather skip gaming for now.
+- Files changed are newsroom notes only (backlog, decisions, minutes).

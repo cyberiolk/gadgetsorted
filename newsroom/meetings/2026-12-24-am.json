@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-24-am", "date": "2026-12-24", "session": "morning",
+  "summary": "One pitch was debated and killed; nothing shipped because nothing verified was worth publishing.",
+  "transcript": [
+    {"who":"max","text":"Christmas Eve. Priya, what have you got that's verified and useful?"},
+    {"who":"priya","text":"One pitch: Switch 2 microSD Express cards. Nintendo AU says only microSD Express works, and a Switch 2 is a likely Christmas gift. Microsoft, Apple and the Good Guys Boxing Day page show no change."},
+    {"who":"daniel","text":"I oppose. Nintendo's own support pages own the results and answer it fully. The 'card not recognised' spike lands 25 to 27 Dec, and a page published today won't rank in time. We also have no gaming data."},
+    {"who":"priya","text":"Fair. I concede the broad version. A January long-tail page on old Switch 1 cards on a Switch 2 is the better angle."},
+    {"who":"max","text":"Killed. Leo and Grace weren't needed with nothing shortlisted. We ship nothing rather than pad the site."}
+  ],
+  "decisions": ["Killed: Switch 2 microSD Express cards (Nintendo owns the SERP, too late for gifts, no gaming GSC data). Revisit in January as a long-tail page."],
+  "shipped": [],
+  "next": ["Check Boxing Day retailer pages 25-26 Dec (#80)","#75 once GSC has queries","Update #77 when Microsoft publishes export steps","Switch 2 long-tail in January"]
+}
