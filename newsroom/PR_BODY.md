@@ -1,5 +1,5 @@
-- No new article or update this evening.
-- Why: Priya found nothing new and verified. Microsoft's known-issues page hasn't changed since 18 Dec and our pages already cover every item.
-- Nothing was stuck in review and the backlog is unchanged.
-- Next: re-check Boxing Day retailer pages on 25-26 Dec, and update #67 if Microsoft announces a permanent fix.
-- Files changed are newsroom notes only (decisions, minutes, meeting record).
+- **One update, no new page:** the iOS 27.3.1 page now has a "which Apple update for which device (as of 25 Dec)" table, plus iOS 18.7.13 and macOS 27.3.1 facts taken from Apple's own security notes.
+- **Why:** Christmas-morning device setup; Priya opened Apple's notes, which answered Daniel's objection.
+- **Fact-check:** Grace failed the first draft (an unverified Mac menu path, a stale date, an iPad gap). Fixes applied and I checked them, but Grace didn't re-run.
+- **Killed:** Kmart/Yotpo breach update (one trade-press source) and a Boxing Day dates re-check (retailer pages show no dates).
+- **For you:** the page still gets few impressions (26, no clicks). Say if you'd rather we skip small updates like this.

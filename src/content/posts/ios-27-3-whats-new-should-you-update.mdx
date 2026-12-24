@@ -2,7 +2,7 @@
 title: "iOS 27.3.1 security fix: what it patches, and iOS 27.3"
 description: "iOS 27.3.1 (21 Dec 2026) fixes three issues, one Apple says may have been exploited in a targeted attack. Here is what to do, plus iOS 27.3 features."
 pubDate: 2026-12-15T07:22:27+11:00
-updatedDate: 2026-12-22T07:20:08+11:00
+updatedDate: 2026-12-25T07:20:45+11:00
 type: news
 category: phones
 region: both
@@ -17,12 +17,16 @@ faq:
   - q: "Which iPhones get iOS 27.3.1?"
     a: "Apple's security page lists iPhone 11 and later."
   - q: "What about iPhone XS, XS Max and XR?"
-    a: "Apple's security releases index lists iOS 18.7.13, dated 21 December 2026. We didn't open its security notes, so check Apple's page for what it fixes."
+    a: "They get iOS 18.7.13, released 21 December 2026. Apple's security page lists one fix, CVE-2026-114015 in boringssl, where a party in a privileged network position may intercept traffic. Apple's page makes no statement about exploitation."
   - q: "Is Siri AI available in my country?"
     a: "Apple says Siri AI is not available in the EU or mainland China. It lists no other regional exclusions on the release notes page, but some features vary by region."
 sources:
   - title: "Apple: iOS and iPadOS 27.3.1 security content"
     url: "https://support.apple.com/en-us/150281"
+  - title: "Apple: iOS 18.7.13 and iPadOS 18.7.13 security content"
+    url: "https://support.apple.com/en-us/150283"
+  - title: "Apple: macOS Golden Gate 27.3.1 security content"
+    url: "https://support.apple.com/en-us/150285"
   - title: "Apple: Security releases (index)"
     url: "https://support.apple.com/en-us/100100"
   - title: "Apple: iOS 27.3 release notes"
@@ -40,7 +44,7 @@ heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium
 draft: false
 ---
 
-Apple released iOS 27.3.1 on 21 December 2026 for iPhone 11 and later. It carries three security fixes, and Apple says one of them may have been exploited in a targeted attack. As of 22 December, we'd install it soon. Apple's wording points to specific targeted individuals, not a broad attack on everyone.
+Apple released iOS 27.3.1 on 21 December 2026 for iPhone 11 and later. It carries three security fixes, and Apple says one of them may have been exploited in a targeted attack. As of 25 December, we'd install it soon. Apple's wording points to specific targeted individuals, not a broad attack on everyone.
 
 ## iOS 27.3.1: what Apple fixed
 
@@ -65,9 +69,22 @@ Yes, install it soon. Security updates are cheap insurance, and the update also 
 
 If it fails or stalls, see [Apple Support's update page](https://support.apple.com/en-au/118575). Not sure about your battery? [Check your battery health](/phones/iphone-battery-health-normal-percentage/) first. We haven't tested the update, and Apple only says updates may affect performance and battery life.
 
-## Older iPhones
+## Older iPhones: iOS 18.7.13
 
-Apple's security releases index lists iOS 18.7.13 on 21 December 2026. We didn't open its security notes, so we can't say what it fixes or which iPhones it covers. Check Apple's page before relying on it. The index doesn't list an iOS 26.7.4 for iPhone, so we've removed our earlier claim that it had security fixes.
+iPhone XS, XS Max and XR can't run iOS 27, so they get iOS 18.7.13 instead (Apple's page also lists the iPad 7th generation). It was released on 21 December 2026 and carries one fix: CVE-2026-114015 in boringssl, where a party in a privileged network position may intercept traffic. Apple says it fixed this with improved certificate validation. Apple's page makes no statement about exploitation. Install it from Settings > General > Software Update, after a backup.
+
+The index doesn't list an iOS 26.7.4 for iPhone, so we've removed our earlier claim that it had security fixes.
+
+## Which Apple update for which device (as of 25 Dec)
+
+| Your device | Update | What we've confirmed |
+|---|---|---|
+| iPhone 11 and later; iPads listed on Apple's page (iPad Pro 12.9-inch 4th gen and later, iPad Pro 11-inch 2nd gen and later, iPad Air 4th gen and later, iPad 9th gen and later, iPad mini 6th gen and later) | iOS / iPadOS 27.3.1 | Three fixes, one with Apple's targeted-attack wording (above) |
+| iPhone XS, XS Max, XR; iPad 7th gen | iOS / iPadOS 18.7.13 | One fix, CVE-2026-114015 (boringssl). No exploitation statement on Apple's page |
+| Mac on macOS Golden Gate | macOS Golden Gate 27.3.1 | Two fixes: CVE-2026-114015 and CVE-2026-145443 (WebKit: a website may determine your IP with Private Relay on). No exploitation statement on Apple's page |
+| Other devices not covered above (iPads not on Apple's 27.3.1 list, other Macs, Apple TV, Apple Watch, Vision Pro, Safari, HomePod | iPadOS 26.7.5 and 17.7.12, macOS Tahoe 26.7.5, Sequoia 15.8.5, Sonoma 14.8.10, tvOS and watchOS 27.3.1, watchOS 26.6.2, visionOS 27.3.1, Safari 27.3.1, HomePod/HomeView 27.3.1) | Listed in Apple's index; we haven't checked their security notes |
+
+For the last row, we can't say what each update fixes or which models it covers. Open [Apple's security releases page](https://support.apple.com/en-us/100100) and pick your device before updating. For how to install an update, use [Apple's update guide](https://support.apple.com/en-au/118575). Back up first.
 
 ## iOS 27.3 features
 

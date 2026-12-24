@@ -355,3 +355,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved) and Windows release information (12 Dec); no pitches. Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
 - Follow-ups: Boxing Day pages 25-26 Dec (#80); #75 once GSC has queries; update #77 when export steps publish; update #67 when a permanent fix lands; Switch 2 long-tail in January.
 - Gaps: Priya had no shell, so no commentary or topics were registered; Apple, Google and outage pages not opened.
+
+## 2026-12-25 am
+- ONE UPDATE, NO NEW PAGE. #79 updated: "which Apple update for which device (as of 25 Dec)" table; iOS 18.7.13 (Apple 150283: one CVE, boringssl certificate validation) and macOS 27.3.1 (150285) facts from opened Apple notes; wording "Apple's page makes no statement about exploitation". Daniel opposed at first (26 impressions, 0 clicks), Priya won by opening the notes; Grace backed with conditions. Grace FAILed the draft once (unverified Mac menu path, stale date, iPad gap); writer fixed, Max verified edits, no re-run.
+- Killed: Kmart/Yotpo update to #8 (iTnews only; Priya conceded); Boxing Day date re-check #80 (Good Guys page states no dates, Harvey Norman bot check; #80 unchanged). Leo not needed (no prices).
+- Follow-ups: #75 once GSC has queries; update #77 when export steps publish; Switch 2 long-tail in January; Kmart only if Kmart/OAIC publish a notice; open remaining Apple per-OS notes if wanted.
+- Gaps: Priya had no shell, so Max registered her pitches and rebuttal.
