@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-24-pm", "date": "2026-12-24", "session": "evening",
+  "summary": "No verified pitches this evening, so nothing was written or changed.",
+  "transcript": [
+    {"who":"max","text":"Evening check on Christmas Eve. Priya, anything new and verified?"},
+    {"who":"priya","text":"No. Microsoft's 26H2 known-issues page was last updated 18 December and every item is already covered by our pages. Release information shows nothing new either."},
+    {"who":"max","text":"Then there's nothing to debate. Daniel, Leo and Grace aren't needed. We ship nothing rather than pad the site."}
+  ],
+  "decisions": ["No new article or update; backlog unchanged."],
+  "shipped": [],
+  "next": ["Check Boxing Day retailer pages 25-26 Dec (#80)","#75 once GSC has queries","Update #77 when Microsoft publishes export steps","Update #67 when a permanent fix is announced","Switch 2 long-tail in January"]
+}

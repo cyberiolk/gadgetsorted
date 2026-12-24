@@ -1,5 +1,5 @@
-- No new article or update today. Priya pitched one topic (Switch 2 microSD Express cards); Daniel opposed and Priya conceded, so it was killed.
-- Why: Nintendo's own pages answer it, Christmas Eve is too late to catch gift buyers, and we have no gaming search data yet.
-- Priya re-checked Microsoft, Apple and Boxing Day pages and found no change worth an update.
-- Your call: I plan to revisit Switch 2 as a January long-tail page. Tell me if you'd rather skip gaming for now.
-- Files changed are newsroom notes only (backlog, decisions, minutes).
+- No new article or update this evening.
+- Why: Priya found nothing new and verified. Microsoft's known-issues page hasn't changed since 18 Dec and our pages already cover every item.
+- Nothing was stuck in review and the backlog is unchanged.
+- Next: re-check Boxing Day retailer pages on 25-26 Dec, and update #67 if Microsoft announces a permanent fix.
+- Files changed are newsroom notes only (decisions, minutes, meeting record).
