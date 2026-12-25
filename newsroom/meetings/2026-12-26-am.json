@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-26-am", "date": "2026-12-26", "session": "morning",
+  "summary": "Priya found nothing new and uncovered, so the team shipped nothing rather than something thin.",
+  "transcript": [
+    { "who": "max", "text": "The backlog is nearly empty. Priya, what have you got for today?" },
+    { "who": "priya", "text": "I checked Microsoft release health, Apple's security releases, Pixel help, Boxing Day pages and outage reports. Every real issue is already covered by an existing article." },
+    { "who": "priya", "text": "Microsoft hasn't changed anything since 18 December and there is no preview update before January. I'm not pitching anything this morning." },
+    { "who": "max", "text": "Agreed. Nothing new means nothing gets written. I'm not calling Daniel, Leo or Grace for an empty board." }
+  ],
+  "decisions": ["No new article or update today; quality over volume."],
+  "shipped": [],
+  "next": ["Re-check Windows release health after January Patch Tuesday", "Update #77 when Microsoft publishes export steps", "Switch 2 microSD long-tail in January"]
+}

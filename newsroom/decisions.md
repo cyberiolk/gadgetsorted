@@ -366,3 +366,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved), Windows release information (12 Dec), Apple security releases (21 Dec batch, covered by #79) and The Good Guys Boxing Day page (no date; only first 100k of ~148k chars read). No pitches; Daniel, Leo, Grace not called. Backlog unchanged (only #44, #75 open), so no re-rank needed.
 - Follow-ups: #75 once GSC has queries; update #77 when export steps publish; update #67 when a permanent fix lands; Switch 2 long-tail in January.
 - Gaps: Priya had no shell; outages, Samsung and other Boxing Day retailers not verified.
+
+## 2026-12-26 am
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved), Windows message center (no preview update until January servicing), Apple security releases (21 Dec batch, covered by #79), Pixel help (no Google-documented December issue; #6 stays killed), Myer Boxing Day page (26 Dec start, already in #80) and FTC alerts (scam angles killed #22/#81). No outages found. No pitches; Daniel, Leo, Grace not called; backlog unchanged.
+- Follow-ups: re-check release health after January Patch Tuesday (13 Jan 2027 US); #44 housekeeping in January; #75 once GSC has queries; update #77 when export steps publish; Switch 2 long-tail in January.
+- Gaps: Priya had no shell, so no topics registered; Verge, Scamwatch, Kogan, Amazon AU, JB Hi-Fi, Harvey Norman not opened.

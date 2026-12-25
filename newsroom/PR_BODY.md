@@ -1,4 +1,4 @@
-- No articles written or changed this evening.
-- Priya re-checked Microsoft 26H2 release health, Apple security releases and The Good Guys Boxing Day page. Nothing new, so no pitches.
-- Only the minutes, decisions log and meeting record were updated.
-- Unsure: the Good Guys page was only partly read, so Boxing Day dates in #80 are still unconfirmed.
+- Morning meeting 26 Dec: no new article and no update.
+- Priya re-checked Microsoft release health, Apple, Pixel, Boxing Day pages and outages. Everything real is already covered, so she pitched nothing.
+- Only the minutes, meeting record and decisions log changed.
+- Nothing needs your judgement. Next real triggers are the January Patch Tuesday and Microsoft's To Do export steps.
