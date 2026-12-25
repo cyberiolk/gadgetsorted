@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-25-pm", "date": "2026-12-25", "session": "evening",
+  "summary": "Quiet Christmas evening: Priya re-checked Microsoft, Apple and Boxing Day pages, found nothing new, and no article was commissioned.",
+  "transcript": [
+    { "who": "max", "text": "Morning shipped the #79 update. Priya, what's new tonight?" },
+    { "who": "priya", "text": "Nothing that qualifies. Microsoft's 26H2 release health is unchanged since 18 December, and Apple's newest security batch is still 21 December, which #79 already covers." },
+    { "who": "priya", "text": "The Good Guys Boxing Day page says the sale is here but gives no date, so #80 stays as it is." },
+    { "who": "max", "text": "Then we don't pitch for the sake of it. No article tonight, and I'm not calling Daniel, Leo or Grace for an empty board." }
+  ],
+  "decisions": ["No new article or update tonight; nothing met the evidence bar."],
+  "shipped": [],
+  "next": ["#75 once Search Console has queries", "#77 when Microsoft publishes To Do export steps", "#67 when a permanent fix lands", "Switch 2 microSD long-tail in January"]
+}

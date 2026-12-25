@@ -1,5 +1,4 @@
-- **One update, no new page:** the iOS 27.3.1 page now has a "which Apple update for which device (as of 25 Dec)" table, plus iOS 18.7.13 and macOS 27.3.1 facts taken from Apple's own security notes.
-- **Why:** Christmas-morning device setup; Priya opened Apple's notes, which answered Daniel's objection.
-- **Fact-check:** Grace failed the first draft (an unverified Mac menu path, a stale date, an iPad gap). Fixes applied and I checked them, but Grace didn't re-run.
-- **Killed:** Kmart/Yotpo breach update (one trade-press source) and a Boxing Day dates re-check (retailer pages show no dates).
-- **For you:** the page still gets few impressions (26, no clicks). Say if you'd rather we skip small updates like this.
+- No articles written or changed this evening.
+- Priya re-checked Microsoft 26H2 release health, Apple security releases and The Good Guys Boxing Day page. Nothing new, so no pitches.
+- Only the minutes, decisions log and meeting record were updated.
+- Unsure: the Good Guys page was only partly read, so Boxing Day dates in #80 are still unconfirmed.

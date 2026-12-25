@@ -361,3 +361,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Killed: Kmart/Yotpo update to #8 (iTnews only; Priya conceded); Boxing Day date re-check #80 (Good Guys page states no dates, Harvey Norman bot check; #80 unchanged). Leo not needed (no prices).
 - Follow-ups: #75 once GSC has queries; update #77 when export steps publish; Switch 2 long-tail in January; Kmart only if Kmart/OAIC publish a notice; open remaining Apple per-OS notes if wanted.
 - Gaps: Priya had no shell, so Max registered her pitches and rebuttal.
+
+## 2026-12-25 pm
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved), Windows release information (12 Dec), Apple security releases (21 Dec batch, covered by #79) and The Good Guys Boxing Day page (no date; only first 100k of ~148k chars read). No pitches; Daniel, Leo, Grace not called. Backlog unchanged (only #44, #75 open), so no re-rank needed.
+- Follow-ups: #75 once GSC has queries; update #77 when export steps publish; update #67 when a permanent fix lands; Switch 2 long-tail in January.
+- Gaps: Priya had no shell; outages, Samsung and other Boxing Day retailers not verified.
