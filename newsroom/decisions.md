@@ -381,3 +381,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved) and Apple security releases (21 Dec batch, covered by #79). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
 - Follow-ups: re-check release health after 13 Jan 2027 Patch Tuesday; #75 once GSC has queries; update #77 when To Do export steps publish; Switch 2 long-tail in January.
 - Gaps: Priya had no shell, so no topics registered; outages, Google/Pixel, Boxing Day retailers not checked.
+
+## 2026-12-27 weekly
+- Strategy unchanged: one week of flat clicks (2) is too little data to change the clusters. Focus shifts to rewriting titles on existing pages with impressions but no clicks.
+- Price audit: 0 stale pages, no re-verification needed. Fact-check spot-check passed 3 of 3; applied minor timestamp and wording fixes.
+- Left the FCC source link on the Wi-Fi 7 article as is, because the replacement PDF could not be read.

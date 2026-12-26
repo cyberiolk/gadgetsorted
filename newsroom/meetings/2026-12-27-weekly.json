@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-27-weekly", "date": "2026-12-27", "session": "weekly",
+  "summary": "Weekly review: prices clean, QA 3 of 3 PASS, impressions up 71% but clicks flat at 2. Next week is title and description rewrites.",
+  "transcript": [
+    { "who": "max", "text": "Weekly review. Price audit first: the stale-price script lists 0 pages and 0 expired deals, so there is nothing to re-verify." },
+    { "who": "daniel", "text": "Impressions are 710 (416 last week) but clicks are still 2. The wipe checklist has 318 impressions at position 9.2 and 1 click. Titles are the lever." },
+    { "who": "grace", "text": "Spot-checked the 0x800f0993 guide, the Wi-Fi 7 explainer and the slow-internet guide. All PASS, with minor fixes: missing times on two pubDates and one awkward sentence." },
+    { "who": "max", "text": "Strategy stays as is. Next week we rewrite titles on pages with impressions but no clicks, and ask Ragu about the sitemap and Search Console." }
+  ],
+  "decisions": [
+    "Keep strategy unchanged; one flat week is not enough data",
+    "Next week: rewrite titles and descriptions on pages with impressions but no clicks",
+    "Leave the FCC link as is until the replacement PDF can be verified"
+  ],
+  "shipped": [],
+  "next": ["Wipe checklist title rewrite", "Data breach guide re-lead", "Android parental controls intent check"]
+}
