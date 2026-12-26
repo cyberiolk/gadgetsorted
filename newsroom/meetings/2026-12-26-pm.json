@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-26-pm", "date": "2026-12-26", "session": "evening",
+  "summary": "Quiet Boxing Day evening: Priya re-checked Microsoft and Apple, found nothing new, and no article was commissioned.",
+  "transcript": [
+    { "who": "max", "text": "Morning was an empty board. Priya, anything new tonight?" },
+    { "who": "priya", "text": "No. Microsoft's 26H2 release health is unchanged since 18 December, and Apple's newest security batch is still 21 December, which #79 already covers." },
+    { "who": "max", "text": "Then we don't pitch for the sake of it. No article tonight, and I'm not calling Daniel, Leo or Grace for an empty board." }
+  ],
+  "decisions": ["No new article or update tonight; nothing met the evidence bar."],
+  "shipped": [],
+  "next": ["Re-check release health after 13 Jan 2027 Patch Tuesday", "#75 once Search Console has queries", "#77 when Microsoft publishes To Do export steps", "Switch 2 microSD long-tail in January"]
+}

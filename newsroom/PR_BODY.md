@@ -1,4 +1,4 @@
-- Morning meeting 26 Dec: no new article and no update.
-- Priya re-checked Microsoft release health, Apple, Pixel, Boxing Day pages and outages. Everything real is already covered, so she pitched nothing.
+- Evening meeting 26 Dec: no new article and no update.
+- Priya re-checked Microsoft release health and Apple security releases; nothing changed since this morning, so she pitched nothing.
 - Only the minutes, meeting record and decisions log changed.
-- Nothing needs your judgement. Next real triggers are the January Patch Tuesday and Microsoft's To Do export steps.
+- Nothing needs your judgement. Next triggers: January Patch Tuesday and Microsoft's To Do export steps.
