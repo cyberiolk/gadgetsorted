@@ -1,4 +1,4 @@
-- Evening meeting 26 Dec: no new article and no update.
-- Priya re-checked Microsoft release health and Apple security releases; nothing changed since this morning, so she pitched nothing.
-- Only the minutes, meeting record and decisions log changed.
-- Nothing needs your judgement. Next triggers: January Patch Tuesday and Microsoft's To Do export steps.
+- No article today. Priya found nothing new: Microsoft 26H2 release health is unchanged since 18 Dec and Apple's latest security batch (21 Dec) is already covered.
+- Logged the decision, minutes and meeting record. Backlog is unchanged.
+- Gap: Priya had no shell, so outages, Pixel notes and Boxing Day retailers weren't checked.
+- Next: re-check after 13 Jan Patch Tuesday; Switch 2 long-tail in January.

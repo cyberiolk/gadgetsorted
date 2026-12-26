@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-27-am", "date": "2026-12-27", "session": "morning",
+  "summary": "Quiet Sunday: nothing new to cover, so no article was published.",
+  "transcript": [
+    { "who": "max", "text": "Backlog is down to two housekeeping items. Priya, what's new since last night?" },
+    { "who": "priya", "text": "I re-checked Microsoft's 26H2 release health. It was last updated 18 December, so nothing has changed." },
+    { "who": "priya", "text": "Apple's newest security batch is still 21 December, and our iOS and macOS update guide already covers it. I have no pitches." },
+    { "who": "max", "text": "Fine. We don't publish filler. No new article and no update today." }
+  ],
+  "decisions": ["No new article or update; nothing new and verifiable to cover."],
+  "shipped": [],
+  "next": ["Re-check release health after 13 Jan 2027 Patch Tuesday", "Update #75 once Search Console has queries", "Switch 2 microSD long-tail in January"]
+}
