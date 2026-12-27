@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-27-pm", "date": "2026-12-27", "session": "evening",
+  "summary": "Quiet Sunday evening: Priya checked Microsoft, JB Hi-Fi and outages, found nothing new, and no article was commissioned.",
+  "transcript": [
+    { "who": "max", "text": "Morning was an empty board. Priya, anything new tonight?" },
+    { "who": "priya", "text": "No. Windows release information shows no change since 12 December, JB Hi-Fi's Boxing Day page has no dates or prices (#48 and #80 cover it), and I found no confirmed outage today." },
+    { "who": "max", "text": "Then we don't pitch for the sake of it. No article tonight, and Daniel, Leo and Grace stay off an empty board." }
+  ],
+  "decisions": ["No new article or update tonight; nothing met the evidence bar."],
+  "shipped": [],
+  "next": ["Re-check release health after 13 Jan 2027 Patch Tuesday", "#75 once Search Console has queries", "#77 when Microsoft publishes To Do export steps", "Switch 2 microSD long-tail in January"]
+}

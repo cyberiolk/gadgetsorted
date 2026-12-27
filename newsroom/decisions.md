@@ -386,3 +386,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - Strategy unchanged: one week of flat clicks (2) is too little data to change the clusters. Focus shifts to rewriting titles on existing pages with impressions but no clicks.
 - Price audit: 0 stale pages, no re-verification needed. Fact-check spot-check passed 3 of 3; applied minor timestamp and wording fixes.
 - Left the FCC source link on the Wi-Fi 7 article as is, because the replacement PDF could not be read.
+
+## 2026-12-27 pm
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Windows release information (last updated 12 Dec), JB Hi-Fi Boxing Day page (no dates/prices) and outages (none confirmed). No pitches; Daniel, Leo, Grace not called; backlog unchanged.
+- Follow-ups: re-check release health after 13 Jan 2027 Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; Switch 2 long-tail in January.
+- Gaps: Priya had no shell, so no topics registered; Apple/Google/Samsung and US sales not checked.
