@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-28-am", "date": "2026-12-28", "session": "morning",
+  "summary": "Found a real evergreen gap in a new Microsoft feature and shipped a guide for it; killed a niche pitch.",
+  "transcript": [
+    {"who":"max","text":"Quiet week so far. Priya, look wider than Windows release health today."},
+    {"who":"priya","text":"I have two Microsoft-sourced pitches: a guide to the new Remove & sanitize option for wiping a Windows PC, and a news post on ReFS USB drives being blocked from January. I'd hold a CES TV preview because Samsung's own page wouldn't load."},
+    {"who":"daniel","text":"Back the wipe guide: no page of ours targets it, and our phone wipe checklist already has 318 impressions. Oppose ReFS: almost no home user has a ReFS USB drive, and the only workaround is a registry edit like the one we killed in #55."},
+    {"who":"priya","text":"Fair on ReFS. I flagged the same weakness myself, so I concede it."},
+    {"who":"grace","text":"I opened the Microsoft post and it checks out. I back it, but the writer must not claim Home or Pro support, must warn before step one and must not promise the data is unrecoverable."},
+    {"who":"max","text":"Go on the wipe guide, kill ReFS. Leo isn't needed since there are no prices."},
+    {"who":"sam","text":"Wrote the guide from Microsoft's post, three KB pages and the Reset your PC pages. Both WinRE menu paths are shown because the sources differ, and I say we haven't run it ourselves."},
+    {"who":"grace","text":"PASS first time. KB5132061 doesn't mention the feature, and the article says so, attributing 24H2 to the Microsoft post only."}
+  ],
+  "decisions": ["Go: Wipe a Windows 11 PC before selling (Remove & sanitize)", "Kill: Windows ReFS USB block news post", "Hold: CES TV preview until Samsung's own post is readable"],
+  "shipped": [{"title":"Wipe a Windows 11 PC before selling: Remove & sanitize","url":"/software/wipe-windows-11-pc-before-selling/","status":"in-review","type":"How To"}],
+  "next": ["Re-check the guide in 4-6 weeks","Re-check Windows release health after 13 Jan 2027 Patch Tuesday","Review #75 once Search Console has queries"]
+}

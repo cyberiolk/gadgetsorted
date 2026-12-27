@@ -1,0 +1,166 @@
+---
+title: "Wipe a Windows 11 PC Before Selling: Remove & Sanitize"
+description: "How to wipe a Windows 11 PC before you sell or recycle it, what Remove & sanitize does, and why you might not see it. Based on Microsoft's docs."
+pubDate: 2026-12-28T07:30:00+11:00
+type: fix-guide
+category: software
+region: both
+tags: [windows-11, reset-this-pc, privacy, selling-old-pc, cloud-rebuild]
+difficulty: Medium
+timeRequired: "1-3 hours (varies by PC and connection)"
+appliesTo: ["Windows 11 25H2 and 26H2 (KB5127936)", "Windows 11 26H1 (KB5132265)", "Windows 11 24H2 (listed by Microsoft's Tech Community post, KB5132061)"]
+toolsNeeded: ["The PC", "Power adapter", "Internet connection", "External drive or cloud storage for your backup", "Microsoft account details"]
+targetKeyword: "wipe windows 11 pc before selling"
+faq:
+  - q: "What is Remove & sanitize in Windows 11?"
+    a: "It is an option inside Cloud rebuild. Microsoft says it uses the erase capability of supported storage hardware to securely erase data on the disks you choose, then reinstalls Windows. It is irreversible, and it only works as well as the drive's own erase function."
+  - q: "Is Reset this PC enough before selling a laptop?"
+    a: "For most private sales, Reset this PC with Remove everything is the standard route. Microsoft's own page says its data erasure is aimed at consumers and does not meet government or industry data erasure standards, so for highly sensitive data, consider stronger options."
+  - q: "Why can't I see Remove & sanitize on my PC?"
+    a: "Microsoft lists Cloud rebuild under gradual rollout, so it reaches devices in phases. You also need a Windows 11 version covered by the relevant update, and the sanitize step depends on your storage hardware. Use Reset this PC with Remove everything instead."
+  - q: "Can I reset a PC that won't start?"
+    a: "Often, yes. After repeated failed starts Windows enters the Windows Recovery Environment, where you can choose Troubleshoot and then Reset this PC or Cloud rebuild. If the drive is encrypted with BitLocker, you will need the recovery key."
+  - q: "Should the PC stay plugged in during a wipe?"
+    a: "Yes. Microsoft says to keep the device connected to power during sanitization, and warns that restarting a reset yourself could make it fail. A black screen for a long time is normal."
+sources:
+  - title: "Microsoft Tech Community: Enhanced data sanitization in Windows"
+    url: "https://techcommunity.microsoft.com/blog/windows-itpro-blog/enhanced-data-sanitization-in-windows/4581495"
+  - title: "Microsoft Support: October 28, 2026, KB5127936 (Windows 11 25H2 and 26H2)"
+    url: "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/10/kb5127936-windows-11-25h2-26h2-update"
+  - title: "Microsoft Support: November 10, 2026, KB5132061 (Windows 11 24H2)"
+    url: "https://support.microsoft.com/help/5132061"
+  - title: "Microsoft Support: November 19, 2026, KB5132265 (Windows 11 26H1)"
+    url: "https://support.microsoft.com/help/5132265"
+  - title: "Microsoft Support: Reset your PC"
+    url: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/reset-your-pc"
+  - title: "Microsoft Support: Recovery options in Windows"
+    url: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows"
+heroImage: "https://images.unsplash.com/photo-1773332598413-a6d5279d1ae8?auto=format&fit=crop&w=1600&q=80"
+heroAlt: "Person working on a laptop at a wooden desk with a notebook, mug and pen"
+heroSource: unsplash
+heroCredit: "Microsoft Copilot / Unsplash"
+heroCreditUrl: "https://unsplash.com/@microsoftcopilot?utm_source=gadgetsorted&utm_medium=referral"
+heroLicenseUrl: "https://unsplash.com/license?utm_source=gadgetsorted&utm_medium=referral"
+---
+
+Back up your files, sign out of your accounts, then reset the PC with **Remove everything** (or, on newer Windows 11 builds, **Remove & sanitize**). Remove & sanitize asks your drive to securely erase itself before Windows is reinstalled. Not every PC shows it, and Windows can't confirm the drive did the job.
+
+This guide is based on Microsoft's documentation. We haven't run this on a PC ourselves, so where Microsoft's pages differ, we say so.
+
+<Callout type="warning" title="This cannot be undone">
+Everything on the PC will be erased. Microsoft says sanitization is irreversible. Before you start, confirm your backup opens on **another device**, and keep the PC plugged in for the whole process.
+</Callout>
+
+## What Remove & sanitize is (and isn't)
+
+Remove & sanitize is a choice inside **Cloud rebuild**, a newer Windows 11 recovery feature that reinstalls Windows using an image and drivers downloaded from Windows Update. Microsoft's Tech Community post says enhanced data sanitization "uses erasing capabilities on supported storage hardware to securely erase data on targeted disks".
+
+The limits matter as much as the feature:
+
+- **It depends on your hardware.** It only works if the storage device supports and correctly implements the erase request.
+- **Windows can't verify the result.** Microsoft says Windows reports what the device returns but can't independently check what the device did.
+- **It doesn't promise the data is unrecoverable.** Treat it as a stronger option than a normal reset, not a guarantee.
+- **Microsoft suggests checking with the PC maker** whether your configuration supports sanitization, and using a compliant tool from the manufacturer or a trusted third party if it doesn't.
+
+## Does your PC have it?
+
+Microsoft's Tech Community post links the feature to these updates:
+
+| Windows 11 version | Update named by Microsoft |
+|---|---|
+| 26H2 and 25H2 | KB5127936 (October 2026 preview update) |
+| 26H1 | KB5132265 (November 2026 preview update) |
+| 24H2 | KB5132061 (November 2026 security update), per the Tech Community post |
+
+Microsoft's KB5127936 and KB5132265 pages both list Cloud rebuild under **gradual rollout**, which means it reaches devices in phases and "availability varies by device". The KB5132061 page, in the notes we read, didn't describe Cloud rebuild itself, so if you're on 24H2, don't assume you have it.
+
+To check your version, open **Settings > System > About** and read the Windows specifications. If you're on 24H2, our guide to [moving from 24H2 to 26H2](/software/windows-11-24h2-end-of-updates-move-to-26h2/) explains your options. We haven't seen Microsoft say which editions or older Windows versions get this, so we won't guess. If you don't see it, skip to the fallback in step 3.
+
+## Before you start
+
+1. **Back up your files** to an external drive or cloud storage. Microsoft's reset page says to back up important files before you begin.
+2. **Save what isn't a file**: browser passwords and passkeys you rely on, software licence keys, and your authenticator apps. See our guide to [moving an authenticator app to a new phone](/software/transfer-authenticator-app-to-new-phone/) if that app lives on the phone you're keeping.
+3. **Find your BitLocker recovery key** if the drive is encrypted. Microsoft says you'll need it for most recovery options from the recovery environment.
+4. **Plug in the power adapter.** Don't rely on the battery.
+5. **Replacing a Windows 10 PC?** Make sure the new one is working first. Our guide to [Windows 10 Extended Security Updates](/software/windows-10-extended-security-updates-enrol/) covers the old machine if you're keeping it a while longer.
+
+## Step 1: sign out and untie your accounts
+
+Microsoft's reset pages don't give sign-out steps, so treat this as sensible housekeeping.
+
+- Sign out of your Microsoft account, Office and any other paid software you want to move to the new PC.
+- Remove the PC from your Microsoft account's device list if you manage devices there.
+- If the PC belongs to work or school, **stop and ask IT**. Managed devices may be locked to your organisation.
+
+## Step 2: run Rebuild PC and choose Remove & sanitize
+
+Per Microsoft's Tech Community post:
+
+1. Open **Settings > System > Recovery**.
+2. Next to **Rebuild this PC**, select **Rebuild PC**. The PC restarts into the Windows Recovery Environment and starts Cloud rebuild.
+3. Connect to Ethernet or Wi-Fi if asked. Microsoft's KB notes say you'll review the target Windows build, edition and language.
+4. Choose **Remove & sanitize**, not **Remove files**.
+5. On a PC with more than one drive, choose **Windows disk only** (other drives keep their files) or **All disks**.
+6. Review the confirmation screen and select **Sanitize and install**.
+
+Windows then asks the hardware to erase, downloads Windows and drivers, and reinstalls. Time depends on disk size and type. Don't restart or power off.
+
+## Step 3: if Windows won't start
+
+If Windows fails to start several times, the PC enters the Windows Recovery Environment by itself. Microsoft's pages word the menu path slightly differently:
+
+- Tech Community post: **Troubleshoot > Cloud rebuild > Remove & sanitize**
+- KB5127936 and KB5132265: **Troubleshoot > Recovery and uninstall > Cloud rebuild**
+
+Look for **Cloud rebuild** under Troubleshoot on your screen. If the drive uses BitLocker, have your recovery key ready.
+
+## If you don't see Remove & sanitize
+
+Use Reset this PC. Microsoft's current steps:
+
+1. Open **Settings > System > Recovery**.
+2. Under **Recovery options**, select **Reset PC**.
+3. Choose **Remove everything**, which Microsoft says reinstalls Windows and removes all personal files, apps and settings.
+4. Choose **Cloud download** or **Local reinstall**. Cloud download fetches a fresh copy of Windows with the latest updates. Local reinstall uses files already on the PC, which is faster on a slow connection but may not include the latest updates.
+5. Turn on **Clean data** if offered. Microsoft says it removes files and cleans the drive, and it might take a while.
+
+Microsoft is blunt about the limit here: the data erasure is "targeted at consumers and does not meet government and industry data erasure standards."
+
+<Callout type="tip" title="Don't panic at a black screen">
+Microsoft says the screen can stay black for a long time, sometimes upwards of 15 minutes, and the PC might restart itself. Restarting it manually could make the reset fail.
+</Callout>
+
+## After the wipe
+
+The PC should end up at Windows' first setup screen. If you're handing it over, stop there and **don't sign in or set it up**. Then shut it down.
+
+## Which option for which situation
+
+| Situation | Sensible option |
+|---|---|
+| Selling privately | Remove & sanitize if shown, otherwise Remove everything with Clean data |
+| Giving to family | Remove everything is usually fine |
+| Recycling or e-waste | Remove & sanitize if shown, and ask the recycler about their data handling |
+| Keeping as a spare | Backup and sign out. A full erase may not be needed |
+| PC that won't boot | Reset from the recovery environment, with your BitLocker key ready |
+| Work or school PC | Don't wipe it. Ask IT |
+
+## Common mistakes
+
+- **Unplugging or restarting mid-wipe.** Keep power connected and leave it alone.
+- **Skipping the backup test.** Open a few files from the backup on another device first.
+- **Losing the BitLocker recovery key.** Recovery screens may ask for it.
+- **Forgetting sign-outs.** Licences and device lists stay tied to you.
+- **Assuming a wipe is verified.** Windows can't check what the drive did.
+
+## When to stop and get help
+
+- The wipe loops, freezes or never finishes.
+- You're asked for a BitLocker recovery key you don't have.
+- The PC is managed by work or school.
+- The drive is failing or the PC is physically damaged.
+- The data is highly sensitive. Ask the manufacturer about supported sanitization, use a compliant tool from them or a trusted third party, or consider physical destruction of the drive via a reputable recycler.
+
+Don't try to bypass locks or activation on a PC you don't own.
+
+Selling a phone too? Our [phone wipe checklist](/phones/before-you-wipe-your-old-phone-checklist/) covers the same ground. If your data may already be exposed, see [what to do after a data breach notice](/software/got-a-data-breach-notice-what-to-do/).

@@ -1,4 +1,5 @@
-- Quiet evening: no new article or update. Priya found nothing new and verifiable (Windows release info unchanged since 12 Dec, JB Hi-Fi Boxing Day page has no dates or prices, no confirmed outages).
-- Added minutes, meeting record and a decisions entry only.
-- Not checked: Apple/Google/Samsung update issues and US sales.
-- Nothing needs your judgement.
+- New How To: wipe a Windows 11 PC before selling, using Microsoft's new "Remove & sanitize" option. Fact-checker PASSED it first time; sources were Microsoft's own pages.
+- Why: evergreen gap after Christmas, and it pairs with our phone wipe checklist, which now links to it.
+- Please check: Microsoft's pages disagree on the recovery-menu path and one KB doesn't mention the feature. The article shows both paths and says so.
+- Killed a niche news idea (Windows blocking ReFS USB drives) and held a CES TV preview as too thin.
+- Priya had no shell again, so Max registered her pitches for her. Her toolset may need Bash.

@@ -391,3 +391,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya re-checked Windows release information (last updated 12 Dec), JB Hi-Fi Boxing Day page (no dates/prices) and outages (none confirmed). No pitches; Daniel, Leo, Grace not called; backlog unchanged.
 - Follow-ups: re-check release health after 13 Jan 2027 Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; Switch 2 long-tail in January.
 - Gaps: Priya had no shell, so no topics registered; Apple/Google/Samsung and US sales not checked.
+
+## 2026-12-28 am
+- GO: "Wipe a Windows 11 PC before selling: Remove & sanitize" (fix-guide, #83). Daniel and Grace backed (primary Microsoft source, no cannibalisation, links to #70 which has 318 impressions). PASS first time.
+- KILL: Windows ReFS USB block (#84): Daniel opposed, Priya conceded niche and registry-only workaround. CES TV preview held (thin, Samsung source unreadable); HBO Max AU price rise dropped (no primary source).
+- Follow-ups: re-check #83 in 4-6 weeks; release health after 13 Jan 2027 Patch Tuesday; #75 once GSC has queries.
+- Gaps: Priya had no shell, so Max registered her pitches; Leo not called (no prices); Priya rebuttal skipped as she conceded in her report.

@@ -37,3 +37,4 @@ _One primary keyword per URL. Check here before briefing anything new._
 | before you wipe old phone checklist | /phones/before-you-wipe-your-old-phone-checklist/ | both | published |
 | ios 27.3 | /phones/ios-27-3-whats-new-should-you-update/ | both | published |
 | microsoft to do shutting down | /software/microsoft-to-do-retiring-what-to-do/ | both | published |
+| wipe windows 11 pc before selling | /software/wipe-windows-11-pc-before-selling/ | both | published |
