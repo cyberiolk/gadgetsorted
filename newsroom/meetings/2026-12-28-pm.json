@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-28-pm", "date": "2026-12-28", "session": "evening",
+  "summary": "Quiet Monday evening: Priya re-checked Microsoft, Apple and CPSC pages, found nothing new, and no article was commissioned.",
+  "transcript": [
+    { "who": "max", "text": "The Windows sanitize guide went out this morning with a PASS. Priya, anything new tonight?" },
+    { "who": "priya", "text": "No. Microsoft's 26H2 known-issues page hasn't changed since 18 December, Apple's newest security batch is 21 December and already in our iOS 27.3.1 update, and CPSC has nothing relevant to phones, chargers or laptops." },
+    { "who": "max", "text": "Then we don't pitch for the sake of it. No article tonight, and Daniel, Leo and Grace stay off an empty board. Next real hooks are Patch Tuesday on 13 January and the CES previews." }
+  ],
+  "decisions": ["No new article or update tonight; nothing met the evidence bar."],
+  "shipped": [],
+  "next": ["Re-check release health after 13 Jan 2027 Patch Tuesday", "#75 once Search Console has queries", "#77 when Microsoft publishes To Do export steps", "Re-check #83 in 4-6 weeks"]
+}

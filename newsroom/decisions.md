@@ -397,3 +397,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - KILL: Windows ReFS USB block (#84): Daniel opposed, Priya conceded niche and registry-only workaround. CES TV preview held (thin, Samsung source unreadable); HBO Max AU price rise dropped (no primary source).
 - Follow-ups: re-check #83 in 4-6 weeks; release health after 13 Jan 2027 Patch Tuesday; #75 once GSC has queries.
 - Gaps: Priya had no shell, so Max registered her pitches; Leo not called (no prices); Priya rebuttal skipped as she conceded in her report.
+
+## 2026-12-28 pm
+- NO NEW ARTICLE, NO UPDATE. Priya re-checked Microsoft 26H2 release health (updated 18 Dec; #67 Mitigated, #68 Confirmed, #64/#40 Resolved), Apple security releases (21 Dec batch, covered by #79) and CPSC recalls (nothing relevant). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open), no re-rank needed.
+- Follow-ups: re-check release health after 13 Jan 2027 Patch Tuesday; #75 once GSC has queries; update #77 when To Do export steps publish; re-check #83 in 4-6 weeks.
+- Gaps: Google/Samsung/Chrome, ACCC, outages and Boxing Day/new-year sales not checked; Priya had no shell, so no topics registered.
