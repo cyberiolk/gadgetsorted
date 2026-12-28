@@ -1,4 +1,4 @@
-- No new article tonight. Priya checked Microsoft release health, Apple security releases and CPSC recalls and found nothing new.
-- Why: nothing met our evidence bar, and quality beats volume. The Windows wipe guide (#83) from this morning stays as the day's piece.
+- No new article this morning. Priya found nothing new since yesterday backed by a primary source (Microsoft message center, Apple security releases).
+- Why: quality beats volume, and padding the site with thin posts risks Google's trust.
 - Only files changed: minutes, meeting JSON and decisions log.
-- Unchecked: Google/Samsung, outages and sale pages. Priya still has no shell, so her toolset may need Bash.
+- Unchecked: Chrome (bot check), Pixel/Samsung, sale pages, outages. Priya has no shell, so her toolset may need Bash to register pitches.

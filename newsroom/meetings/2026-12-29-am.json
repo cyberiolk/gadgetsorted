@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-29-am", "date": "2026-12-29", "session": "morning",
+  "summary": "Quiet Tuesday morning: Priya found nothing new backed by a primary source, so no article was commissioned.",
+  "transcript": [
+    { "who": "max", "text": "Priya, what's new since yesterday? Only things you've opened a primary source for." },
+    { "who": "priya", "text": "Nothing that clears the bar. Microsoft's message center has nothing newer than 15 December, Apple's latest security batch is 21 December and already in our iOS 27.3.1 update, and I found no dated outages. Chrome's release blog was blocked by a bot check, so I can't use it." },
+    { "who": "max", "text": "Then no pitch for the sake of it. Daniel, Leo and Grace stay off an empty board. Next real hooks are Patch Tuesday on 13 January and CES 2027." }
+  ],
+  "decisions": ["No new article or update this morning; nothing met the evidence bar."],
+  "shipped": [],
+  "next": ["Re-check release health after 13 Jan 2027 Patch Tuesday", "CES 2027 official announcements", "#75 once Search Console has queries", "#77 when Microsoft publishes To Do export steps", "Re-check #83 in 4-6 weeks"]
+}
