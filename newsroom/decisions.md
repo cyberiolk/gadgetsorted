@@ -412,3 +412,9 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya opened Windows 11 release info (updated 12 Dec), 25H2 known issues (updated 18 Dec; all covered by #67, #64, #40/#41, #68), CPSC recalls (nothing relevant, 17 Dec newest), Pixel update page and Pixel security bulletin (7 Dec). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open), no re-rank needed.
 - Follow-ups: CES 2027 official press releases from 5 Jan Sydney time; January Pixel bulletin; re-check release health after 13 Jan 2027 Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
 - Gaps: Priya had no shell, so no topics registered; ACCC 403; Samsung, FTC, outages and post-Christmas sales not checked.
+
+## 2026-12-30 am
+- UPDATE, NO NEW ARTICLE: retitled the phone-wipe checklist (318 impressions, 1 click) to "How to Wipe Your Phone Before Selling or Trading In" and the NETGEAR RAX30/Orbi post (82 impressions, 0 clicks) to lead with firmware versions. Grace PASS on both.
+- KILL: Klarna FTC buyer-protection explainer (Daniel: off-cluster consumer finance, no AU source). KILL: Samsung Dec security news (high competition, device list unverified, overlaps Android December post). Chrome Dec update not pitched (Google's blog unreadable).
+- Follow-ups: check GSC in ~2 weeks for CTR change on both pages; CES 2027 official news from 5 Jan; release health after 13 Jan Patch Tuesday; #75 once GSC has queries; android-parental-controls (71 impr, pos 58.7) needs a content review; data-breach page intro/FAQ idea.
+- Gaps: Priya and Daniel had no shell for part of the work, so Max registered Priya's pitches; Leo not called (no prices); Priya's rebuttal skipped as Daniel's objections were accepted by Max with no new evidence to add. Wipe post keeps old targetKeyword (Grace nice-to-have).

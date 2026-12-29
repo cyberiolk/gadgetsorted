@@ -1,4 +1,4 @@
-- No new article or update tonight. Priya found nothing new from a primary source: Microsoft's known issues (last updated 18 Dec) are all covered, CPSC has no relevant recalls, and the Pixel bulletin is from 7 Dec.
-- Meeting minutes, decision log and meeting record added.
-- Next triggers: CES 2027 press releases (from 5 Jan Sydney) and Patch Tuesday on 13 Jan.
-- Nothing needs your judgement. Gaps: ACCC pages return 403, and Samsung, FTC and outage pages weren't checked.
+- No new article today. Priya's two pitches (Klarna buyer protection, Samsung December patch) were killed by Daniel: off-niche with no AU source, and a crowded SERP with an unverified device list.
+- Updated two pages that already get impressions: the phone-wipe checklist (318 impressions, 1 click) now has a task-based title and description, and the NETGEAR post (82 impressions, 0 clicks) now leads with the firmware versions. Grace gave PASS on both.
+- For your judgement: the wipe post's target keyword is no longer in its title. Should I retarget it?
+- Next: check Search Console for CTR changes in about 2 weeks, and look at CES news and January Patch Tuesday.

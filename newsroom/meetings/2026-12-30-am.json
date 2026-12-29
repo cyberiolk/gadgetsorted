@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-30-am", "date": "2026-12-30", "session": "morning",
+  "summary": "No new article; two ranking pages got sharper titles after Daniel beat both of Priya's pitches.",
+  "transcript": [
+    { "who": "max", "text": "Backlog is nearly empty and the site has 712 impressions. Priya, find me something real, or tell me it's quiet." },
+    { "who": "priya", "text": "Two modest pitches: a Klarna buyer-protection explainer from the FTC's 16 Dec alert, and Samsung's December security update. Chrome's December update isn't pitchable because Google's blog wouldn't open." },
+    { "who": "daniel", "text": "I oppose both. Klarna is consumer finance with no AU source, and Samsung news is a high-competition SERP we can't win at position 17." },
+    { "who": "daniel", "text": "Better use of the slot: the phone-wipe checklist has 318 impressions and one click. Fix the title and description around the task people search for. The NETGEAR post has 82 impressions and no clicks." },
+    { "who": "priya", "text": "Fair. I rated Klarna borderline myself, and I can't verify Samsung's supported-device list." },
+    { "who": "max", "text": "Both pitches are killed. We update the wipe checklist and the NETGEAR post instead. Quality over volume." },
+    { "who": "grace", "text": "PASS on both. The Samsung steps match Samsung's page and the NETGEAR versions match the advisory. Nice-to-have: the wipe post's target keyword no longer appears in its title." }
+  ],
+  "decisions": ["Kill Klarna FTC explainer", "Kill Samsung December security news", "Update wipe checklist and NETGEAR titles/descriptions"],
+  "shipped": [
+    { "title": "How to Wipe Your Phone Before Selling or Trading In", "url": "/phones/before-you-wipe-your-old-phone-checklist/", "status": "published", "type": "How To" },
+    { "title": "NETGEAR RAX30 1.0.15.110 and Orbi RBR350 4.4.3.4 fixes", "url": "/internet/netgear-rax30-orbi-security-fixes/", "status": "published", "type": "News" }
+  ],
+  "next": ["Check Search Console CTR on both pages in two weeks", "CES 2027 official news from 5 Jan", "Re-check release health after 13 Jan Patch Tuesday"]
+}
