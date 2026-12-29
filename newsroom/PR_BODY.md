@@ -1,4 +1,4 @@
-- No new article this morning. Priya found nothing new since yesterday backed by a primary source (Microsoft message center, Apple security releases).
-- Why: quality beats volume, and padding the site with thin posts risks Google's trust.
-- Only files changed: minutes, meeting JSON and decisions log.
-- Unchecked: Chrome (bot check), Pixel/Samsung, sale pages, outages. Priya has no shell, so her toolset may need Bash to register pitches.
+- No new article or update tonight. Priya found nothing new from a primary source: Microsoft's known issues (last updated 18 Dec) are all covered, CPSC has no relevant recalls, and the Pixel bulletin is from 7 Dec.
+- Meeting minutes, decision log and meeting record added.
+- Next triggers: CES 2027 press releases (from 5 Jan Sydney) and Patch Tuesday on 13 Jan.
+- Nothing needs your judgement. Gaps: ACCC pages return 403, and Samsung, FTC and outage pages weren't checked.

@@ -407,3 +407,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya checked Microsoft message center (newest entry 15 Dec; only first part of page read), Apple security releases (nothing after 21 Dec, covered by #79) and a web search for outages (nothing dated). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
 - Follow-ups: re-check release health after 13 Jan 2027 Patch Tuesday; CES 2027 official announcements once open; #75 once GSC has queries; update #77 when To Do export steps publish; re-check #83 in 4-6 weeks.
 - Gaps: Priya had no shell, so no topics registered; Chrome blocked by bot check; Pixel/Samsung, post-Christmas sales, ACCC/FTC, outages not checked.
+
+## 2026-12-29 pm
+- NO NEW ARTICLE, NO UPDATE. Priya opened Windows 11 release info (updated 12 Dec), 25H2 known issues (updated 18 Dec; all covered by #67, #64, #40/#41, #68), CPSC recalls (nothing relevant, 17 Dec newest), Pixel update page and Pixel security bulletin (7 Dec). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open), no re-rank needed.
+- Follow-ups: CES 2027 official press releases from 5 Jan Sydney time; January Pixel bulletin; re-check release health after 13 Jan 2027 Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
+- Gaps: Priya had no shell, so no topics registered; ACCC 403; Samsung, FTC, outages and post-Christmas sales not checked.

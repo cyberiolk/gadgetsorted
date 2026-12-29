@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-29-pm", "date": "2026-12-29", "session": "evening",
+  "summary": "Quiet evening: Priya checked Microsoft, CPSC and Google pages, found nothing new, and no article was commissioned.",
+  "transcript": [
+    { "who": "max", "text": "Nothing is stuck in review. Priya, look beyond this morning's Microsoft and Apple checks." },
+    { "who": "priya", "text": "Nothing pitchable. Microsoft's 25H2 known issues were last updated 18 December and every item is already covered. CPSC has no phone, charger or smart-home recalls, and the Pixel bulletin's newest is 7 December." },
+    { "who": "priya", "text": "CES 2027 runs 6 to 9 January, but I only have pre-show reports, no press releases. It's too early to pitch." },
+    { "who": "max", "text": "Then no article tonight, and Daniel, Leo and Grace stay off an empty board. We wait for CES press releases and the 13 January Patch Tuesday." }
+  ],
+  "decisions": ["No new article or update tonight; nothing met the evidence bar."],
+  "shipped": [],
+  "next": ["CES 2027 official press releases from 5 Jan", "Re-check release health after 13 Jan 2027 Patch Tuesday", "#75 once Search Console has queries", "Re-check #83 in 4-6 weeks"]
+}
