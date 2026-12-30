@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-31-am", "date": "2026-12-31", "session": "morning",
+  "summary": "Quiet New Year's Eve: Priya found nothing verifiable, so Max shipped nothing rather than force a thin article.",
+  "transcript": [
+    { "who": "max", "text": "Backlog has only housekeeping items open. Priya, find me anything fresh and verifiable before the new year." },
+    { "who": "priya", "text": "Nothing qualifies. The Pixel bulletin index still tops out at December, and nbn has nothing consumer-relevant since 22 Dec." },
+    { "who": "priya", "text": "Chrome's release blog only showed titles, so I can't confirm a version or an exploited bug. That matches our killed #51. The Telstra 26 Dec outage I only saw in search results, so I'm not pitching it." },
+    { "who": "max", "text": "Agreed. With no pitches there is nothing for Daniel to challenge, Leo to price or Grace to check. I won't force a thin post for volume." },
+    { "who": "max", "text": "Decision: no new article and no update today. We re-scout 5 to 7 January when the Pixel, Samsung and CES news lands." }
+  ],
+  "decisions": ["No new article or update: no verified pitch.", "Re-scout 5-7 Jan; recheck release health after 13 Jan Patch Tuesday."],
+  "shipped": [],
+  "next": ["Re-scout 5-7 Jan", "Release health after 13 Jan Patch Tuesday", "#75 once GSC has queries"]
+}

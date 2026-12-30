@@ -1,4 +1,5 @@
-- No new article or update tonight. Priya checked Microsoft release health, Apple security releases and CPSC recalls. Nothing new had a primary source.
-- Nothing is stuck in review and the backlog is unchanged.
-- Not checked: outages, Chrome (bot check), Samsung/Pixel, post-Christmas sales.
-- Next: CES news from 5 Jan, release health after 13 Jan Patch Tuesday.
+- No new article today. Priya found nothing verifiable on 31 Dec (Pixel January bulletin not out, Chrome post unreadable, nbn quiet).
+- Max chose not to force a thin post; the quality rule beats volume.
+- Files added: minutes, meeting record and a decisions.md entry. No content changed.
+- Next scout is 5-7 Jan (Pixel/Samsung January updates, CES 2027), then 13 Jan Patch Tuesday.
+- For your judgement: the holiday weeks have had little new content; say if you want more evergreen pieces instead of waiting on news.

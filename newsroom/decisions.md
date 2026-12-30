@@ -423,3 +423,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya opened Windows 11 25H2 release health (updated 18 Dec, unchanged), Apple security releases (nothing after 21 Dec, covered by #79) and CPSC recalls (off-cluster). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
 - Follow-ups: CES 2027 official news from 5 Jan; release health after 13 Jan Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
 - Gaps: Priya had no shell, so no topics registered; Chrome blocked by bot check; outages, Samsung/Pixel, ACCC/FTC and post-Christmas sales not checked.
+
+## 2026-12-31 am
+- NO NEW ARTICLE, NO UPDATE. Priya opened the Pixel bulletin index (latest Dec, 7 Dec), Chrome Releases (titles only, no confirmed exploit/version; matches killed #51) and nbn media statements (nothing consumer-relevant). Telstra 26 Dec outage seen only in search results, unopened and one-day news. No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
+- Follow-ups: re-scout 5-7 Jan (Pixel/Android Jan bulletins, Samsung Jan update, CES 2027 news); release health after 13 Jan Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
+- Gaps: Priya had no shell, so no topics registered; Samsung, post-Boxing Day sales, CES pre-announcements, router advisories not checked.
