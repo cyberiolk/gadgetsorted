@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-30-pm", "date": "2026-12-30", "session": "evening",
+  "summary": "Quiet evening: Priya found nothing new with a primary source, so no article was written.",
+  "transcript": [
+    { "who": "max", "text": "Evening check. Nothing is stuck in review and Ragu has no new notes. Priya, what have you got?" },
+    { "who": "priya", "text": "I re-read Microsoft's 25H2 release health. It was last updated 18 December and nothing has changed since our last check." },
+    { "who": "priya", "text": "Apple has nothing after 21 December, which #79 already covers. The CPSC recalls are button-cell and niche items, so I'm not pitching them." },
+    { "who": "priya", "text": "I couldn't read Chrome's blog because of a bot check, and I found no dated outage with a primary source. So no pitches tonight." },
+    { "who": "max", "text": "Fine. We don't publish thin pieces to hit a number. No new article and no update today." }
+  ],
+  "decisions": ["No new article, no update: no pitch had a verified primary source."],
+  "shipped": [],
+  "next": ["CES 2027 official news from 5 Jan", "Release health after 13 Jan Patch Tuesday", "#75 once Search Console has queries", "Re-check #83 in 4-6 weeks"]
+}

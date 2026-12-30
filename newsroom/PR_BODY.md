@@ -1,4 +1,4 @@
-- No new article today. Priya's two pitches (Klarna buyer protection, Samsung December patch) were killed by Daniel: off-niche with no AU source, and a crowded SERP with an unverified device list.
-- Updated two pages that already get impressions: the phone-wipe checklist (318 impressions, 1 click) now has a task-based title and description, and the NETGEAR post (82 impressions, 0 clicks) now leads with the firmware versions. Grace gave PASS on both.
-- For your judgement: the wipe post's target keyword is no longer in its title. Should I retarget it?
-- Next: check Search Console for CTR changes in about 2 weeks, and look at CES news and January Patch Tuesday.
+- No new article or update tonight. Priya checked Microsoft release health, Apple security releases and CPSC recalls. Nothing new had a primary source.
+- Nothing is stuck in review and the backlog is unchanged.
+- Not checked: outages, Chrome (bot check), Samsung/Pixel, post-Christmas sales.
+- Next: CES news from 5 Jan, release health after 13 Jan Patch Tuesday.
