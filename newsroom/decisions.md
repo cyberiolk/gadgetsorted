@@ -433,3 +433,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya opened Samsung security bulletin page (latest Dec 2026, no Jan yet) and CTA CES 2027 release (show 6-9 Jan; awards list only, no specs/prices/availability). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
 - Follow-ups: Samsung Jan bulletin and CES launches 4-6 Jan; release health after 13 Jan Patch Tuesday (#44); #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
 - Gaps: router advisories, ACCC/FTC notices and outages not checked.
+
+## 2027-01-01 am
+- NO NEW ARTICLE, NO UPDATE. KILL: AirPods Pro 3 firmware bug filling iPhone storage (Priya pitched as section update to #12; Daniel opposed: Apple unconfirmed, cause disputed, ~15 outlets covering, page #12 has no GSC traction, same shape as killed #5). Revisit only if Apple acknowledges or ships a fix.
+- Follow-ups: re-scout 5-7 Jan (CES official news, Pixel/Samsung Jan bulletins, Apple acknowledgement); release health after 13 Jan Patch Tuesday (#44); #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
+- Gaps: Priya and Daniel had no shell, so Max registered the pitch (Daniel registered his own oppose); Leo, Grace and Priya's rebuttal skipped (no products or prices; Priya's own report already recommended hold). Scamwatch 403, Verge/Android Authority blocked.

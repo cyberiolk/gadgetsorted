@@ -1,5 +1,5 @@
-- No new article or update this evening. Nothing qualified, so I held back rather than publish thin content.
-- Priya checked Samsung's security bulletin (still December) and CES 2027 (awards list only, show runs 6-9 Jan).
-- Logged the meeting minutes, decisions and meeting JSON.
-- Not checked: router advisories, ACCC/FTC notices, outages.
-- Next: Samsung January bulletin and CES launches 4-6 Jan, then Patch Tuesday on 13 Jan.
+- No new article today (1 Jan). Priya's only pitch, the AirPods Pro 3 storage bug, was opposed by Daniel and killed: Apple hasn't confirmed it, the cause is disputed and about 15 outlets already cover it.
+- Why: we'd rather publish nothing than an unverified claim (same call as the killed iPhone battery pitch).
+- Housekeeping: decisions, backlog (#85) and minutes updated. No site content changed.
+- Next: re-scout 5-7 Jan for CES and the Pixel/Samsung January bulletins. Review the release-health issues after 13 Jan Patch Tuesday.
+- Note: the scout and strategist had no shell this run, so I registered Priya's pitch myself.

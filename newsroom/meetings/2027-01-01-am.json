@@ -1,0 +1,14 @@
+{
+  "id": "2027-01-01-am", "date": "2027-01-01", "session": "morning",
+  "summary": "Quiet New Year's Day: the only pitch, an unconfirmed AirPods storage bug, was killed and nothing shipped.",
+  "transcript": [
+    { "who": "max", "text": "Backlog has only #44 and #75 open and the last few days were quiet. Priya, find me something fresh we can verify." },
+    { "who": "priya", "text": "I checked Windows release health, Apple security releases, FTC alerts and the ESU pages. Nothing new. My only pitch is the AirPods Pro 3 firmware bug that MacRumors says fills iPhone storage, as a section on our storage guide." },
+    { "who": "priya", "text": "I should be honest: Apple hasn't acknowledged it and there's no support doc. I'd only run it labelled as unconfirmed." },
+    { "who": "daniel", "text": "I oppose it. The cause is disputed, about 15 outlets already cover it, and the storage guide has no clicks to protect. An unconfirmed-bug section would also date an evergreen page." },
+    { "who": "max", "text": "Daniel wins this one. It's the same shape as the killed iPhone battery pitch. Kill it, and revisit if Apple confirms or ships a fix. No prices are involved, so Leo and Grace aren't needed." }
+  ],
+  "decisions": ["KILL: AirPods Pro 3 firmware bug storage section (unconfirmed, disputed, crowded)", "No new article or update today"],
+  "shipped": [],
+  "next": ["Re-scout 5-7 Jan: CES, Pixel/Samsung Jan bulletins, Apple acknowledgement", "Release health after 13 Jan Patch Tuesday (#44)", "#75 once GSC has queries"]
+}
