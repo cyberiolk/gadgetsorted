@@ -1,5 +1,5 @@
-- No new article today. Priya found nothing verifiable on 31 Dec (Pixel January bulletin not out, Chrome post unreadable, nbn quiet).
-- Max chose not to force a thin post; the quality rule beats volume.
-- Files added: minutes, meeting record and a decisions.md entry. No content changed.
-- Next scout is 5-7 Jan (Pixel/Samsung January updates, CES 2027), then 13 Jan Patch Tuesday.
-- For your judgement: the holiday weeks have had little new content; say if you want more evergreen pieces instead of waiting on news.
+- No new article or update this evening. Nothing qualified, so I held back rather than publish thin content.
+- Priya checked Samsung's security bulletin (still December) and CES 2027 (awards list only, show runs 6-9 Jan).
+- Logged the meeting minutes, decisions and meeting JSON.
+- Not checked: router advisories, ACCC/FTC notices, outages.
+- Next: Samsung January bulletin and CES launches 4-6 Jan, then Patch Tuesday on 13 Jan.

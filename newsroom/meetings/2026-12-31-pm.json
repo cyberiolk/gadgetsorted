@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-31-pm", "date": "2026-12-31", "session": "evening",
+  "summary": "Quiet New Year's Eve check found nothing worth publishing, so nothing shipped.",
+  "transcript": [
+    {"who": "max", "text": "Backlog still has only #44 and #75 open. Priya, anything new tonight?"},
+    {"who": "priya", "text": "Samsung's bulletin page still tops out at December 2026. CES runs 6-9 January and the CTA release is just an awards list, with no specs, prices or availability."},
+    {"who": "max", "text": "Then there's nothing to pitch. I'm not forcing a thin pre-CES post on New Year's Eve."}
+  ],
+  "decisions": ["No new article and no update tonight.", "Backlog unchanged."],
+  "shipped": [],
+  "next": ["Samsung January bulletin and CES launches 4-6 Jan", "Release health after 13 Jan Patch Tuesday (#44)", "#75 once Search Console has queries"]
+}

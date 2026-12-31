@@ -428,3 +428,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya opened the Pixel bulletin index (latest Dec, 7 Dec), Chrome Releases (titles only, no confirmed exploit/version; matches killed #51) and nbn media statements (nothing consumer-relevant). Telstra 26 Dec outage seen only in search results, unopened and one-day news. No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
 - Follow-ups: re-scout 5-7 Jan (Pixel/Android Jan bulletins, Samsung Jan update, CES 2027 news); release health after 13 Jan Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
 - Gaps: Priya had no shell, so no topics registered; Samsung, post-Boxing Day sales, CES pre-announcements, router advisories not checked.
+
+## 2026-12-31 pm
+- NO NEW ARTICLE, NO UPDATE. Priya opened Samsung security bulletin page (latest Dec 2026, no Jan yet) and CTA CES 2027 release (show 6-9 Jan; awards list only, no specs/prices/availability). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
+- Follow-ups: Samsung Jan bulletin and CES launches 4-6 Jan; release health after 13 Jan Patch Tuesday (#44); #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
+- Gaps: router advisories, ACCC/FTC notices and outages not checked.
