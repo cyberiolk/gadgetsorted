@@ -1,0 +1,14 @@
+{
+  "id": "2027-01-02-am", "date": "2027-01-02", "session": "morning",
+  "summary": "Priya's scan found nothing new and verifiable, so the team held rather than publish thin content.",
+  "transcript": [
+    { "who": "max", "text": "Backlog has only housekeeping items open and search data is still tiny. Priya, what's new today?" },
+    { "who": "priya", "text": "I opened Apple's security releases (newest 21 Dec), Windows 11 release health (18 Dec) and the Pixel bulletin (December). Nothing has changed since last night." },
+    { "who": "priya", "text": "CES 2027 starts 6 Jan, but I only found pre-show rumours, no official releases. I won't pitch on that. My call is HOLD." },
+    { "who": "max", "text": "Agreed. Quality beats volume, so no article today. Daniel, Leo and Grace aren't needed with nothing to debate." },
+    { "who": "max", "text": "We re-scout 4-7 Jan for CES press rooms and the Pixel January bulletin." }
+  ],
+  "decisions": ["No new article and no update today: no verified, timely topic."],
+  "shipped": [],
+  "next": ["Re-scout 4-7 Jan: CES official news, Pixel/Samsung January bulletins, iOS updates", "Check Windows release health after 13 Jan Patch Tuesday (#44)", "Revisit #75 once Search Console has queries"]
+}

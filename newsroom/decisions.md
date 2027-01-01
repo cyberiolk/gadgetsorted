@@ -443,3 +443,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. Priya opened Apple security releases (newest 21 Dec, covered by #52/#79), Windows 11 release health (updated 18 Dec; only #68 still Confirmed, covered) and the Pixel bulletin index (Dec, 7 Dec). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open), no re-rank needed.
 - Follow-ups: re-scout 2-5 Jan (Pixel Jan bulletin, CES, Samsung official notes, iOS 27.3.2/27.4, Windows January preview update for #44); release health after 13 Jan Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
 - Gaps: Priya had no shell, so no topics registered; Chrome, Microsoft 365 status, Scamwatch/FTC and retailer sale pages not checked; Samsung launch dates only from secondary sources.
+
+## 2027-01-02 am
+- NO NEW ARTICLE, NO UPDATE. Priya opened Apple security releases (newest 21 Dec, covered by #52/#79), Windows 11 25H2 release health (18 Dec; only #68 still Confirmed, covered), Pixel bulletin (Dec, 7 Dec) and FTC alerts (off-niche). CES 2027 (6-9 Jan) only in pre-show coverage. No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open).
+- Follow-ups: re-scout 4-7 Jan (CES official press rooms, Pixel Jan bulletin, Samsung, iOS 27.3.2/27.4); release health after 13 Jan Patch Tuesday (#44); #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
+- Gaps: Priya had no shell, so no topics registered; Chrome blocked by bot check; outages and retailer sale pages not checked.
