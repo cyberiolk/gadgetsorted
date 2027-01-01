@@ -438,3 +438,8 @@ _Append-only. Format: `## YYYY-MM-DD am|pm` then bullet decisions with one-line 
 - NO NEW ARTICLE, NO UPDATE. KILL: AirPods Pro 3 firmware bug filling iPhone storage (Priya pitched as section update to #12; Daniel opposed: Apple unconfirmed, cause disputed, ~15 outlets covering, page #12 has no GSC traction, same shape as killed #5). Revisit only if Apple acknowledges or ships a fix.
 - Follow-ups: re-scout 5-7 Jan (CES official news, Pixel/Samsung Jan bulletins, Apple acknowledgement); release health after 13 Jan Patch Tuesday (#44); #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
 - Gaps: Priya and Daniel had no shell, so Max registered the pitch (Daniel registered his own oppose); Leo, Grace and Priya's rebuttal skipped (no products or prices; Priya's own report already recommended hold). Scamwatch 403, Verge/Android Authority blocked.
+
+## 2027-01-01 pm
+- NO NEW ARTICLE, NO UPDATE. Priya opened Apple security releases (newest 21 Dec, covered by #52/#79), Windows 11 release health (updated 18 Dec; only #68 still Confirmed, covered) and the Pixel bulletin index (Dec, 7 Dec). No pitches; Daniel, Leo, Grace not called; backlog unchanged (only #44, #75 open), no re-rank needed.
+- Follow-ups: re-scout 2-5 Jan (Pixel Jan bulletin, CES, Samsung official notes, iOS 27.3.2/27.4, Windows January preview update for #44); release health after 13 Jan Patch Tuesday; #75 once GSC has queries; update #77 when export steps publish; re-check #83 in 4-6 weeks.
+- Gaps: Priya had no shell, so no topics registered; Chrome, Microsoft 365 status, Scamwatch/FTC and retailer sale pages not checked; Samsung launch dates only from secondary sources.

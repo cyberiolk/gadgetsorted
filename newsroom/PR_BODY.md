@@ -1,5 +1,4 @@
-- No new article today (1 Jan). Priya's only pitch, the AirPods Pro 3 storage bug, was opposed by Daniel and killed: Apple hasn't confirmed it, the cause is disputed and about 15 outlets already cover it.
-- Why: we'd rather publish nothing than an unverified claim (same call as the killed iPhone battery pitch).
-- Housekeeping: decisions, backlog (#85) and minutes updated. No site content changed.
-- Next: re-scout 5-7 Jan for CES and the Pixel/Samsung January bulletins. Review the release-health issues after 13 Jan Patch Tuesday.
-- Note: the scout and strategist had no shell this run, so I registered Priya's pitch myself.
+- No new article or update tonight. Priya's evening scan (Apple, Microsoft release health, Pixel bulletin) found nothing new we could verify from an official source.
+- Samsung/CES dates are only in secondary sources, so we're waiting for official announcements (2-5 Jan).
+- Only minutes, decisions log and meeting record changed. Quality over volume.
+- Nothing needs your judgement.
