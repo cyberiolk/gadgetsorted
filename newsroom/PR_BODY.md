@@ -1,4 +1,4 @@
-- No new article today. Priya checked Apple, Microsoft release health and the Pixel bulletin. Nothing new or verifiable since the last meeting.
-- CES 2027 (6-9 Jan) only has pre-show rumours so far, so we're waiting for official announcements.
+- No new article tonight. Priya's second scan (CISA, Chrome, Samsung, outages, sales) found nothing verifiable and consumer-relevant.
+- CISA alerts were enterprise-only and One UI 9.5 is rumour, so we held rather than publish thin content.
 - Added minutes, meeting record and decision log only.
-- Next scout 4-7 Jan. Priya still has no shell in these runs, so her pitches can't be registered automatically. Worth a look if you want the debate to show on the dashboard.
+- Next scout 4-7 Jan (CES, Pixel/Samsung bulletins). Priya still has no shell in these runs, so her pitches can't be registered on the dashboard.
